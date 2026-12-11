@@ -17,8 +17,8 @@ const ACTS: Record<Act, [number, number]> = { 1: [at(1, 26, 12), at(1, 31, 0)], 
 const ACT_NAMES: Record<Act, string> = { 1: "Act 1 · The wind", 2: "Act 2 · The water", 3: "Act 3 · The forest" };
 const CAT_COLOR: Record<string, string> = {
   warning: "#f5c542", alert: "#f5c542", meteorology: "#9ec5ff", wind: "#ffb86b", power: "#c792ea",
-  road: "#d0d0d0", rail: "#d0d0d0", impact: "#ff8f6b", structural: "#ff8f6b", death: "#ff4d4d", health: "#ff8f6b",
-  occurrences: "#ff8f6b", flood: "#4c9bff", governance: "#7fd1b9", response: "#7fd1b9", data: "#7fd1b9",
+  road: "#d0d0d0", rail: "#d0d0d0", impact: "#e0a070", structural: "#e0a070", death: "#f2f2f2", health: "#e0a070",
+  occurrences: "#e0a070", flood: "#4c9bff", governance: "#7fd1b9", response: "#7fd1b9", data: "#7fd1b9",
   storm: "#9ec5ff", "lead-up": "#9ec5ff",
 };
 const KMH_PER_KT = 1.852;
@@ -126,13 +126,13 @@ map.addLayer({ id: "a1-label", type: "symbol", source: "a1", layout: { visibilit
   paint: { "text-color": "#ffd9a0", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
 map.addSource("breach", { type: "geojson", data: fc(breach ? [pt(breach.lonlat[0], breach.lonlat[1], {})] : []) });
 map.addLayer({ id: "breach-pulse", type: "circle", source: "breach", layout: { visibility: "none" },
-  paint: { "circle-radius": 10, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#ff5a4f", "circle-stroke-width": 3.5, "circle-stroke-opacity": 0.8, "circle-pitch-alignment": "map" } });
+  paint: { "circle-radius": 10, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#ffc65c", "circle-stroke-width": 3.5, "circle-stroke-opacity": 0.8, "circle-pitch-alignment": "map" } });
 map.addLayer({ id: "breach-dot", type: "circle", source: "breach", layout: { visibility: "none" },
-  paint: { "circle-radius": 7, "circle-color": "#ff5a4f", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  paint: { "circle-radius": 7, "circle-color": "#ffc65c", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
 map.addSource("breach-label", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "breach-label", type: "symbol", source: "breach-label",
   layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 14, "text-anchor": "bottom", "text-offset": [0, -1.4], "text-allow-overlap": true, "text-max-width": 16 },
-  paint: { "text-color": "#ffd0cc", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
+  paint: { "text-color": "#ffe6b8", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
 let pulseRaf = 0;
 function pulse(on: boolean) {
   if (on === (pulseRaf !== 0)) return;
@@ -197,7 +197,7 @@ map.addLayer({ id: "events", type: "circle", source: "events",
 map.addSource("low", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "low", type: "symbol", source: "low",
   layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 15, "text-allow-overlap": true },
-  paint: { "text-color": "#ff7b7b", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
+  paint: { "text-color": "#e8edf3", "text-halo-color": "#0e1116", "text-halo-width": 2 } });   // the model's low: not a measurement, so not red
 
 // the breach marks sit above every other point layer
 for (const id of ["a1-glow", "a1-line", "a1-label", "breach-pulse", "breach-dot", "breach-label"]) map.moveLayer(id);
@@ -704,8 +704,8 @@ document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.a
 /** True while a story title card (the cold open or an act card) is on screen: the map stays uncluttered. */
 function onCard() { return state.mode === "story" && !!(state.chapter?.cover || state.chapter?.actcard); }
 // The closing chapter: the totals across the three acts, the sources, and where to go next.
-const END_FIGS: [string, string][] = [
-  ["176 km/h", "strongest gust measured, Monte Real air base (IPMA)"],
+const END_FIGS: [string, string, boolean?][] = [   // third value: a measured extreme, shown in red
+  ["176 km/h", "strongest gust measured, Monte Real air base (IPMA)", true],
   ["~1,000,000", "electricity customers cut off at the peak (E-REDES)"],
   ["~460 mm", "of rain on the Mondego basin, 26 Jan – 13 Feb (NASA IMERG)"],
   ["3,500", "people moved out of the lower Mondego after the Casais breach"],
@@ -725,8 +725,8 @@ const END_SOURCES: [string, string][] = [
 function endingHtml(): HTMLElement {
   const d = document.createElement("div"); d.className = "ending";
   const figs = document.createElement("div"); figs.className = "end-figs";
-  for (const [n, what] of END_FIGS) {
-    const f = document.createElement("div");
+  for (const [n, what, extreme] of END_FIGS) {
+    const f = document.createElement("div"); if (extreme) f.className = "x";
     const b = document.createElement("b"); b.textContent = n;
     const sp = document.createElement("span"); sp.textContent = what;
     f.append(b, sp); figs.appendChild(f);

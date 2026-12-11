@@ -1,5 +1,9 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
+/* display face: Barlow Condensed, SIL Open Font Licence (public/fonts/OFL-barlow-condensed.txt, served at fonts/OFL-barlow-condensed.txt) */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("./fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("./fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+
 :root {
   --bg: #0e1116;
   --panel: #151a21;
@@ -11,6 +15,8 @@
   --wind: #ffb86b;
   --water: #4c9bff;
   --danger: #ff6b6b;
+  --extreme: #ff5a4f;      /* red is kept for measured extremes only */
+  --display: "Barlow Condensed", "Avenir Next Condensed", "Roboto Condensed", Bahnschrift, "Arial Narrow", sans-serif;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -131,7 +137,7 @@ body.story #floodbadges { top: 76px; }
 
 /* big on-map readout (peak night) */
 #bignum { position: absolute; top: 76px; left: 14px; pointer-events: none; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
-#bignum .num { font-size: 76px; font-weight: 800; line-height: 1; color: #ff8a6b; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+#bignum .num { font-size: 76px; font-weight: 800; line-height: 1; color: var(--extreme); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 #bignum .num span { font-size: 22px; font-weight: 600; color: #ffd0bf; letter-spacing: 0; }
 #bignum .sub { font-size: 13px; color: #e6eaf0; margin-top: 4px; }
 #bignum .model { color: var(--muted); }
@@ -147,8 +153,10 @@ body.story #floodbadges { top: 76px; }
 .co-kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #9ec5ff; }
 .co-title { font-size: clamp(64px, 9vw, 128px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; margin: 6px 0 26px; color: #f4f6f9; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
 .co-figs { display: grid; gap: 14px; max-width: 420px; }
-.co-figs div { display: grid; gap: 2px; border-left: 2px solid #ff8a6b; padding-left: 12px; }
-.co-figs b { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; color: #ffd7c9; }
+.co-figs div { display: grid; gap: 2px; border-left: 2px solid #5a6573; padding-left: 12px; }
+.co-figs b { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; color: #f4f6f9; }
+.co-figs div.x, .end-figs div.x { border-left-color: var(--extreme); }
+.co-figs div.x b, .end-figs div.x b { color: var(--extreme); }
 .co-figs span { font-size: 13px; color: #c9d1db; }
 .co-scroll { margin-top: 28px; font-size: 13px; color: var(--muted); animation: co-bob 2.4s ease-in-out infinite; }
 @keyframes co-bob { 50% { transform: translateY(4px); } }
@@ -217,8 +225,8 @@ body.cover #clock, body.cover #legend, body.cover #right .chart, body.cover #for
 /* closing chapter */
 .ending { margin-top: 18px; }
 .end-figs { display: grid; gap: 10px; }
-.end-figs div { display: grid; gap: 1px; border-left: 2px solid #ff8a6b; padding-left: 10px; }
-.end-figs b { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; color: #ffd7c9; }
+.end-figs div { display: grid; gap: 1px; border-left: 2px solid #5a6573; padding-left: 10px; }
+.end-figs b { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; color: #f4f6f9; }
 .end-figs span { font-size: 12.5px; color: #c9d1db; }
 .ending h3 { margin: 22px 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .end-sources { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.7; }
@@ -247,5 +255,30 @@ body.cover #clock, body.cover #legend, body.cover #right .chart, body.cover #for
   .ac-kicker { font-size: 10.5px; }
   .chapter.actchap { padding-top: 8vh; min-height: 34vh; }
   .chapter.actchap h2 { font-size: 28px; }
+}
+
+/* typography: the condensed display face for the clock, titles and big numbers */
+.brand h1, #clock .when, .chapter h2, .co-title, .ac-title, #bignum .num, .co-figs b, .end-figs b, .chart h3 { font-family: var(--display); }
+.brand h1 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
+#clock .when { font-size: 23px; letter-spacing: 0.01em; }
+body.story #clock .when { font-size: 36px; font-weight: 700; letter-spacing: 0.01em; }
+.chapter h2 { font-size: 25px; font-weight: 700; letter-spacing: 0; line-height: 1.15; }
+.chapter.actchap h2 { font-size: 48px; letter-spacing: -0.01em; }
+.co-title { font-size: clamp(80px, 11vw, 156px); letter-spacing: -0.015em; }
+.ac-title { font-size: clamp(68px, 10vw, 140px); letter-spacing: -0.01em; }
+#bignum .num { font-size: 92px; letter-spacing: -0.01em; }
+.co-figs b { font-size: 36px; font-weight: 700; }
+.end-figs b { font-size: 27px; font-weight: 700; }
+.chart h3 { font-size: 15px; letter-spacing: 0.02em; }
+section.chart.hero h3 { font-size: 18px; }
+@media (max-width: 760px) {
+  .brand h1 { font-size: 19px; }
+  #clock .when, body.story #clock .when { font-size: 21px; }
+  .chapter h2 { font-size: 21px; }
+  .chapter.actchap h2 { font-size: 34px; }
+  .co-title { font-size: 64px; }
+  .ac-title { font-size: 56px; }
+  #bignum .num { font-size: 56px; }
+  .co-figs b { font-size: 23px; }
 }
 
