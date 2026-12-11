@@ -47,7 +47,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "sting", act: 1, kicker: "Wed 28 Jan · 02:49", title: "The sting jet is spotted",
     body: "IPMA detects a sting jet, a narrow band of descending air under the cloud head, and the expected landfall point north of Cabo Mondego, and tells the authorities. Leiria's warning goes from orange to red around 04:00 (that time is only in a search snippet, not confirmed).",
-    t: at(1, 28, 2, 49), play: [at(1, 28, 2), at(1, 28, 4, 30)],
+    t: at(1, 28, 2, 49), play: [at(1, 28, 2), at(1, 28, 5)],
     camera: { center: [-9.2, 39.9], zoom: 6.6 }, layers: { sat: true, wind: true, gust: true }, chart: "gust",
   },
   {

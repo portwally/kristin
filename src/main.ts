@@ -371,7 +371,10 @@ function playLoop(ts: number) {
   if (!state.playing) return;
   const dt = last ? (ts - last) / 1000 : 0; last = ts;
   const [a, b] = state.chapter?.play && state.mode === "story" ? state.chapter.play : range();
-  const speed = state.mode === "story" && state.chapter?.speed ? state.chapter.speed : state.speed;
+  // in a story chapter, never sweep the loop in under ~6 s, however fast the speed menu is set
+  const speed = state.mode === "story" && state.chapter
+    ? Math.min(state.chapter.speed ?? state.speed, (b - a) / 6)
+    : state.speed;
   if (ts < holdUntil) { raf = requestAnimationFrame(playLoop); return; }   // a held beat: the clock waits
   let t = state.t + dt * speed;
   const hold = state.mode === "story" ? state.chapter?.hold : undefined;
