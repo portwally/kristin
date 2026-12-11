@@ -213,3 +213,18 @@ body.cover #clock, body.cover #legend, body.cover #right .chart { opacity: 0; tr
   #explore { padding: 10px 12px; }
   .toggles { grid-template-columns: 1fr 1fr; font-size: 12px; }
 }
+
+/* closing chapter */
+.ending { margin-top: 18px; }
+.end-figs { display: grid; gap: 10px; }
+.end-figs div { display: grid; gap: 1px; border-left: 2px solid #ff8a6b; padding-left: 10px; }
+.end-figs b { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; color: #ffd7c9; }
+.end-figs span { font-size: 12.5px; color: #c9d1db; }
+.ending h3 { margin: 22px 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.end-sources { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.7; }
+.end-sources a { color: #9ec5ff; }
+.end-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.end-btns button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #1b2230; color: #e6ebf2; cursor: pointer; }
+.end-btns button:first-child { background: #2a4a7a; border-color: #3d6aa8; }
+.end-btns button:hover { filter: brightness(1.15); }
+

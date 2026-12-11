@@ -13,11 +13,12 @@ export interface Chapter {
   t: number;              // clock time the chapter shows
   play?: [number, number]; // optional: animate the clock across this range while the chapter is active
   speed?: number;          // optional: clock hours per second while this chapter plays
-  hold?: [number, number];
-  bignum?: "gust";
-  cover?: boolean;          // the opening title card          // optional: a large on-map readout for this chapter  // optional: stop the clock at this time for this many seconds (a beat)
+  hold?: [number, number]; // optional: stop the clock at this time for this many seconds (a beat)
+  bignum?: "gust";          // optional: a large on-map readout for this chapter
+  cover?: boolean;          // the opening title card
+  ending?: boolean;         // the closing chapter: totals, sources and where to go next
   camera: { center: [number, number]; zoom: number; pitch?: number; bearing?: number };
-  chart?: ChartKey;        // the one chart shown large next to this chapter
+  chart?: ChartKey | "none"; // the one chart shown large next to this chapter ("none": no chart)
   layers: { sat?: boolean; gust?: boolean; wind?: boolean; floods?: boolean; terrain?: boolean; gauges?: boolean; forest?: boolean; rain?: boolean };
 }
 
@@ -110,11 +111,6 @@ export const CHAPTERS: Chapter[] = [
     camera: { center: [-8.62, 40.18], zoom: 10.4, pitch: 62, bearing: 15 }, layers: { gauges: true, floods: true, terrain: true }, chart: "levels",
   },
   {
-    id: "gaps", act: 2, kicker: "About this reconstruction", title: "What the data cannot show",
-    body: "There is no open radar archive, so rain comes from satellites (NASA IMERG Late run, about 10 km, not corrected with this month's rain gauges); IPMA station history only exists in reports, river flow in m³/s is missing for most gauges, and the Penacova gauge falls silent on 31 January. The wind field is ERA5 reanalysis and underestimates peak gusts by about 30 %. The water between satellite maps is interpolated, not simulated, and before the first map it is scaled from the gauge. Hatched bands on the timeline mark these gaps.",
-    t: at(2, 11, 17), camera: { center: [-8.6, 39.8], zoom: 7.0 }, layers: { gauges: true }, chart: "levels",
-  },
-  {
     id: "seen", act: 3, kicker: "28 Jan – 30 Apr", title: "Satellites find the fallen trees",
     body: "The trees fell in one night, but clouds hid the ground for weeks. Each green cell is a disturbance alert from Landsat and Sentinel-2 imagery (Global Forest Watch), shown on the day a satellite first saw the change: a few in early February, most between 21 February and 7 March, when the sky cleared. The Copernicus damage map underneath was made from images taken between 22 February and 1 April.",
     t: at(3, 7), play: [at(1, 28), at(4, 30)], speed: 168,
@@ -124,5 +120,15 @@ export const CHAPTERS: Chapter[] = [
     id: "compare", act: 3, kicker: "By 30 April", title: "Two maps that disagree",
     body: "By the end of April the alerts cover about 13,700 ha in this area, but only about 2,300 ha of that lies inside the 14,803 ha Copernicus mapped. Copernicus calls its map conservative (about 59 % overall accuracy); the alerts also catch clear-felling, the salvage logging that followed and other changes. Local estimates are far higher than either: Leiria's council spoke of more than 10,000 ha of fallen trees in its municipality alone.",
     t: at(4, 30), camera: { center: [-8.93, 39.79], zoom: 10.6, pitch: 30, bearing: -15 }, layers: { forest: true }, chart: "forest",
+  },
+  {
+    id: "gaps", act: 3, kicker: "About this reconstruction", title: "What the data cannot show",
+    body: "There is no open radar archive, so rain comes from satellites (NASA IMERG Late run, about 10 km, not corrected with this month's rain gauges); IPMA station history only exists in reports, river flow in m³/s is missing for most gauges, and the Penacova gauge falls silent on 31 January. The wind field is ERA5 reanalysis and underestimates peak gusts by about 30 %. The water between satellite maps is interpolated, not simulated, and before the first map it is scaled from the gauge. Hatched bands on the timeline mark these gaps.",
+    t: at(2, 11, 17), camera: { center: [-8.6, 39.8], zoom: 7.0 }, layers: { gauges: true, rain: true }, chart: "levels",
+  },
+  {
+    id: "end", act: 3, kicker: "27 January – 30 April 2026", title: "After Kristin",
+    body: "One night of wind, three weeks of water, and three months of satellites finding the fallen trees. Every figure in this story comes from a public source; each event in Explore mode links to its own.",
+    t: at(4, 30), camera: { center: [-8.45, 39.75], zoom: 7.4, pitch: 20 }, layers: { forest: true }, chart: "forest", ending: true,
   },
 ];

@@ -701,6 +701,51 @@ function setMode(mode: "story" | "explore") {
 document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "story" | "explore")));
 
 // ------------------------------------------------------------------ story (B)
+// The closing chapter: the totals across the three acts, the sources, and where to go next.
+const END_FIGS: [string, string][] = [
+  ["176 km/h", "strongest gust measured, Monte Real air base (IPMA)"],
+  ["~1,000,000", "electricity customers cut off at the peak (E-REDES)"],
+  ["~460 mm", "of rain on the Mondego basin, 26 Jan – 13 Feb (NASA IMERG)"],
+  ["3,500", "people moved out of the lower Mondego after the Casais breach"],
+  ["14,803 ha", "of forest mapped as wind-damaged (Copernicus EMS)"],
+];
+const END_SOURCES: [string, string][] = [
+  ["Clouds: EUMETSAT MTG infrared", "https://view.eumetsat.int/"],
+  ["Wind: ERA5 reanalysis, Copernicus Climate Data Store", "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"],
+  ["Rain: NASA GPM IMERG", "https://gpm.nasa.gov/data/imerg"],
+  ["Rivers and reservoirs: SNIRH / APA", "https://snirh.apambiente.pt/"],
+  ["Flood maps: Copernicus EMS EMSR861", "https://rapidmapping.emergency.copernicus.eu/EMSR861/"],
+  ["Flood maps: Copernicus EMS EMSR864", "https://rapidmapping.emergency.copernicus.eu/EMSR864/"],
+  ["Forest damage: Copernicus EMS EMSN233", "https://riskandrecovery.emergency.copernicus.eu/EMSN233/"],
+  ["Forest alerts: Global Forest Watch", "https://www.globalforestwatch.org/"],
+  ["Station gusts: IPMA", "https://www.ipma.pt/"],
+];
+function endingHtml(): HTMLElement {
+  const d = document.createElement("div"); d.className = "ending";
+  const figs = document.createElement("div"); figs.className = "end-figs";
+  for (const [n, what] of END_FIGS) {
+    const f = document.createElement("div");
+    const b = document.createElement("b"); b.textContent = n;
+    const sp = document.createElement("span"); sp.textContent = what;
+    f.append(b, sp); figs.appendChild(f);
+  }
+  const h = document.createElement("h3"); h.textContent = "Sources";
+  const ul = document.createElement("ul"); ul.className = "end-sources";
+  for (const [name, url] of END_SOURCES) {
+    const li = document.createElement("li"); const a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
+    li.appendChild(a); ul.appendChild(li);
+  }
+  const btns = document.createElement("div"); btns.className = "end-btns";
+  const ex = document.createElement("button"); ex.textContent = "Explore the events and their sources";
+  ex.addEventListener("click", () => setMode("explore"));
+  const again = document.createElement("button"); again.textContent = "Watch from the start";
+  again.addEventListener("click", () => { $("#left").scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("ch-open")?.scrollIntoView({ behavior: "smooth" }); });
+  btns.append(ex, again);
+  d.append(figs, h, ul, btns);
+  return d;
+}
+
 const storyEl = $("#story");
 let prevAct = 1;
 for (const c of CHAPTERS) {
@@ -714,6 +759,7 @@ for (const c of CHAPTERS) {
   s.querySelector(".kicker")!.textContent = c.kicker;
   s.querySelector("h2")!.textContent = c.title;
   s.querySelector("p")!.textContent = c.body;
+  if (c.ending) s.appendChild(endingHtml());
   storyEl.appendChild(s);
 }
 
