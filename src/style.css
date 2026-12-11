@@ -282,3 +282,10 @@ section.chart.hero h3 { font-size: 18px; }
   .co-figs b { font-size: 23px; }
 }
 
+/* the occurrence count is a tally, not a measured extreme: white, not red */
+#bignum .num.calm { color: #f4f6f9; }
+@media (max-width: 760px) {
+  #bignum .num.calm { font-size: 38px; }
+  #bignum:has(.calm) .sub.model { display: none; }
+}
+

@@ -193,6 +193,15 @@ map.addLayer({ id: "events", type: "circle", source: "events",
   paint: { "circle-radius": ["case", ["==", ["get", "where"], "exact"], 6, 5], "circle-color": ["get", "color"], "circle-opacity": ["get", "op"],
     "circle-stroke-color": "#0e1116", "circle-stroke-width": 1.5 } });
 
+// deaths: small white markers with one line each, no other emphasis
+map.addSource("deaths", { type: "geojson", data: fc([]) });
+map.addLayer({ id: "deaths", type: "circle", source: "deaths",
+  paint: { "circle-radius": 3.5, "circle-color": "#f2f2f2", "circle-stroke-color": "#0e1116", "circle-stroke-width": 1.5 } });
+map.addLayer({ id: "death-labels", type: "symbol", source: "deaths",
+  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"], "text-size": 11.5, "text-anchor": ["get", "anchor"],
+    "text-offset": ["match", ["get", "anchor"], "left", ["literal", [0.8, 0]], "right", ["literal", [-0.8, 0]], ["literal", [0, 0.7]]], "text-allow-overlap": true },
+  paint: { "text-color": "#e8edf3", "text-halo-color": "#0e1116", "text-halo-width": 1.6 } });
+
 // pressure minimum
 map.addSource("low", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "low", type: "symbol", source: "low",
@@ -205,7 +214,7 @@ for (const id of ["a1-glow", "a1-line", "a1-label", "breach-pulse", "breach-dot"
 const particles = data.era5 ? new WindParticles(map, $("#particles") as HTMLCanvasElement, data.era5) : null;
 
 // popups
-for (const id of ["events", "peaks", "gauges"]) {
+for (const id of ["events", "peaks", "gauges", "deaths"]) {
   map.on("mouseenter", id, (e) => {
     map.getCanvas().style.cursor = "pointer";
     const f = e.features?.[0]; if (!f) return;
@@ -502,7 +511,7 @@ function setTime(t: number) {
   for (const id of rivers.layerIds()) setVis(id, L.gauges);
 
   // station gust peaks (appear at their time and stay)
-  const peaksNow = state.act === 1 && !onCard() ? data.peaks.filter((p) => p.t <= t + 1e-6) : [];
+  const peaksNow = state.act === 1 && !onCard() && !(state.mode === "story" && state.chapter?.deaths) ? data.peaks.filter((p) => p.t <= t + 1e-6) : [];
   // Monte Real's anemometer is destroyed after its 05:00 reading: its dot goes hollow when the reports stop
   const isDead = (p: { name: string }) => p.name.includes("Monte Real") && t >= SENSOR_DEAD;
   const fresh = (p: { t: number }) => t - p.t < 0.6;
@@ -530,11 +539,23 @@ function setTime(t: number) {
       ? `<div class="num">${Math.round(top.kmh)}<span> km/h</span></div><div class="sub">strongest gust measured so far · ${esc(top.name)}, ${esc(fmtTime(top.t, false))}</div>`
         + (Number.isFinite(model) ? `<div class="sub model">ERA5 model, same place and hour: ${Math.round(model)} km/h</div>` : "")
       : `<div class="sub">waiting for the first station peak…</div>`);
+  } else if (state.mode === "story" && state.chapter?.bignum === "occ") {
+    big.hidden = false;
+    const n = Math.round(occAt(t) / 10) * 10;
+    const reported = OCC.some(([ot]) => Math.abs(ot - t) < 0.25);
+    setHtml(big, `<div class="num calm">${n.toLocaleString("en-GB")}</div><div class="sub">Civil Protection occurrences since 16:00 on 27 January</div>`
+      + `<div class="sub model">${reported ? "reported count" : "between reported counts (interpolated)"} · tree falls, collapsed structures, flooding</div>`);
   } else big.hidden = true;
+
+  // quiet death markers
+  const showDeaths = state.mode === "story" && !!state.chapter?.deaths;
+  const deathsNow = showDeaths ? DEATHS.filter((d) => d.t <= t) : [];
+  setDataIf("deaths", deathsNow.length + "", () => deathsNow.map((d) => pt(d.lon, d.lat, { label: d.text, anchor: d.anchor,
+    html: `<b>${esc(fmtTime(d.t))}</b><br>${esc(d.text)}<br><a href="${VICTIMS_SRC}" target="_blank" rel="noopener">source</a>` })));
 
   // events near the current time
   const win = state.act === 1 ? 6 : state.act === 2 ? 48 : 24 * 7;
-  const evNow = data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind");
+  const evNow = data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind" && !(showDeaths && e.cat === "death"));
   const evOp = (e: EventItem) => Math.round((1 - (t - e.t) / win) * 10) / 10;   // fade in tenths: re-push 10× per window, not every frame
   setDataIf("events", evNow.map((e) => `${e.t}:${evOp(e)}`).join(","), () => evNow.map((e) =>
     pt(e.lon!, e.lat!, { color: CAT_COLOR[e.cat] ?? "#aaa", where: e.where, op: evOp(e),
@@ -699,6 +720,27 @@ function setMode(mode: "story" | "explore") {
   if (mode === "story") activateChapter(currentChapter ?? CHAPTERS[0], true);
 }
 document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "story" | "explore")));
+
+// The deaths of 28 January, shown quietly in the "count" chapter. Town-level positions; each appears at the time it was
+// reported. Source: Observador, 28 Jan 2026 (victims article) and the event chronology. A third Leiria death (Fonte de
+// Oleiro) is left out: Leiria's mayor later said it was not caused by the storm.
+const VICTIMS_SRC = "https://observador.pt/2026/01/28/da-sao-tomense-recem-chegada-ao-entregador-de-pao-quem-sao-as-vitimas-mortais-da-depressao-kristin/";
+const DEATHS: { t: number; lon: number; lat: number; text: string; anchor: "left" | "right" | "top" }[] = [
+  { t: at(1, 28, 11, 50), lon: -8.3487, lat: 37.264, text: "Silves · a car swept away by a flooded stream", anchor: "right" },
+  { t: at(1, 28, 15, 7), lon: -8.9889, lat: 38.9121, text: "Vila Franca de Xira · a tree falls on a van", anchor: "right" },
+  { t: at(1, 28, 15, 7), lon: -8.8071, lat: 39.7438, text: "Leiria · two deaths", anchor: "left" },
+  { t: at(1, 28, 17, 30), lon: -8.9299, lat: 39.7496, text: "Marinha Grande · one death", anchor: "top" },
+];
+// Civil Protection (ANEPC) occurrences since 16:00 on 27 January, as reported; the readout interpolates between them.
+const OCC: [number, number][] = [[at(1, 27, 16), 0], [at(1, 28, 8), 1500], [at(1, 28, 12), 3300], [at(1, 28, 14), 4183], [at(1, 28, 22), 5463]];
+function occAt(t: number): number {
+  if (t <= OCC[0][0]) return 0;
+  for (let i = 1; i < OCC.length; i++) if (t <= OCC[i][0]) {
+    const [t0, v0] = OCC[i - 1], [t1, v1] = OCC[i];
+    return v0 + (v1 - v0) * (t - t0) / (t1 - t0);
+  }
+  return OCC[OCC.length - 1][1];
+}
 
 // ------------------------------------------------------------------ story (B)
 /** True while a story title card (the cold open or an act card) is on screen: the map stays uncluttered. */

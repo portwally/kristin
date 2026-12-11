@@ -14,7 +14,8 @@ export interface Chapter {
   play?: [number, number]; // optional: animate the clock across this range while the chapter is active
   speed?: number;          // optional: clock hours per second while this chapter plays
   hold?: [number, number]; // optional: stop the clock at this time for this many seconds (a beat)
-  bignum?: "gust";          // optional: a large on-map readout for this chapter
+  bignum?: "gust" | "occ";  // optional: a large on-map readout (strongest gust so far, or the occurrence count)
+  deaths?: boolean;         // optional: the quiet death markers
   cover?: boolean;          // the opening title card
   actcard?: boolean;        // a full-screen act title card over the live map
   ending?: boolean;         // the closing chapter: totals, sources and where to go next
@@ -78,8 +79,8 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "count", act: 1, kicker: "Wed 28 Jan · daytime", title: "Counting the damage",
     body: "The A1 motorway is cut near Fátima at 07:53; the Linha do Norte stops between Fátima and Alfarelos. By 22:00 Civil Protection has 5,463 occurrences: 3,375 fallen trees and 1,138 collapsed structures. Five deaths are confirmed that day; Marinha Grande's mayor reports the town cut off from power, water and phones.",
-    t: at(1, 28, 14), play: [at(1, 28, 7), at(1, 28, 22)],
-    camera: { center: [-8.7, 39.7], zoom: 7.4 }, layers: {}, chart: "power",
+    t: at(1, 28, 14), play: [at(1, 28, 7), at(1, 28, 22)], bignum: "occ", deaths: true,
+    camera: { center: [-8.75, 38.45], zoom: 7.1 }, layers: {}, chart: "power",
   },
   {
     id: "rivers", act: 1, kicker: "Thu 29 – Fri 30 Jan", title: "The rivers answer",
