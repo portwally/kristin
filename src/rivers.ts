@@ -1,6 +1,7 @@
 // Act 2 "rivers that swell": river stretches coloured and widened by their gauge's level, streaks that
 // move along the river (faster at higher level) and reservoirs coloured by how full they are.
 // Level is shown relative to each gauge's own range in this period: SNIRH gives no alert stages here.
+import { PT, tr } from "./i18n";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import { valueAt, type Gauge } from "./data";
 
@@ -67,10 +68,11 @@ export class Rivers {
 
   /** Gauge reading behind a river stretch, for popups. */
   describe(gauge: string | null, river: string): string {
-    if (!gauge) return `<b>${river}</b><br><span style="color:#9aa5b4">No gauge in this reconstruction for this stretch</span>`;
+    if (!gauge) return `<b>${river}</b><br><span style="color:#9aa5b4">${tr("No gauge in this reconstruction for this stretch", "Sem estação hidrométrica neste troço nesta reconstituição")}</span>`;
     const s = this.gs.get(gauge)!;
-    if (s.v == null) return `<b>${river}</b> · gauge ${gauge}<br>No reading at this time (gauge silent)`;
-    return `<b>${river}</b> · gauge ${gauge}<br>${s.v.toFixed(2)} ${s.unit}: ${Math.round((s.rel ?? 0) * 100)} % of its range this period (${s.lo.toFixed(1)}–${s.hi.toFixed(1)} ${s.unit})`;
+    const d = (v: number, n: number) => (PT ? v.toFixed(n).replace(".", ",") : v.toFixed(n));
+    if (s.v == null) return `<b>${river}</b> · ${tr("gauge", "estação")} ${gauge}<br>${tr("No reading at this time (gauge silent)", "Sem leitura neste momento (estação sem dados)")}`;
+    return `<b>${river}</b> · ${tr("gauge", "estação")} ${gauge}<br>${d(s.v, 2)} ${s.unit}: ${Math.round((s.rel ?? 0) * 100)} % ${tr("of its range this period", "do seu intervalo neste período")} (${d(s.lo, 1)}–${d(s.hi, 1)} ${s.unit})`;
   }
 
   update(t: number) {
@@ -93,8 +95,8 @@ export class Rivers {
     const res: GeoJSON.Feature[] = this.net.reservoirs.map((r) => {
       const v = this.gs.get(r.gauge)?.v ?? null;
       const pct = v == null ? 0 : v / r.capacity;
-      return { type: "Feature", properties: { pct, label: v == null ? r.name : `${r.name} ${Math.round(pct * 100)} % full`,
-        html: `<b>Albufeira ${r.name}</b><br>${v == null ? "No reading" : `${Math.round(v)} of about ${r.capacity} hm³ (${Math.round(pct * 100)} %)`}` },
+      return { type: "Feature", properties: { pct, label: v == null ? r.name : `${r.name} ${Math.round(pct * 100)} % ${tr("full", "cheia")}`,
+        html: `<b>Albufeira ${r.name}</b><br>${v == null ? tr("No reading", "Sem leitura") : `${Math.round(v)} ${tr("of about", "de cerca de")} ${r.capacity} hm³ (${Math.round(pct * 100)} %)`}` },
         geometry: { type: "Polygon", coordinates: r.rings } };
     });
     (this.map.getSource("reservoirs") as GeoJSONSource).setData({ type: "FeatureCollection", features: res });

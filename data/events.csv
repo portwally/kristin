@@ -1,74 +1,74 @@
-time_wet,place,event,category,confidence,source
-2026-01-20,,IPMA names Storm Ingrid,lead-up,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
-2026-01-24,"Tejo basin, Santarém district",Tejo special flood emergency plan activated at yellow,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
-2026-01-25,,IPMA names Storm Joseph,lead-up,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
-2026-01-26T18:02,Mainland,IPMA warning text forecasts gusts up to 150 km/h (district/colour not given; from IPMA chronology at parliamentary hearing),warning,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
-2026-01-27T06:45,Mainland,IPMA warning forecasts gusts up to 140 km/h,warning,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
-2026-01-27T10:19,"Porto, Aveiro, Coimbra; all districts","Red wind warning Porto/Aveiro/Coimbra valid 03:00-06:00 on 28 Jan (~140 km/h); orange elsewhere; red sea warning 10 coastal districts 03:00-21:00 (waves 7-8 m, up to 14 m); yellow rain all 18 districts",warning,H,https://www.dn.pt/sociedade/agravamento-do-tempo-para-esta-noite-com-trs-distritos-sob-aviso-vermelho-na-quarta-rajadas-de-vento-podem-chegar-aos-140-kmh
-2026-01-27T15:00,"Braga, Porto, Aveiro, Coimbra","IPMA names low Kristin; red wind extended to Braga; forecast gusts possibly 160-180 km/h, arriving 03:00-06:00 (time = low position north of Azores, naming 'afternoon')",warning,H,https://www.rtp.pt/noticias/pais/impacto-do-kristin-pode-ser-catastrofico-alerta-ipma_n1713309
-2026-01-27T16:00,Coast Viana do Castelo to Setúbal,ANEPC special readiness raised to level 4 (maximum); occurrence count starts,alert,H,https://www.rtp.pt/noticias/pais/depressao-kristin-a-evolucao-do-mau-tempo-em-portugal-ao-minuto_e1713498
-2026-01-27T21:00,West of Portuguese coast,Explosive cyclogenesis begins (until 03:00 on 28 Jan),meteorology,H,https://www.ipma.pt/pt/media/noticias/news.detail.jsp?y=2026&f=Tempestade_kristin_portugal_continental.html
-2026-01-28T00:00,59 municipalities,Legal start of calamity period (declared retroactively 29 Jan),governance,H,https://www.ccdrc.pt/wp-content/uploads/2026/02/RCM_15_B_2026.pdf
-2026-01-28T01:00,Mainly Viana do Castelo,About 40000 E-REDES customers without power,power,H,CNN/Lusa 28 Jan
-2026-01-28T02:00,Sintra,Tree falls; Pena/Castelo dos Mouros/Monserrate/Capuchos closed,impact,M,https://www.sabado.pt/portugal/detalhe/dois-mortos-escolas-fechadas-e-comboios-parados-os-efeitos-da-depressao-kristin
-2026-01-28T02:49,North of Cabo Mondego,IPMA detects sting jet and expected landfall point; informs authorities,meteorology,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
-2026-01-28T03:00,Cabo da Roca (-9.4975 38.7817),Gust 131 km/h,wind,H,IPMA technical note
-2026-01-28T03:30,Centro,Main wind impact in Centro 03:30-06:00; worst inland from 07:00,meteorology,H,CNN/Lusa 28 Jan
-2026-01-28T04:00,Leiria district,Wind warning upgraded orange to red about 1 h before peak (TIME UNVERIFIED - search snippet only),warning,L,partidochega.pt hearing summary (snippet)
-2026-01-28T04:00,Cabo Carvoeiro Peniche (-9.4074 39.38),Gust 149 km/h,wind,H,https://www.rtp.pt/noticias/pais/dez-estacoes-meteorologicas-registaram-rajadas-de-vento-superiores-a-120-kmhora_n1714050
-2026-01-28T04:00,,Copernicus EMSR861 event time,data,H,Copernicus EMS API
-2026-01-28T04:45,Leiria district coast,Landfall at peak intensity ~975 hPa (Wikipedia; IPMA gives no landfall time),meteorology,M,https://en.wikipedia.org/wiki/Storm_Kristin
-2026-01-28T05:00,Monte Real Air Base,Gust 175.9 km/h (IPMA) / 176-178 km/h; last reading before anemometer destroyed; METAR 29068G95KT,wind,H,IPMA note; Iowa Mesonet METAR LPMR
-2026-01-28T05:00,Leiria hospital,Staff called in; 177 polytrauma patients in first six hours,health,M,https://observador.pt/2026/02/28/177-politraumatizados-em-seis-horas-e-profissionais-a-fazer-30-horas-seguidas-como-o-hospital-de-leiria-enfrentou-a-tempestade-kristin/
-2026-01-28T05:07,Leiria area (Coruche radar),Doppler velocity peak at cloud-head edge (sting jet),meteorology,H,IPMA technical note
-2026-01-28T05:20,Leiria aerodrome (-8.8182 39.7806),Gust 156 km/h (first reported 142 km/h at 05:00; corrected 4 Feb),wind,H,IPMA technical note
-2026-01-28T05:30,Ansião (-8.4 39.9),Gust 146 km/h,wind,H,IPMA technical note
-2026-01-28T05:30,Tomar Vale Donas (-8.3667 39.6),Gust 133 km/h,wind,H,IPMA technical note
-2026-01-28T05:40,"Degracias, Soure",Gust 208.8 km/h at CIM Coimbra station 524 m (not IPMA; not validated),wind,M,https://cnnportugal.iol.pt/depressao-kristin/rajadas/soure-registou-a-rajada-de-vento-mais-forte-da-depressao-kristin/20260129/697b1db7d34e0ec52ec2dc86
-2026-01-28T06:00,Mainland,Outage peak about 1000000 E-REDES customers,power,H,https://www.e-redes.pt/en/news/2026/01/29/storm-kristin-e-redes-reinforces-teams-central-region-country-restore-electricity
-2026-01-28T06:20,Castelo Branco (-7.4668 39.8334),Gust 137 km/h,wind,H,IPMA technical note
-2026-01-28T06:40,Fóia Monchique (-8.5957 37.3143),Gust 135 km/h,wind,H,IPMA technical note
-2026-01-28T07:00,Mainland,About 855000 customers without power (worst: Guarda Coimbra Castelo Branco Portalegre Leiria Santarém Setúbal),power,H,CNN/Lusa 28 Jan
-2026-01-28T07:30,Mainland to Spain,IPMA: Kristin has practically left the mainland,meteorology,H,CNN/Lusa 28 Jan
-2026-01-28T07:53,"A1 km 94, Fátima",A1 cut northbound; A23 junction Torres Novas cut,road,M,Sábado live
-2026-01-28T08:00,Mainland,About 753000 without power; ~1500 occurrences since 16:00 27 Jan,power,H,RTP live 28 Jan
-2026-01-28T09:00,Rail,Beira Alta / Beira Baixa / Douro lines suspended,rail,M,Sábado live
-2026-01-28T09:41,Coimbra and Castelo Branco AOIs,Copernicus EMS activation EMSR861,response,H,Copernicus EMS API
-2026-01-28T10:10,National,Government communiqué: 2 deaths,governance,H,https://portugal.gov.pt/gc25/comunicacao/noticias/tempestade-kristin-comunicado-do-governo
-2026-01-28T11:00,Figueira da Foz,Hospital windows broken; Ferris wheel collapsed overnight,structural,M,Sábado live; RTP live
-2026-01-28T11:50,Silves,Woman (85) swept away in car; found dead (not in ANEPC count),death,H,https://observador.pt/2026/01/28/da-sao-tomense-recem-chegada-ao-entregador-de-pao-quem-sao-as-vitimas-mortais-da-depressao-kristin/
-2026-01-28T12:00,Mainland,3300 occurrences,occurrences,H,RTP live 28 Jan
-2026-01-28T13:00,Mainland,529000 without power (over half in Leiria district),power,H,RTP live 28 Jan
-2026-01-28T14:00,"A1 Torres Novas-Pombal",A1 cut at several points; 4183 occurrences,road,H,RTP live 28 Jan
-2026-01-28T15:07,Vila Franca de Xira / Leiria,ANEPC confirms 4 deaths,death,M,Sábado live
-2026-01-28T16:00,Rail network,Linha do Norte cut Fátima-Alfarelos; Oeste cut Mafra-Amieira and Louriçal-Figueira,rail,H,https://www.rtp.pt/noticias/lusa/linhas-ferroviarias-do-norte-e-do-oeste-mantinham-se-suspensas-pelas-17h00_n1714132
-2026-01-28T17:30,Marinha Grande,Death of 34-year-old man confirmed; ANEPC total 5,death,H,Observador victims article
-2026-01-28T18:00,Mainland,485000 without power,power,H,RTP live 28 Jan
-2026-01-28T18:10,Marinha Grande,Mayor: town cut off (no communications power water),impact,M,Sábado live
-2026-01-28T19:10,Alcácer do Sal,Sado overflows; 20 care-home residents evacuated,flood,H,RTP live 28 Jan
-2026-01-28T21:00,Coast,Red sea warnings end,warning,H,RTP live 28 Jan
-2026-01-28T21:30,A1 near Leiria,A1 reopened both directions,road,H,RTP live 28 Jan
-2026-01-28T22:00,Mainland,5463 occurrences (3375 tree falls 1138 structure collapses); 18112 personnel,occurrences,H,https://www.cmjornal.pt/sociedade/detalhe/a-cronologia-do-comboio-de-tempestades-atinge-portugal-ha-15-dias
-2026-01-29T08:00,Mainland / Leiria,450000 without power (300000 in Leiria district),power,H,E-REDES 29 Jan
-2026-01-29,59 municipalities,RCM 15-B/2026 calamity situation approved (00:00 28 Jan - 23:59 1 Feb),governance,H,https://www.ccdrc.pt/wp-content/uploads/2026/02/RCM_15_B_2026.pdf
-2026-01-29T18:00,"Ceira, Ponte Cabouco",Level peak 5.55 m (SNIRH),flood,H,SNIRH data/raw/snirh
-2026-01-29T20:30,"Ceira, Ponte Conraria",Level peak 7.05 m (SNIRH),flood,H,SNIRH data/raw/snirh
-2026-01-30T15:00,Districts,266000 without power (Leiria ~209000),power,H,https://www.dn.pt/sociedade/mau-tempo-mais-de-290-mil-continuam-sem-eletricidade-e-h-ainda-interrupes-na-circulao-de-comboios
-2026-01-30T23:00,"Mondego, Ponte Penacova",Level peak 9.13 m; series ends 31 Jan 12:00 (SNIRH),flood,H,SNIRH data/raw/snirh
-2026-02-01T18:42,+9 municipalities,Calamity extended to 8 Feb; 68 municipalities; EUR 2.5 bn package,governance,H,https://www.portugal.gov.pt/pt/gc25/governo/comunicado-do-conselho-de-ministros?i=709
-2026-02-02,,IPMA names Storm Leonardo,storm,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
-2026-02-02T18:00,Districts,134000 without power,power,H,https://www.rtp.pt/noticias/pais/a-resposta-aos-danos-da-depressao-kristin-e-a-evolucao-do-estado-do-tempo_e1715160
-2026-02-03T20:22,25 AOIs,Copernicus EMS activation EMSR864,response,H,Copernicus EMS API
-2026-02-05,Tejo,Tejo flood plan raised to red,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
-2026-02-05,68 municipalities,Calamity extended to 23:59 15 Feb (RCM 24-A/2026),governance,H,https://files.diariodarepublica.pt/1s/2026/02/02501/0000400004.pdf
-2026-02-05,,IPMA names Storm Marta,storm,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
-2026-02-06T01:00,"Almourol, Tejo",Peak flow 9057 m3/s; SNIRH level peak 11.62 m same hour,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
-2026-02-07T18:08,"Leiria, Coimbra, Aveiro, Porto, Braga, Viana",Marta orange wind warning 18:08-21:00,warning,H,Wayback IPMA warnings 20260207202450
-2026-02-10T14:00,Coimbra Açude-Ponte,Mondego 1741 m3/s; Ceira Conraria 6.46 m at 16:15,flood,H,https://www.coimbra.pt/2026/02/caudal-do-mondego-volta-a-subir-e-regista-mais-de-1-700-m3-s-as-14h00/
-2026-02-11T16:30,Coimbra,Government decides to close A1,road,H,https://observador.pt/2026/02/12/desabou-troco-da-a1-acima-do-local-onde-ocorreu-rompimento-do-dique-em-coimbra/
-2026-02-11T17:00,"Casais, São João do Campo, Coimbra",Dike breach; Açude-Ponte peak 2105 m3/s; Santa Clara level peak 4.32 m same hour (SNIRH),flood,M,https://www.asbeiras.pt/caudal-do-rio-mondego-atingiu-2-105-m3-segundo-na-ponte-acude-mas-esta-agora-a-baixar/
-2026-02-11T17:45,"A1 km 189-198",A1 closed both directions,road,H,Observador A1 article
-2026-02-11T23:00,A1 km 191.2,A1 viaduct deck section collapses (time ~23:00 RTP; disputed),structural,M,RTP Mondego live
-2026-02-12,Soure / Montemor-o-Velho,Right-bank canal breach toward Granja do Ulmeiro; ~3500 people removed,flood,M,RTP Mondego live
-2026-02-15T23:59,68 municipalities,Calamity ends,governance,H,RCM 24-A/2026
-2026-02-16T09:00,Santarém district,Tejo plan lowered red to yellow,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
+time_wet,place,event,event_pt,category,confidence,source
+2026-01-20,,IPMA names Storm Ingrid,O IPMA dá o nome Ingrid a uma tempestade,lead-up,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
+2026-01-24,"Tejo basin, Santarém district",Tejo special flood emergency plan activated at yellow,Plano especial de emergência para cheias do Tejo ativado em amarelo,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
+2026-01-25,,IPMA names Storm Joseph,O IPMA dá o nome Joseph a uma tempestade,lead-up,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
+2026-01-26T18:02,Mainland,IPMA warning text forecasts gusts up to 150 km/h (district/colour not given; from IPMA chronology at parliamentary hearing),Aviso do IPMA prevê rajadas até 150 km/h (distrito/cor não indicados; da cronologia do IPMA na audição parlamentar),warning,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
+2026-01-27T06:45,Mainland,IPMA warning forecasts gusts up to 140 km/h,Aviso do IPMA prevê rajadas até 140 km/h,warning,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
+2026-01-27T10:19,"Porto, Aveiro, Coimbra; all districts","Red wind warning Porto/Aveiro/Coimbra valid 03:00-06:00 on 28 Jan (~140 km/h); orange elsewhere; red sea warning 10 coastal districts 03:00-21:00 (waves 7-8 m, up to 14 m); yellow rain all 18 districts","Aviso vermelho de vento Porto/Aveiro/Coimbra das 03:00 às 06:00 de 28 jan (~140 km/h); laranja no resto; aviso vermelho de agitação marítima em 10 distritos costeiros 03:00–21:00 (ondas de 7–8 m, até 14 m); amarelo de chuva nos 18 distritos",warning,H,https://www.dn.pt/sociedade/agravamento-do-tempo-para-esta-noite-com-trs-distritos-sob-aviso-vermelho-na-quarta-rajadas-de-vento-podem-chegar-aos-140-kmh
+2026-01-27T15:00,"Braga, Porto, Aveiro, Coimbra","IPMA names low Kristin; red wind extended to Braga; forecast gusts possibly 160-180 km/h, arriving 03:00-06:00 (time = low position north of Azores, naming 'afternoon')","O IPMA dá o nome Kristin à depressão; aviso vermelho de vento alargado a Braga; rajadas previstas possivelmente de 160–180 km/h, a chegar entre as 03:00 e as 06:00 (hora = posição da depressão a norte dos Açores, nome atribuído 'à tarde')",warning,H,https://www.rtp.pt/noticias/pais/impacto-do-kristin-pode-ser-catastrofico-alerta-ipma_n1713309
+2026-01-27T16:00,Coast Viana do Castelo to Setúbal,ANEPC special readiness raised to level 4 (maximum); occurrence count starts,Estado de prontidão especial da ANEPC elevado ao nível 4 (máximo); começa a contagem de ocorrências,alert,H,https://www.rtp.pt/noticias/pais/depressao-kristin-a-evolucao-do-mau-tempo-em-portugal-ao-minuto_e1713498
+2026-01-27T21:00,West of Portuguese coast,Explosive cyclogenesis begins (until 03:00 on 28 Jan),Começa a ciclogénese explosiva (até às 03:00 de 28 jan),meteorology,H,https://www.ipma.pt/pt/media/noticias/news.detail.jsp?y=2026&f=Tempestade_kristin_portugal_continental.html
+2026-01-28T00:00,59 municipalities,Legal start of calamity period (declared retroactively 29 Jan),Início legal do período de calamidade (declarada retroativamente a 29 jan),governance,H,https://www.ccdrc.pt/wp-content/uploads/2026/02/RCM_15_B_2026.pdf
+2026-01-28T01:00,Mainly Viana do Castelo,About 40000 E-REDES customers without power,Cerca de 40 000 clientes E-REDES sem eletricidade,power,H,CNN/Lusa 28 Jan
+2026-01-28T02:00,Sintra,Tree falls; Pena/Castelo dos Mouros/Monserrate/Capuchos closed,Queda de árvores; Pena/Castelo dos Mouros/Monserrate/Capuchos encerrados,impact,M,https://www.sabado.pt/portugal/detalhe/dois-mortos-escolas-fechadas-e-comboios-parados-os-efeitos-da-depressao-kristin
+2026-01-28T02:49,North of Cabo Mondego,IPMA detects sting jet and expected landfall point; informs authorities,O IPMA deteta o sting jet e o ponto previsto de entrada em terra; informa as autoridades,meteorology,M,https://cnnportugal.iol.pt/ipma/tempestades/tempestade-kristin-ipma-diz-que-o-sistema-nao-falhou-nas-suas-competencias/20260624/6a3bcbcfd34e28842c8587b7
+2026-01-28T03:00,Cabo da Roca (-9.4975 38.7817),Gust 131 km/h,Rajada de 131 km/h,wind,H,IPMA technical note
+2026-01-28T03:30,Centro,Main wind impact in Centro 03:30-06:00; worst inland from 07:00,Principal impacto do vento no Centro 03:30–06:00; pior no interior a partir das 07:00,meteorology,H,CNN/Lusa 28 Jan
+2026-01-28T04:00,Leiria district,Wind warning upgraded orange to red about 1 h before peak (TIME UNVERIFIED - search snippet only),Aviso de vento passa de laranja a vermelho cerca de 1 h antes do pico (HORA NÃO VERIFICADA - só num excerto de pesquisa),warning,L,partidochega.pt hearing summary (snippet)
+2026-01-28T04:00,Cabo Carvoeiro Peniche (-9.4074 39.38),Gust 149 km/h,Rajada de 149 km/h,wind,H,https://www.rtp.pt/noticias/pais/dez-estacoes-meteorologicas-registaram-rajadas-de-vento-superiores-a-120-kmhora_n1714050
+2026-01-28T04:00,,Copernicus EMSR861 event time,Hora do evento Copernicus EMSR861,data,H,Copernicus EMS API
+2026-01-28T04:45,Leiria district coast,Landfall at peak intensity ~975 hPa (Wikipedia; IPMA gives no landfall time),"Entrada em terra no pico de intensidade, ~975 hPa (Wikipedia; o IPMA não indica hora de entrada em terra)",meteorology,M,https://en.wikipedia.org/wiki/Storm_Kristin
+2026-01-28T05:00,Monte Real Air Base,Gust 175.9 km/h (IPMA) / 176-178 km/h; last reading before anemometer destroyed; METAR 29068G95KT,"Rajada de 175,9 km/h (IPMA) / 176–178 km/h; última leitura antes de o anemómetro ser destruído; METAR 29068G95KT",wind,H,IPMA note; Iowa Mesonet METAR LPMR
+2026-01-28T05:00,Leiria hospital,Staff called in; 177 polytrauma patients in first six hours,Pessoal chamado ao serviço; 177 politraumatizados nas primeiras seis horas,health,M,https://observador.pt/2026/02/28/177-politraumatizados-em-seis-horas-e-profissionais-a-fazer-30-horas-seguidas-como-o-hospital-de-leiria-enfrentou-a-tempestade-kristin/
+2026-01-28T05:07,Leiria area (Coruche radar),Doppler velocity peak at cloud-head edge (sting jet),Pico de velocidade Doppler no bordo da cabeça de nuvens (sting jet),meteorology,H,IPMA technical note
+2026-01-28T05:20,Leiria aerodrome (-8.8182 39.7806),Gust 156 km/h (first reported 142 km/h at 05:00; corrected 4 Feb),Rajada de 156 km/h (inicialmente indicada como 142 km/h às 05:00; corrigida a 4 fev),wind,H,IPMA technical note
+2026-01-28T05:30,Ansião (-8.4 39.9),Gust 146 km/h,Rajada de 146 km/h,wind,H,IPMA technical note
+2026-01-28T05:30,Tomar Vale Donas (-8.3667 39.6),Gust 133 km/h,Rajada de 133 km/h,wind,H,IPMA technical note
+2026-01-28T05:40,"Degracias, Soure",Gust 208.8 km/h at CIM Coimbra station 524 m (not IPMA; not validated),"Rajada de 208,8 km/h na estação da CIM Coimbra a 524 m (não é do IPMA; não validada)",wind,M,https://cnnportugal.iol.pt/depressao-kristin/rajadas/soure-registou-a-rajada-de-vento-mais-forte-da-depressao-kristin/20260129/697b1db7d34e0ec52ec2dc86
+2026-01-28T06:00,Mainland,Outage peak about 1000000 E-REDES customers,Pico de cortes: cerca de 1 000 000 de clientes E-REDES,power,H,https://www.e-redes.pt/en/news/2026/01/29/storm-kristin-e-redes-reinforces-teams-central-region-country-restore-electricity
+2026-01-28T06:20,Castelo Branco (-7.4668 39.8334),Gust 137 km/h,Rajada de 137 km/h,wind,H,IPMA technical note
+2026-01-28T06:40,Fóia Monchique (-8.5957 37.3143),Gust 135 km/h,Rajada de 135 km/h,wind,H,IPMA technical note
+2026-01-28T07:00,Mainland,About 855000 customers without power (worst: Guarda Coimbra Castelo Branco Portalegre Leiria Santarém Setúbal),"Cerca de 855 000 clientes sem eletricidade (mais afetados: Guarda, Coimbra, Castelo Branco, Portalegre, Leiria, Santarém, Setúbal)",power,H,CNN/Lusa 28 Jan
+2026-01-28T07:30,Mainland to Spain,IPMA: Kristin has practically left the mainland,IPMA: a Kristin praticamente já saiu do continente,meteorology,H,CNN/Lusa 28 Jan
+2026-01-28T07:53,"A1 km 94, Fátima",A1 cut northbound; A23 junction Torres Novas cut,A1 cortada no sentido norte; nó da A23 em Torres Novas cortado,road,M,Sábado live
+2026-01-28T08:00,Mainland,About 753000 without power; ~1500 occurrences since 16:00 27 Jan,Cerca de 753 000 sem eletricidade; ~1500 ocorrências desde as 16:00 de 27 jan,power,H,RTP live 28 Jan
+2026-01-28T09:00,Rail,Beira Alta / Beira Baixa / Douro lines suspended,Linhas da Beira Alta / Beira Baixa / Douro suspensas,rail,M,Sábado live
+2026-01-28T09:41,Coimbra and Castelo Branco AOIs,Copernicus EMS activation EMSR861,Ativação Copernicus EMS EMSR861,response,H,Copernicus EMS API
+2026-01-28T10:10,National,Government communiqué: 2 deaths,Comunicado do Governo: 2 mortes,governance,H,https://portugal.gov.pt/gc25/comunicacao/noticias/tempestade-kristin-comunicado-do-governo
+2026-01-28T11:00,Figueira da Foz,Hospital windows broken; Ferris wheel collapsed overnight,Janelas do hospital partidas; roda gigante desabou durante a noite,structural,M,Sábado live; RTP live
+2026-01-28T11:50,Silves,Woman (85) swept away in car; found dead (not in ANEPC count),Mulher (85 anos) arrastada no carro; encontrada morta (não incluída na contagem da ANEPC),death,H,https://observador.pt/2026/01/28/da-sao-tomense-recem-chegada-ao-entregador-de-pao-quem-sao-as-vitimas-mortais-da-depressao-kristin/
+2026-01-28T12:00,Mainland,3300 occurrences,3300 ocorrências,occurrences,H,RTP live 28 Jan
+2026-01-28T13:00,Mainland,529000 without power (over half in Leiria district),529 000 sem eletricidade (mais de metade no distrito de Leiria),power,H,RTP live 28 Jan
+2026-01-28T14:00,A1 Torres Novas-Pombal,A1 cut at several points; 4183 occurrences,A1 cortada em vários pontos; 4183 ocorrências,road,H,RTP live 28 Jan
+2026-01-28T15:07,Vila Franca de Xira / Leiria,ANEPC confirms 4 deaths,A ANEPC confirma 4 mortes,death,M,Sábado live
+2026-01-28T16:00,Rail network,Linha do Norte cut Fátima-Alfarelos; Oeste cut Mafra-Amieira and Louriçal-Figueira,Linha do Norte cortada entre Fátima e Alfarelos; Linha do Oeste cortada Mafra–Amieira e Louriçal–Figueira,rail,H,https://www.rtp.pt/noticias/lusa/linhas-ferroviarias-do-norte-e-do-oeste-mantinham-se-suspensas-pelas-17h00_n1714132
+2026-01-28T17:30,Marinha Grande,Death of 34-year-old man confirmed; ANEPC total 5,Confirmada a morte de um homem de 34 anos; total ANEPC: 5,death,H,Observador victims article
+2026-01-28T18:00,Mainland,485000 without power,485 000 sem eletricidade,power,H,RTP live 28 Jan
+2026-01-28T18:10,Marinha Grande,Mayor: town cut off (no communications power water),"Presidente da câmara: cidade isolada (sem comunicações, eletricidade nem água)",impact,M,Sábado live
+2026-01-28T19:10,Alcácer do Sal,Sado overflows; 20 care-home residents evacuated,O Sado transborda; 20 utentes de um lar retirados,flood,H,RTP live 28 Jan
+2026-01-28T21:00,Coast,Red sea warnings end,Terminam os avisos vermelhos de agitação marítima,warning,H,RTP live 28 Jan
+2026-01-28T21:30,A1 near Leiria,A1 reopened both directions,A1 reaberta nos dois sentidos,road,H,RTP live 28 Jan
+2026-01-28T22:00,Mainland,5463 occurrences (3375 tree falls 1138 structure collapses); 18112 personnel,"5463 ocorrências (3375 quedas de árvores, 1138 colapsos de estruturas); 18 112 operacionais",occurrences,H,https://www.cmjornal.pt/sociedade/detalhe/a-cronologia-do-comboio-de-tempestades-atinge-portugal-ha-15-dias
+2026-01-29T08:00,Mainland / Leiria,450000 without power (300000 in Leiria district),450 000 sem eletricidade (300 000 no distrito de Leiria),power,H,E-REDES 29 Jan
+2026-01-29,59 municipalities,RCM 15-B/2026 calamity situation approved (00:00 28 Jan - 23:59 1 Feb),RCM 15-B/2026 aprova a situação de calamidade (00:00 de 28 jan – 23:59 de 1 fev),governance,H,https://www.ccdrc.pt/wp-content/uploads/2026/02/RCM_15_B_2026.pdf
+2026-01-29T18:00,"Ceira, Ponte Cabouco",Level peak 5.55 m (SNIRH),"Nível máximo de 5,55 m (SNIRH)",flood,H,SNIRH data/raw/snirh
+2026-01-29T20:30,"Ceira, Ponte Conraria",Level peak 7.05 m (SNIRH),"Nível máximo de 7,05 m (SNIRH)",flood,H,SNIRH data/raw/snirh
+2026-01-30T15:00,Districts,266000 without power (Leiria ~209000),266 000 sem eletricidade (Leiria ~209 000),power,H,https://www.dn.pt/sociedade/mau-tempo-mais-de-290-mil-continuam-sem-eletricidade-e-h-ainda-interrupes-na-circulao-de-comboios
+2026-01-30T23:00,"Mondego, Ponte Penacova",Level peak 9.13 m; series ends 31 Jan 12:00 (SNIRH),"Nível máximo de 9,13 m; a série termina a 31 jan às 12:00 (SNIRH)",flood,H,SNIRH data/raw/snirh
+2026-02-01T18:42,+9 municipalities,Calamity extended to 8 Feb; 68 municipalities; EUR 2.5 bn package,"Calamidade prolongada até 8 fev; 68 concelhos; pacote de 2,5 mil milhões de euros",governance,H,https://www.portugal.gov.pt/pt/gc25/governo/comunicado-do-conselho-de-ministros?i=709
+2026-02-02,,IPMA names Storm Leonardo,O IPMA dá o nome Leonardo a uma tempestade,storm,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
+2026-02-02T18:00,Districts,134000 without power,134 000 sem eletricidade,power,H,https://www.rtp.pt/noticias/pais/a-resposta-aos-danos-da-depressao-kristin-e-a-evolucao-do-estado-do-tempo_e1715160
+2026-02-03T20:22,25 AOIs,Copernicus EMS activation EMSR864,Ativação Copernicus EMS EMSR864,response,H,Copernicus EMS API
+2026-02-05,Tejo,Tejo flood plan raised to red,Plano de cheias do Tejo elevado a vermelho,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
+2026-02-05,68 municipalities,Calamity extended to 23:59 15 Feb (RCM 24-A/2026),Calamidade prolongada até às 23:59 de 15 fev (RCM 24-A/2026),governance,H,https://files.diariodarepublica.pt/1s/2026/02/02501/0000400004.pdf
+2026-02-05,,IPMA names Storm Marta,O IPMA dá o nome Marta a uma tempestade,storm,H,https://www.aemet.es/es/conocermas/borrascas/2025-2026
+2026-02-06T01:00,"Almourol, Tejo",Peak flow 9057 m3/s; SNIRH level peak 11.62 m same hour,"Caudal máximo de 9057 m3/s; nível máximo SNIRH de 11,62 m na mesma hora",flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/
+2026-02-07T18:08,"Leiria, Coimbra, Aveiro, Porto, Braga, Viana",Marta orange wind warning 18:08-21:00,Aviso laranja de vento da Marta 18:08–21:00,warning,H,Wayback IPMA warnings 20260207202450
+2026-02-10T14:00,Coimbra Açude-Ponte,Mondego 1741 m3/s; Ceira Conraria 6.46 m at 16:15,"Mondego 1741 m3/s; Ceira em Conraria 6,46 m às 16:15",flood,H,https://www.coimbra.pt/2026/02/caudal-do-mondego-volta-a-subir-e-regista-mais-de-1-700-m3-s-as-14h00/
+2026-02-11T16:30,Coimbra,Government decides to close A1,O Governo decide fechar a A1,road,H,https://observador.pt/2026/02/12/desabou-troco-da-a1-acima-do-local-onde-ocorreu-rompimento-do-dique-em-coimbra/
+2026-02-11T17:00,"Casais, São João do Campo, Coimbra",Dike breach; Açude-Ponte peak 2105 m3/s; Santa Clara level peak 4.32 m same hour (SNIRH),"Rotura do dique; pico no Açude-Ponte de 2105 m3/s; nível máximo em Santa Clara de 4,32 m na mesma hora (SNIRH)",flood,M,https://www.asbeiras.pt/caudal-do-rio-mondego-atingiu-2-105-m3-segundo-na-ponte-acude-mas-esta-agora-a-baixar/
+2026-02-11T17:45,A1 km 189-198,A1 closed both directions,A1 fechada nos dois sentidos,road,H,Observador A1 article
+2026-02-11T23:00,A1 km 191.2,A1 viaduct deck section collapses (time ~23:00 RTP; disputed),Colapsa uma secção do tabuleiro do viaduto da A1 (hora ~23:00 segundo a RTP; contestada),structural,M,RTP Mondego live
+2026-02-12,Soure / Montemor-o-Velho,Right-bank canal breach toward Granja do Ulmeiro; ~3500 people removed,Rotura no canal da margem direita em direção à Granja do Ulmeiro; ~3500 pessoas retiradas,flood,M,RTP Mondego live
+2026-02-15T23:59,68 municipalities,Calamity ends,Termina a situação de calamidade,governance,H,RCM 24-A/2026
+2026-02-16T09:00,Santarém district,Tejo plan lowered red to yellow,Plano do Tejo desce de vermelho para amarelo,flood,H,https://observador.pt/2026/02/16/alerta-de-cheias-no-tejo-desce-de-vermelho-para-amarelo/

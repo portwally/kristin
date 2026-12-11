@@ -2,6 +2,7 @@
 // interpolated along the terrain (scripts/build_floodmodel.py). New water advances from water already there,
 // receding water dries farthest first; outside the pass window the extent is scaled by the gauge level.
 // Each segment is an RGB image: R = order of change 0..250, G = flags (1 wet at start/in extent, 2 wet at end).
+import { tr } from "./i18n";
 import type { CanvasSource, Map as MLMap } from "maplibre-gl";
 import { valueAt, type Gauge } from "./data";
 
@@ -83,18 +84,18 @@ export class FloodModelLayer {
     if (t < first) {
       const seg = S.find((s) => s.kind === "before") as Extract<Segment, { kind: "before" }> | undefined;
       const f = seg ? gaugeShare(seg) : null;
-      return seg && f != null && f > 0 ? { seg, f, label: `estimated from the gauge, before the first satellite map (${this.fmt(first)})` } : null;
+      return seg && f != null && f > 0 ? { seg, f, label: tr(`estimated from the gauge, before the first satellite map (${this.fmt(first)})`, `estimada pela estação hidrométrica, antes do primeiro mapa de satélite (${this.fmt(first)})`) } : null;
     }
     if (t > last) {
       // held, not scaled: river levels fall within hours, flooded fields drain over days
       const hold = [...S].reverse().find((s) => s.kind === "between");
-      return hold ? { seg: hold, f: 1, label: "last satellite map, held" } : null;
+      return hold ? { seg: hold, f: 1, label: tr("last satellite map, held", "último mapa de satélite, mantido") } : null;
     }
     const seg = S.find((s) => s.kind === "between" && t >= s.ta && t <= s.tb) as Extract<Segment, { kind: "between" }> | undefined;
     if (!seg) return null;
     const f = (t - seg.ta) / (seg.tb - seg.ta);
     const near = Math.min(t - seg.ta, seg.tb - t);
-    return { seg, f, label: near < 1 ? "satellite map" : `interpolated: ${Math.round(t - seg.ta)} h after one map, ${Math.round(seg.tb - t)} h before the next` };
+    return { seg, f, label: near < 1 ? tr("satellite map", "mapa de satélite") : tr(`interpolated: ${Math.round(t - seg.ta)} h after one map, ${Math.round(seg.tb - t)} h before the next`, `interpolada: ${Math.round(t - seg.ta)} h depois de um mapa, ${Math.round(seg.tb - t)} h antes do seguinte`) };
   }
 
   private paint(l: Live, grid: Uint8ClampedArray, between: boolean, f: number) {

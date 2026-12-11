@@ -68,7 +68,7 @@ for r in csv.DictReader(open(ROOT / "data/events.csv", encoding="utf-8")):
     loc = locate(r["place"])
     events.append({
         "t": round(hours(when), 3), "timeKnown": exact, "place": re.sub(r"\s*\(-?\d.*?\)", "", r["place"]),
-        "text": r["event"], "cat": r["category"], "conf": r["confidence"], "src": r["source"],
+        "text": r["event"], **({"textPt": r["event_pt"]} if r.get("event_pt") else {}), "cat": r["category"], "conf": r["confidence"], "src": r["source"],
         "lon": loc[0] if loc else None, "lat": loc[1] if loc else None, "where": loc[2] if loc else None,
     })
 events.sort(key=lambda e: e["t"])

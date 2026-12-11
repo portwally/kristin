@@ -10,16 +10,20 @@
     <header id="top">
       <div class="brand">
         <h1>Kristin</h1>
-        <p>Storm and floods in central Portugal · 27 Jan – 30 Apr 2026 · reconstruction</p>
+        <p data-pt="Tempestade e cheias no centro de Portugal · 27 jan – 30 abr 2026 · reconstituição">Storm and floods in central Portugal · 27 Jan – 30 Apr 2026 · reconstruction</p>
       </div>
-      <nav class="acts" aria-label="Acts">
-        <button data-act="1" class="on"><span class="act-n">Act 1 · </span>The wind</button>
-        <button data-act="2"><span class="act-n">Act 2 · </span>The water</button>
-        <button data-act="3"><span class="act-n">Act 3 · </span>The forest</button>
+      <nav class="acts" aria-label="Acts" data-pt-label="Atos">
+        <button data-act="1" class="on" data-pt="&lt;span class=&quot;act-n&quot;&gt;Ato 1 · &lt;/span&gt;O vento"><span class="act-n">Act 1 · </span>The wind</button>
+        <button data-act="2" data-pt="&lt;span class=&quot;act-n&quot;&gt;Ato 2 · &lt;/span&gt;A água"><span class="act-n">Act 2 · </span>The water</button>
+        <button data-act="3" data-pt="&lt;span class=&quot;act-n&quot;&gt;Ato 3 · &lt;/span&gt;A floresta"><span class="act-n">Act 3 · </span>The forest</button>
       </nav>
-      <nav class="modes" aria-label="Mode">
-        <button data-mode="story" class="on">Story</button>
-        <button data-mode="explore">Explore</button>
+      <nav class="modes" aria-label="Mode" data-pt-label="Modo">
+        <button data-mode="story" class="on" data-pt="História">Story</button>
+        <button data-mode="explore" data-pt="Explorar">Explore</button>
+      </nav>
+      <nav class="langs" aria-label="Language" data-pt-label="Idioma">
+        <button data-lang="en" lang="en">EN</button>
+        <button data-lang="pt" lang="pt">PT</button>
       </nav>
     </header>
 
@@ -28,17 +32,17 @@
         <div id="story"></div>
         <div id="explore" hidden>
           <fieldset class="toggles">
-            <legend>Layers</legend>
-            <label><input type="checkbox" data-layer="sat" checked /> Satellite infrared</label>
-            <label><input type="checkbox" data-layer="gust" checked /> Gust field (ERA5)</label>
-            <label><input type="checkbox" data-layer="wind" checked /> Wind particles (ERA5)</label>
-            <label><input type="checkbox" data-layer="rain" checked /> Rain (NASA IMERG satellite)</label>
-            <label><input type="checkbox" data-layer="floods" checked /> Observed flood extent</label>
-            <label><input type="checkbox" data-layer="gauges" checked /> Rivers, gauges, reservoirs</label>
-            <label><input type="checkbox" data-layer="forest" checked /> Forest damage</label>
-            <label><input type="checkbox" data-layer="terrain" /> 3D terrain</label>
+            <legend data-pt="Camadas">Layers</legend>
+            <label><input type="checkbox" data-layer="sat" checked /> <span data-pt="Infravermelho de satélite">Satellite infrared</span></label>
+            <label><input type="checkbox" data-layer="gust" checked /> <span data-pt="Campo de rajadas (ERA5)">Gust field (ERA5)</span></label>
+            <label><input type="checkbox" data-layer="wind" checked /> <span data-pt="Partículas de vento (ERA5)">Wind particles (ERA5)</span></label>
+            <label><input type="checkbox" data-layer="rain" checked /> <span data-pt="Chuva (satélite NASA IMERG)">Rain (NASA IMERG satellite)</span></label>
+            <label><input type="checkbox" data-layer="floods" checked /> <span data-pt="Área inundada observada">Observed flood extent</span></label>
+            <label><input type="checkbox" data-layer="gauges" checked /> <span data-pt="Rios, estações hidrométricas, albufeiras">Rivers, gauges, reservoirs</span></label>
+            <label><input type="checkbox" data-layer="forest" checked /> <span data-pt="Danos na floresta">Forest damage</span></label>
+            <label><input type="checkbox" data-layer="terrain" /> <span data-pt="Relevo 3D">3D terrain</span></label>
           </fieldset>
-          <h2 class="feedhead">Events near this time</h2>
+          <h2 class="feedhead" data-pt="Acontecimentos próximos deste momento">Events near this time</h2>
           <ol id="feed"></ol>
         </div>
       </aside>
@@ -54,16 +58,16 @@
           <div class="ac-sub"></div>
         </div>
         <div id="coldopen" hidden>
-          <div class="co-kicker">Central Portugal · night of 27–28 January 2026</div>
+          <div class="co-kicker" data-pt="Centro de Portugal · noite de 27 para 28 de janeiro de 2026">Central Portugal · night of 27–28 January 2026</div>
           <div class="co-title">Kristin</div>
           <div class="co-figs">
-            <div class="x"><b>176 km/h</b><span>strongest gust measured, Monte Real air base, 05:00 (IPMA)</span></div>
-            <div><b>~1,000,000</b><span>electricity customers cut off at the peak (E-REDES)</span></div>
-            <div><b>14,803 ha</b><span>of forest mapped as wind-damaged (Copernicus EMS)</span></div>
+            <div class="x"><b>176 km/h</b><span data-pt="rajada mais forte medida, Base Aérea de Monte Real, 05:00 (IPMA)">strongest gust measured, Monte Real air base, 05:00 (IPMA)</span></div>
+            <div><b data-pt="~1 000 000">~1,000,000</b><span data-pt="clientes sem eletricidade no pico (E-REDES)">electricity customers cut off at the peak (E-REDES)</span></div>
+            <div><b data-pt="14 803 ha">14,803 ha</b><span data-pt="de floresta cartografada como danificada pelo vento (Copernicus EMS)">of forest mapped as wind-damaged (Copernicus EMS)</span></div>
           </div>
-          <div class="co-scroll">Scroll the story <span class="desk-only">on the left </span>↓</div>
+          <div class="co-scroll" data-pt="Percorra a história &lt;span class=&quot;desk-only&quot;&gt;à esquerda &lt;/span&gt;↓">Scroll the story <span class="desk-only">on the left </span>↓</div>
         </div>
-        <div id="clock"><span class="when"></span><span class="tz">WET = UTC</span></div>
+        <div id="clock"><span class="when"></span><span class="tz" data-pt="hora de Lisboa = UTC">WET = UTC</span></div>
         <div id="legend"></div>
         <div id="floodbadges"></div>
         <div id="bignum" hidden></div>
@@ -75,17 +79,17 @@
     </main>
 
     <footer id="timeline">
-      <button id="play" aria-label="Play">▶</button>
-      <select id="speed" aria-label="Speed">
+      <button id="play" aria-label="Play" data-pt-label="Reproduzir">▶</button>
+      <select id="speed" aria-label="Speed" data-pt-label="Velocidade">
         <option value="1">1 h/s</option>
         <option value="3" selected>3 h/s</option>
         <option value="8">8 h/s</option>
-        <option value="24">1 day/s</option>
-        <option value="168">1 week/s</option>
+        <option value="24" data-pt="1 dia/s">1 day/s</option>
+        <option value="168" data-pt="1 semana/s">1 week/s</option>
       </select>
       <div id="track">
         <svg id="ticks"></svg>
-        <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Time" />
+        <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Time" data-pt-label="Tempo" />
       </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>

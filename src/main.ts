@@ -2,6 +2,7 @@ import { Map as MLMap, NavigationControl, Popup, ScaleControl, setWorkerUrl, typ
 // MapLibre 6 looks for its worker next to its own module; a bundled build has to say where it went.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "./style.css";
+import { PT, tr, num, setLang, translateStatic, LANG } from "./i18n";
 import { at, fmtDay, fmtTime, loadAll, valueAt, type Data, type EventItem, type FloodPass } from "./data";
 import { WindParticles, renderGustField, gustColor } from "./wind";
 import { Chart } from "./charts";
@@ -14,7 +15,7 @@ import { ForestLayer, SEVERITY_COLORS, ALERT_COLOR, type ForestMeta } from "./fo
 // ------------------------------------------------------------------ constants
 type Act = 1 | 2 | 3;
 const ACTS: Record<Act, [number, number]> = { 1: [at(1, 26, 12), at(1, 31, 0)], 2: [at(1, 30, 0), at(2, 16, 12)], 3: [at(1, 27, 0), at(4, 30, 0)] };
-const ACT_NAMES: Record<Act, string> = { 1: "Act 1 · The wind", 2: "Act 2 · The water", 3: "Act 3 · The forest" };
+const ACT_NAMES: Record<Act, string> = PT ? { 1: "Ato 1 · O vento", 2: "Ato 2 · A água", 3: "Ato 3 · A floresta" } : { 1: "Act 1 · The wind", 2: "Act 2 · The water", 3: "Act 3 · The forest" };
 const CAT_COLOR: Record<string, string> = {
   warning: "#f5c542", alert: "#f5c542", meteorology: "#9ec5ff", wind: "#ffb86b", power: "#c792ea",
   road: "#d0d0d0", rail: "#d0d0d0", impact: "#e0a070", structural: "#e0a070", death: "#f2f2f2", health: "#e0a070",
@@ -39,16 +40,22 @@ const state = {
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
 
 // ------------------------------------------------------------------ boot
+translateStatic();
+document.querySelectorAll<HTMLButtonElement>(".langs button").forEach((b) => {
+  b.classList.toggle("on", b.dataset.lang === LANG);
+  b.addEventListener("click", () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang as "en" | "pt"); });
+});
 setWorkerUrl(workerUrl);
 const data = await loadAll();
 if (!data.era5) {
   const n = $("#notice");
   n.hidden = false;
-  n.textContent = "ERA5 wind fields are not built yet (run npm run data once the Climate Data Store download has finished). Wind, gusts and pressure are hidden.";
+  n.textContent = tr("ERA5 wind fields are not built yet (run npm run data once the Climate Data Store download has finished). Wind, gusts and pressure are hidden.",
+    "Os campos de vento ERA5 ainda não foram gerados. Vento, rajadas e pressão estão ocultos.");
 } else if (data.era5.meta.source?.includes("Open-Meteo")) {
   const n = $("#notice");
   n.hidden = false;
-  n.textContent = "Wind fields: ERA5 via Open-Meteo, a temporary stand-in until the Climate Data Store download arrives.";
+  n.textContent = tr("Wind fields: ERA5 via Open-Meteo, a temporary stand-in until the Climate Data Store download arrives.", "Campos de vento: ERA5 via Open-Meteo, uma substituição temporária.");
 }
 
 // The area the satellite frames and ERA5 cover (16°W–5°W, 36°N–44°N), less the outer 8 % where both fade out:
@@ -59,8 +66,8 @@ const map: MLMap = new MLMap({
   style: "https://tiles.openfreemap.org/styles/dark",
   ...(CHAPTERS[0].camera.fit ? { bounds: DATA_BOX } : { center: CHAPTERS[0].camera.center, zoom: CHAPTERS[0].camera.zoom }),
   attributionControl: { compact: true, customAttribution: [
-    "Clouds: MTG IR © EUMETSAT", "Wind: ERA5 © ECMWF / Copernicus C3S" + (data.era5?.meta.source?.includes("Open-Meteo") ? " via Open-Meteo" : ""), "Rain: NASA GPM IMERG", "Floods: Copernicus EMS EMSR861/864",
-    "Rivers: SNIRH / APA", "Terrain: Mapzen terrain tiles (AWS Open Data)"] },
+    tr("Clouds", "Nuvens") + ": MTG IR © EUMETSAT", tr("Wind", "Vento") + ": ERA5 © ECMWF / Copernicus C3S" + (data.era5?.meta.source?.includes("Open-Meteo") ? " via Open-Meteo" : ""), tr("Rain", "Chuva") + ": NASA GPM IMERG", tr("Floods", "Cheias") + ": Copernicus EMS EMSR861/864",
+    tr("Rivers", "Rios") + ": SNIRH / APA", tr("Terrain: Mapzen terrain tiles (AWS Open Data)", "Relevo: Mapzen terrain tiles (AWS Open Data)")] },
   maxPitch: 75,
 });
 if (import.meta.env.DEV) (window as unknown as { __map: MLMap }).__map = map;
@@ -231,7 +238,31 @@ function pt(lon: number, lat: number, props: Record<string, unknown>): GeoJSON.F
   return { type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: props };
 }
 function esc(s: string) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!); }
-function srcLink(src: string) { return src.startsWith("http") ? `<a href="${esc(src)}" target="_blank" rel="noopener">source</a>` : esc(src); }
+/** Event places and plain-text citations in Portuguese; names that are already Portuguese pass through. */
+const PLACE_PT: Record<string, string> = {
+  "+9 municipalities": "+9 concelhos", "25 AOIs": "25 áreas de interesse", "59 municipalities": "59 concelhos", "68 municipalities": "68 concelhos",
+  "A1 near Leiria": "A1 perto de Leiria", "A1 km 191.2": "A1 km 191,2", "Almourol, Tejo": "Almourol, Tejo", "Leiria aerodrome": "Aeródromo de Leiria",
+  "Leiria area (Coruche radar)": "Zona de Leiria (radar de Coruche)", "Leiria district": "Distrito de Leiria", "Leiria district coast": "Costa do distrito de Leiria",
+  "Leiria hospital": "Hospital de Leiria", "Coimbra and Castelo Branco AOIs": "Áreas de interesse de Coimbra e Castelo Branco", "Coast": "Costa",
+  "Coast Viana do Castelo to Setúbal": "Costa de Viana do Castelo a Setúbal", "Districts": "Distritos", "Mainland": "Continente", "Mainland / Leiria": "Continente / Leiria",
+  "Mainland to Spain": "Do continente para Espanha", "Mainly Viana do Castelo": "Sobretudo Viana do Castelo", "Monte Real Air Base": "Base Aérea de Monte Real",
+  "National": "Nacional", "North of Cabo Mondego": "A norte do Cabo Mondego", "Porto, Aveiro, Coimbra; all districts": "Porto, Aveiro, Coimbra; todos os distritos",
+  "Rail": "Ferrovia", "Rail network": "Rede ferroviária", "Santarém district": "Distrito de Santarém", "Tejo basin, Santarém district": "Bacia do Tejo, distrito de Santarém",
+  "West of Portuguese coast": "A oeste da costa portuguesa",
+};
+function placeText(p: string) { return PT ? PLACE_PT[p] ?? p : p; }
+const SRC_PT: Record<string, string> = {
+  "CNN/Lusa 28 Jan": "CNN/Lusa 28 jan", "E-REDES 29 Jan": "E-REDES 29 jan", "IPMA note; Iowa Mesonet METAR LPMR": "nota do IPMA; Iowa Mesonet METAR LPMR",
+  "IPMA technical note": "nota técnica do IPMA", "Observador A1 article": "Observador, artigo sobre a A1", "Observador victims article": "Observador, artigo sobre as vítimas",
+  "RTP Mondego live": "RTP, direto sobre o Mondego", "RTP live 28 Jan": "RTP, direto 28 jan", "SNIRH data/raw/snirh": "dados SNIRH", "Sábado live": "Sábado, direto",
+  "Sábado live; RTP live": "Sábado, direto; RTP, direto", "Wayback IPMA warnings 20260207202450": "avisos IPMA no Wayback 20260207202450",
+  "partidochega.pt hearing summary (snippet)": "partidochega.pt, resumo da audição (excerto)",
+};
+function srcLink(src: string) { return src.startsWith("http") ? `<a href="${esc(src)}" target="_blank" rel="noopener">${tr("source", "fonte")}</a>` : esc(PT ? SRC_PT[src] ?? src : src); }
+/** A decimal in the current language: 4.32 in English, 4,32 in Portuguese. */
+function dec(v: number, d: number) { const s = v.toFixed(d); return PT ? s.replace(".", ",") : s; }
+/** An event's text in the current language (the Portuguese column of events.csv when there is one). */
+function evText(e: EventItem) { return PT && e.textPt ? e.textPt : e.text; }
 const visCache: Record<string, boolean> = {};
 function setVis(id: string, on: boolean) {
   if (visCache[id] === on || !map.getLayer(id)) return;
@@ -276,47 +307,52 @@ const era5Gust = data.era5 ? data.era5.series("gust", ...MONTE_REAL) : [];
 const era5Msl = data.era5 ? data.era5.series("msl", ...MONTE_REAL) : [];
 
 const chartGust = new Chart(right, [
-  { label: "ERA5 at Monte Real", color: "#ffb86b", points: era5Gust },
+  { label: tr("ERA5 at Monte Real", "ERA5 em Monte Real"), color: "#ffb86b", points: era5Gust },
   { label: "METAR Monte Real", color: "#ffffff", kind: "dots", points: lpmr.map((o) => [o[0], o[2] != null ? o[2] * KMH_PER_KT : null]) },
-  { label: "Station peaks", color: "#ff5c5c", kind: "dots", points: data.peaks.map((p) => [p.t, p.kmh]) },
-], { title: "Wind gusts", unit: "km/h", yMin: 0, note: "Model gusts (line) miss the sting jet's core; dots are measured. Monte Real's sensor was destroyed after 05:00.",
-  gaps: lpmrGap ? [[lpmrGap[0], lpmrGap[1], "Monte Real sensor out"]] : [] });
+  { label: tr("Station peaks", "Máximos das estações"), color: "#ff5c5c", kind: "dots", points: data.peaks.map((p) => [p.t, p.kmh]) },
+], { title: tr("Wind gusts", "Rajadas de vento"), unit: "km/h", yMin: 0,
+  note: tr("Model gusts (line) miss the sting jet's core; dots are measured. Monte Real's sensor was destroyed after 05:00.",
+    "As rajadas do modelo (linha) falham o núcleo do sting jet; os pontos são medidos. O sensor de Monte Real foi destruído depois das 05:00."),
+  gaps: lpmrGap ? [[lpmrGap[0], lpmrGap[1], tr("Monte Real sensor out", "Sensor de Monte Real inoperacional")]] : [] });
 
 const chartMsl = new Chart(right, [
-  { label: "ERA5 at Monte Real", color: "#9ec5ff", points: era5Msl },
+  { label: tr("ERA5 at Monte Real", "ERA5 em Monte Real"), color: "#9ec5ff", points: era5Msl },
   { label: "METAR Monte Real", color: "#ffffff", kind: "dots", points: lpmr.map((o) => [o[0], o[4]]) },
-], { title: "Sea-level pressure", unit: "hPa" });
+], { title: tr("Sea-level pressure", "Pressão ao nível do mar"), unit: "hPa" });
 
 const chartPower = new Chart(right, [
-  { label: "Without power", color: "#c792ea", kind: "step", points: data.power.map(([t, v]) => [t, v / 1000]) },
+  { label: tr("Without power", "Sem eletricidade"), color: "#c792ea", kind: "step", points: data.power.map(([t, v]) => [t, v / 1000]) },
   { label: "", color: "#c792ea", kind: "dots", points: data.power.map(([t, v]) => [t, v / 1000]) },
-], { title: "Customers without power", unit: "thousand (press snapshots)", yMin: 0 });
+], { title: tr("Customers without power", "Clientes sem eletricidade"), unit: tr("thousand (press snapshots)", "milhares (valores da imprensa)"), yMin: 0 });
 
 const BASIN_COLORS: Record<string, string> = { Mondego: "#7fb3ff", Tejo: "#c79bff", Lis: "#5fd6c8" };
 const chartRain = rain ? new Chart(right, rain.meta.basins.map((b) => ({
-  label: b.name, color: BASIN_COLORS[b.river] ?? "#aaa",
+  label: PT ? ({ Mondego: "Bacia do Mondego", Tejo: "Tejo a montante de Almourol", Lis: "Bacia do Lis" } as Record<string, string>)[b.river] ?? b.name : b.name, color: BASIN_COLORS[b.river] ?? "#aaa",
   points: b.cumMm.map((v, k) => [rain.meta.t[k] + rain.meta.step, v] as [number, number]),
-})), { title: "Rain over the river basins", unit: "mm since 20 Jan, basin average", yMin: 0,
-  note: "Satellite estimate (IMERG Late run), not corrected with rain gauges; can be off by tens of percent." }) : null;
+})), { title: tr("Rain over the river basins", "Chuva nas bacias hidrográficas"), unit: tr("mm since 20 Jan, basin average", "mm desde 20 jan, média da bacia"), yMin: 0,
+  note: tr("Satellite estimate (IMERG Late run), not corrected with rain gauges; can be off by tens of percent.",
+    "Estimativa de satélite (IMERG Late run), sem correção com udómetros; pode errar em dezenas de por cento.") }) : null;
 
 const levelGauges = data.gauges.filter((g) => g.kind === "level");
 const chartLevels = new Chart(right, levelGauges.map((g) => ({ label: g.name, color: gaugeColors[g.name] ?? "#aaa", points: g.series })),
-  { title: "River levels (SNIRH)", unit: "m above gauge zero", note: "Penacova's record ends at noon on 31 Jan; Conraria starts on 25 Jan.",
-    gaps: [[at(1, 31, 12), at(2, 21), "Penacova silent"]] });
+  { title: tr("River levels (SNIRH)", "Níveis dos rios (SNIRH)"), unit: tr("m above gauge zero", "m acima do zero da escala"),
+    note: tr("Penacova's record ends at noon on 31 Jan; Conraria starts on 25 Jan.", "O registo de Penacova termina ao meio-dia de 31 jan; o de Conraria começa a 25 jan."),
+    gaps: [[at(1, 31, 12), at(2, 21), tr("Penacova silent", "Penacova sem dados")]] });
 
 const resGauges = data.gauges.filter((g) => g.kind === "volume");
 const chartRes = new Chart(right, resGauges.map((g) => ({
   label: g.name, color: gaugeColors[g.name] ?? "#aaa", kind: "step" as const,
   points: g.series.map(([t, v]) => [t, v - g.series[0][1]] as [number, number]),
-})), { title: "Reservoir storage change", unit: "hm³ since 20 Jan (daily)" });
+})), { title: tr("Reservoir storage change", "Variação do armazenamento nas albufeiras"), unit: tr("hm³ since 20 Jan (daily)", "hm³ desde 20 jan (diário)") });
 
 const chartForest = forestMeta ? new Chart(right, [
-  { label: "Forest down (timed by gust peak)", color: "#e8843a", kind: "step", maxGap: 5000, points: [...forestMeta.a.cumHa.map((v, k) => [forestMeta.a.t0 + k * forestMeta.a.step, v] as [number, number]),
+  { label: tr("Forest down (timed by gust peak)", "Floresta caída (hora da rajada máxima)"), color: "#e8843a", kind: "step", maxGap: 5000, points: [...forestMeta.a.cumHa.map((v, k) => [forestMeta.a.t0 + k * forestMeta.a.step, v] as [number, number]),
     [ACTS[3][1], forestMeta.a.cumHa[forestMeta.a.cumHa.length - 1]]] },   // hold the total to the end of Act 3
-  { label: "Alerts inside damage map", color: ALERT_COLOR, maxGap: 30, points: forestMeta.b.cumHaInside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
-  { label: "Alerts elsewhere", color: "#6f8f3a", maxGap: 30, points: forestMeta.b.cumHaOutside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
-], { title: "Forest damage", unit: "ha, cumulative", yMin: 0,
-  note: "Copernicus mapped 14,803 ha (conservative, ~59 % accuracy); local estimates run far higher. Alerts are dated when a satellite first saw the change." }) : null;
+  { label: tr("Alerts inside damage map", "Alertas dentro do mapa de danos"), color: ALERT_COLOR, maxGap: 30, points: forestMeta.b.cumHaInside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
+  { label: tr("Alerts elsewhere", "Alertas noutros locais"), color: "#6f8f3a", maxGap: 30, points: forestMeta.b.cumHaOutside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
+], { title: tr("Forest damage", "Danos na floresta"), unit: tr("ha, cumulative", "ha, acumulado"), yMin: 0,
+  note: tr("Copernicus mapped 14,803 ha (conservative, ~59 % accuracy); local estimates run far higher. Alerts are dated when a satellite first saw the change.",
+    "O Copernicus cartografou 14 803 ha (conservador, ~59 % de exatidão); as estimativas locais são muito mais altas. Os alertas são datados do dia em que um satélite viu a mudança pela primeira vez.") }) : null;
 
 const charts = [chartGust, chartMsl, chartPower, ...(chartRain ? [chartRain] : []), chartLevels, chartRes, ...(chartForest ? [chartForest] : [])];
 const chartByKey: Partial<Record<ChartKey, Chart>> = { gust: chartGust, msl: chartMsl, power: chartPower, rain: chartRain ?? undefined,
@@ -349,9 +385,9 @@ function drawTicks() {
   const x = (t: number) => ((t - a) / (b - a)) * W;
   const parts: string[] = [];
   const gaps: [number, number, string][] = [
-    [a, data.sat.frames[0][0], "no satellite loop"], [data.sat.frames.at(-1)![0], b, "no satellite loop"],
+    [a, data.sat.frames[0][0], tr("no satellite loop", "sem animação de satélite")], [data.sat.frames.at(-1)![0], b, tr("no satellite loop", "sem animação de satélite")],
   ];
-  if (lpmrGap) gaps.push([lpmrGap[0], lpmrGap[1], "Monte Real sensor out"]);
+  if (lpmrGap) gaps.push([lpmrGap[0], lpmrGap[1], tr("Monte Real sensor out", "Sensor de Monte Real inoperacional")]);
   for (const [g0, g1, label] of gaps) {
     if (g1 <= a || g0 >= b) continue;
     parts.push(`<rect class="gap" x="${x(Math.max(g0, a))}" y="0" width="${x(Math.min(g1, b)) - x(Math.max(g0, a))}" height="30"><title>${label}</title></rect>`);
@@ -364,7 +400,7 @@ function drawTicks() {
   data.events.forEach((e, i) => {
     if (e.t < a || e.t > b) return;
     const c = CAT_COLOR[e.cat] ?? "#aaa";
-    parts.push(`<rect class="ev" data-i="${i}" x="${x(e.t) - 1.5}" y="${e.timeKnown ? 4 : 10}" width="3" height="${e.timeKnown ? 14 : 8}" fill="${c}"><title>${esc(fmtTime(e.t))} · ${esc(e.text)}</title></rect>`);
+    parts.push(`<rect class="ev" data-i="${i}" x="${x(e.t) - 1.5}" y="${e.timeKnown ? 4 : 10}" width="3" height="${e.timeKnown ? 14 : 8}" fill="${c}"><title>${esc(fmtTime(e.t))} · ${esc(evText(e))}</title></rect>`);
   });
   ticks.innerHTML = parts.join("");
 }
@@ -460,18 +496,19 @@ function setTime(t: number) {
   const a1On = !!breach && L.floods && state.act === 2 && t >= breach.t - 3 && t - breach.t < 60;
   setVis("a1-glow", a1On); setVis("a1-line", a1On); setVis("a1-label", a1On);
   setDataIf("breach-label", bOn ? (t >= A1_CLOSED ? "closed" : "breach") : "", () => bOn
-    ? [pt(breach!.lonlat[0], breach!.lonlat[1], { label: `Casais dike breaks · 17:00${t >= A1_CLOSED ? "\nA1 closed ~17:45" : ""}\n(approximate location)` })] : []);
+    ? [pt(breach!.lonlat[0], breach!.lonlat[1], { label: tr(`Casais dike breaks · 17:00${t >= A1_CLOSED ? "\nA1 closed ~17:45" : ""}\n(approximate location)`,
+      `Rotura do dique dos Casais · 17:00${t >= A1_CLOSED ? "\nA1 fechada ~17:45" : ""}\n(localização aproximada)`) })] : []);
   setDataIf("flood-outline", latest.map((p) => p.product).join(","), () => latest.map((p) => ({ type: "Feature", properties: {},
     geometry: { type: "LineString", coordinates: p.outline } })));
   const badges = $("#floodbadges");
   const passBadges = latest.map((p) => {
     const age = t - p.t;
     const ml = floodModel.label(p.aoi);
-    return `<div${age > 30 ? ' class="stale"' : ""}><b>${esc(p.aoi)}</b> · ${esc(p.sensor)} ${esc(fmtTime(p.t))} <span class="age">· seen ${age < 1 ? "now" : `${Math.round(age)} h ago`}</span>${ml ? `<br><span class="age">water shown: ${esc(ml)}</span>` : ""}</div>`;
+    return `<div${age > 30 ? ' class="stale"' : ""}><b>${esc(p.aoi)}</b> · ${esc(p.sensor)} ${esc(fmtTime(p.t))} <span class="age">· ${age < 1 ? tr("seen now", "visto agora") : tr(`seen ${Math.round(age)} h ago`, `visto há ${Math.round(age)} h`)}</span>${ml ? `<br><span class="age">${tr("water shown", "água mostrada")}: ${esc(ml)}</span>` : ""}</div>`;
   });
   // areas whose modelled water shows before their first satellite map
   const early = L.floods ? floodModel.areas().filter((a) => !latest.some((p) => p.aoi === a.aoi) && floodModel.label(a.aoi)).map((a) =>
-    `<div><b>${esc(a.aoi)}</b> · no satellite map yet<br><span class="age">water shown: ${esc(floodModel.label(a.aoi))}</span></div>`) : [];
+    `<div><b>${esc(a.aoi)}</b> · ${tr("no satellite map yet", "ainda sem mapa de satélite")}<br><span class="age">${tr("water shown", "água mostrada")}: ${esc(floodModel.label(a.aoi))}</span></div>`) : [];
   setHtml(badges, [...passBadges, ...early].join(""));
 
   // forest damage
@@ -480,10 +517,12 @@ function setTime(t: number) {
     const alerts = state.act !== 1;
     forest.update(t, true, alerts);
     const c = forest.counts(t);
-    const fmt = (v: number) => Math.round(v).toLocaleString("en-GB");
+    const fmt = num;
     fc_.hidden = false;
-    setHtml(fc_, `<div>Forest down: <b>${fmt(c.fallen)}</b> of ${fmt(c.total)} ha</div><div class="muted">Copernicus EMS damage map; time of fall from the ERA5 gust peak (modelled)</div>`
-      + (alerts ? `<div style="margin-top:4px">Satellite alerts so far: <b style="color:${ALERT_COLOR}">${fmt(c.detectedIn + c.detectedOut)}</b> ha</div><div class="muted">${fmt(c.detectedIn)} ha inside the damage map, ${fmt(c.detectedOut)} ha elsewhere (alerts also catch felling and salvage)</div>` : ""));
+    setHtml(fc_, tr(`<div>Forest down: <b>${fmt(c.fallen)}</b> of ${fmt(c.total)} ha</div><div class="muted">Copernicus EMS damage map; time of fall from the ERA5 gust peak (modelled)</div>`,
+        `<div>Floresta caída: <b>${fmt(c.fallen)}</b> de ${fmt(c.total)} ha</div><div class="muted">Mapa de danos Copernicus EMS; hora da queda pela rajada máxima do ERA5 (modelada)</div>`)
+      + (alerts ? tr(`<div style="margin-top:4px">Satellite alerts so far: <b style="color:${ALERT_COLOR}">${fmt(c.detectedIn + c.detectedOut)}</b> ha</div><div class="muted">${fmt(c.detectedIn)} ha inside the damage map, ${fmt(c.detectedOut)} ha elsewhere (alerts also catch felling and salvage)</div>`,
+        `<div style="margin-top:4px">Alertas de satélite até agora: <b style="color:${ALERT_COLOR}">${fmt(c.detectedIn + c.detectedOut)}</b> ha</div><div class="muted">${fmt(c.detectedIn)} ha dentro do mapa de danos, ${fmt(c.detectedOut)} ha noutros locais (os alertas também apanham cortes e abate de recuperação)</div>`) : ""));
   } else { forest?.update(t, false, false); fc_.hidden = true; }
 
   // gauges
@@ -494,9 +533,9 @@ function setTime(t: number) {
     const v = gv[gi];
     const [lo, hi] = gaugeRange.get(g)!;
     const color = gaugeColors[g.name] ?? "#4c9bff";
-    const label = v == null ? `${g.name}: no data` : g.kind === "volume" ? `${g.name} ${Math.round(v)} hm³` : `${g.name} ${v.toFixed(2)} m`;
+    const label = v == null ? `${g.name}: ${tr("no data", "sem dados")}` : g.kind === "volume" ? `${g.name} ${Math.round(v)} hm³` : `${g.name} ${dec(v, 2)} m`;
     gaugeFeats.push(pt(g.lon, g.lat, { color: v == null ? "#555" : color, label,
-      html: `<b>${esc(g.name)}</b> (${esc(g.river)})<br>${v == null ? "No reading at this time" : esc(label)}<br><span style="color:#9aa5b4">SNIRH site ${g.id} · range ${lo.toFixed(1)}–${hi.toFixed(1)} ${esc(g.unit)}</span>` }));
+      html: `<b>${esc(g.name)}</b> (${esc(g.river)})<br>${v == null ? tr("No reading at this time", "Sem leitura neste momento") : esc(label)}<br><span style="color:#9aa5b4">${tr("SNIRH site", "Estação SNIRH")} ${g.id} · ${tr("range", "intervalo")} ${dec(lo, 1)}–${dec(hi, 1)} ${esc(g.unit)}</span>` }));
     if (v != null && g.kind === "level") {
       const f = (v - lo) / (hi - lo || 1);
       const d = 0.0035;
@@ -521,8 +560,8 @@ function setTime(t: number) {
     const c = gustColor(p.kmh);
     return pt(p.lon, p.lat, { kmh: p.kmh, official: p.official, op: t - p.t < 1 ? 1 : 0.8, fresh: fresh(p), dead: isDead(p),
       color: isDead(p) ? "rgba(0,0,0,0)" : `rgb(${c[0]},${c[1]},${c[2]})`,
-      label: `${Math.round(p.kmh)}${p.official ? "" : "*"}${isDead(p) ? "\nsensor destroyed" : ""}`,
-      html: `<b>${esc(p.name)}</b><br>Gust ${p.kmh} km/h at ${esc(fmtTime(p.t, false))}${p.official ? "" : "<br><i>* not an IPMA station, not validated</i>"}${p.name.includes("Monte Real") ? "<br><i>Air Force station, not in IPMA's network; value cited by IPMA</i>" : ""}` });
+      label: `${Math.round(p.kmh)}${p.official ? "" : "*"}${isDead(p) ? tr("\nsensor destroyed", "\nsensor destruído") : ""}`,
+      html: `<b>${esc(placeText(p.name))}</b><br>${tr("Gust", "Rajada")} ${dec(p.kmh, p.kmh % 1 ? 1 : 0)} km/h ${tr("at", "às")} ${esc(fmtTime(p.t, false))}${p.official ? "" : tr("<br><i>* not an IPMA station, not validated</i>", "<br><i>* não é uma estação do IPMA, valor não validado</i>")}${p.name.includes("Monte Real") ? tr("<br><i>Air Force station, not in IPMA's network; value cited by IPMA</i>", "<br><i>Estação da Força Aérea, fora da rede do IPMA; valor citado pelo IPMA</i>") : ""}` });
   }));
 
   const rings = peaksNow.filter((p) => t - p.t < 0.5);
@@ -538,24 +577,24 @@ function setTime(t: number) {
     const model = top && data.era5 ? data.era5.sample("gust", Math.round(top.t), top.lon, top.lat) : NaN;
     big.hidden = false;
     setHtml(big, top
-      ? `<div class="num">${Math.round(top.kmh)}<span> km/h</span></div><div class="sub">strongest gust measured so far · ${esc(top.name)}, ${esc(fmtTime(top.t, false))}</div>`
-        + (Number.isFinite(model) ? `<div class="sub model">ERA5 model, same place and hour: ${Math.round(model)} km/h</div>` : "")
-      : `<div class="sub">waiting for the first station peak…</div>`);
+      ? `<div class="num">${Math.round(top.kmh)}<span> km/h</span></div><div class="sub">${tr("strongest gust measured so far", "rajada mais forte medida até agora")} · ${esc(placeText(top.name))}, ${esc(fmtTime(top.t, false))}</div>`
+        + (Number.isFinite(model) ? `<div class="sub model">${tr("ERA5 model, same place and hour", "modelo ERA5, mesmo local e hora")}: ${Math.round(model)} km/h</div>` : "")
+      : `<div class="sub">${tr("waiting for the first station peak…", "à espera do primeiro máximo numa estação…")}</div>`);
   } else if (state.mode === "story" && state.chapter?.bignum === "occ") {
     big.hidden = false;
     const rep = OCC.find(([ot]) => Math.abs(ot - t) < 0.25);   // at a reported time show the reported figure exactly
     const reported = !!rep;
     const n = rep ? rep[1] : Math.round(occAt(t) / 10) * 10;
     const approx = rep ? rep[0] === OCC[1][0] : false;   // the 08:00 figure was reported as "~1500"
-    setHtml(big, `<div class="num calm">${approx ? "~" : ""}${n.toLocaleString("en-GB")}</div><div class="sub">Civil Protection occurrences since 16:00 on 27 January</div>`
-      + `<div class="sub model">${reported ? "reported count" : "between reported counts (interpolated)"} · tree falls, collapsed structures, flooding</div>`);
+    setHtml(big, `<div class="num calm">${approx ? "~" : ""}${num(n)}</div><div class="sub">${tr("Civil Protection occurrences since 16:00 on 27 January", "Ocorrências da Proteção Civil desde as 16:00 de 27 de janeiro")}</div>`
+      + `<div class="sub model">${reported ? tr("reported count", "valor divulgado") : tr("between reported counts (interpolated)", "entre valores divulgados (interpolado)")} · ${tr("tree falls, collapsed structures, flooding", "quedas de árvores, estruturas colapsadas, inundações")}</div>`);
   } else big.hidden = true;
 
   // quiet death markers
   const showDeaths = state.mode === "story" && !!state.chapter?.deaths;
   const deathsNow = showDeaths ? DEATHS.filter((d) => d.t <= t) : [];
   setDataIf("deaths", deathsNow.length + "", () => deathsNow.map((d) => pt(d.lon, d.lat, { label: d.text, anchor: d.anchor,
-    html: `<b>${esc(fmtTime(d.t))}</b><br>${esc(d.text)}<br><a href="${VICTIMS_SRC}" target="_blank" rel="noopener">source</a>` })));
+    html: `<b>${esc(fmtTime(d.t))}</b><br>${esc(d.text)}<br><a href="${VICTIMS_SRC}" target="_blank" rel="noopener">${tr("source", "fonte")}</a>` })));
 
   // events near the current time
   const win = state.act === 1 ? 6 : state.act === 2 ? 48 : 24 * 7;
@@ -563,7 +602,7 @@ function setTime(t: number) {
   const evOp = (e: EventItem) => Math.round((1 - (t - e.t) / win) * 10) / 10;   // fade in tenths: re-push 10× per window, not every frame
   setDataIf("events", evNow.map((e) => `${e.t}:${evOp(e)}`).join(","), () => evNow.map((e) =>
     pt(e.lon!, e.lat!, { color: CAT_COLOR[e.cat] ?? "#aaa", where: e.where, op: evOp(e),
-      html: `<b>${esc(fmtTime(e.t))}</b> · ${esc(e.place)}<br>${esc(e.text)}<br><span style="color:#9aa5b4">confidence ${e.conf}${e.where === "town" ? " · placed at town centre" : ""}</span>` })));
+      html: `<b>${esc(fmtTime(e.t))}</b> · ${esc(placeText(e.place))}<br>${esc(evText(e))}<br><span style="color:#9aa5b4">${tr("confidence", "confiança")} ${e.conf}${e.where === "town" ? tr(" · placed at town centre", " · colocado no centro da localidade") : ""}</span>` })));
 
   updateFeed();
   updateCharts();
@@ -571,7 +610,7 @@ function setTime(t: number) {
 
 function updateCharts() {
   const t = state.t;
-  const f1 = (v: number | null, u = "", d = 0) => (v == null || Number.isNaN(v) ? "–" : `${v.toFixed(d)}${u}`);
+  const f1 = (v: number | null, u = "", d = 0) => (v == null || Number.isNaN(v) ? "–" : `${dec(v, d)}${u}`);
   const lastObs = (i: number) => { let v: number | null = null; for (const o of lpmr) { if (o[0] > t) break; if (t - o[0] < 1.1) v = o[i]; } return v; };
   const lg = lastObs(2);
   chartGust.setTime(t, [
@@ -583,15 +622,15 @@ function updateCharts() {
     { label: "Monte Real", value: f1(lastObs(4), "", 0), color: "#fff" },
   ]);
   const pw = [...data.power].reverse().find(([pt0]) => pt0 <= t);
-  chartPower.setTime(t, [{ label: pw ? `as of ${fmtTime(pw[0])}` : "no figure yet", value: pw ? `${Math.round(pw[1] / 1000)}k` : "–", color: "#c792ea" }]);
+  chartPower.setTime(t, [{ label: pw ? tr(`as of ${fmtTime(pw[0])}`, `às ${fmtTime(pw[0])}`) : tr("no figure yet", "ainda sem valor"), value: pw ? `${Math.round(pw[1] / 1000)}${tr("k", " mil")}` : "–", color: "#c792ea" }]);
   if (chartRain && rain) chartRain.setTime(t, rain.meta.basins.map((b) => {
     const tot = rain.basinTotal(b, t), r = rain.basinRate(b, t);
-    return { label: b.river, value: tot == null ? "–" : `${Math.round(tot)} mm${r != null && r >= 0.1 ? ` · ${r.toFixed(1)}/h` : ""}`, color: BASIN_COLORS[b.river] ?? "#aaa" };
+    return { label: b.river, value: tot == null ? "–" : `${Math.round(tot)} mm${r != null && r >= 0.1 ? ` · ${dec(r, 1)}/h` : ""}`, color: BASIN_COLORS[b.river] ?? "#aaa" };
   }));
   chartLevels.setTime(t, levelGauges.map((g) => ({ label: g.name.replace(" (Coimbra)", ""), value: f1(valueAt(g.series, t), " m", 2), color: gaugeColors[g.name] ?? "#aaa" })));
   if (chartForest && forest) { const c = forest.counts(t); chartForest.setTime(t, [
-    { label: "Down", value: `${Math.round(c.fallen).toLocaleString("en-GB")} ha`, color: "#e8843a" },
-    { label: "Alerts", value: `${Math.round(c.detectedIn + c.detectedOut).toLocaleString("en-GB")} ha`, color: ALERT_COLOR }]); }
+    { label: tr("Down", "Caída"), value: `${num(c.fallen)} ha`, color: "#e8843a" },
+    { label: tr("Alerts", "Alertas"), value: `${num(c.detectedIn + c.detectedOut)} ha`, color: ALERT_COLOR }]); }
   chartRes.setTime(t, resGauges.map((g) => { const v = valueAt(g.series, t, 26); return { label: g.name, value: v == null ? "–" : `${v - g.series[0][1] > 0 ? "+" : ""}${Math.round(v - g.series[0][1])}`, color: gaugeColors[g.name] ?? "#aaa" }; }));
 }
 
@@ -608,7 +647,7 @@ function updateFeed() {
     const li = document.createElement("li");
     li.style.setProperty("--c", CAT_COLOR[e.cat] ?? "#aaa");
     if (e.t > t) li.className = "future";
-    li.innerHTML = `<div class="meta"><span>${esc(e.timeKnown ? fmtTime(e.t) : fmtDay(e.t) + " (time unknown)")}</span><span>${esc(e.place)}</span><span class="conf" title="Source confidence">${e.conf}</span></div>${esc(e.text)} <span class="meta">${srcLink(e.src)}</span>`;
+    li.innerHTML = `<div class="meta"><span>${esc(e.timeKnown ? fmtTime(e.t) : fmtDay(e.t) + tr(" (time unknown)", " (hora desconhecida)"))}</span><span>${esc(placeText(e.place))}</span><span class="conf" title="${tr("Source confidence", "Confiança na fonte")}">${e.conf}</span></div>${esc(evText(e))} <span class="meta">${srcLink(e.src)}</span>`;
     li.addEventListener("click", (ev) => {
       if ((ev.target as Element).tagName === "A") return;
       setTime(e.t);
@@ -644,38 +683,43 @@ function drawLegend() {
   const L = effectiveLayers();
   const parts: string[] = [];
   const chips: [string, string][] = [];
-  if (L.gust && data.era5) chips.push(["Gusts", "linear-gradient(90deg,#f0d25a,#e64632,#781488)"]);
-  else if (L.wind && data.era5) chips.push(["Wind", "#dfe6ee"]);
-  if (L.rain && rain) chips.push(["Rain", "linear-gradient(90deg,#326eff,#c83cdc)"]);
-  if (L.floods) chips.push(["Flood water", "#3c96f5"]);
-  if (L.gauges) chips.push(["Rivers", `linear-gradient(90deg,${LEVEL_STOPS.map(([, c]) => c).join(",")})`]);
-  if (L.forest && forest) chips.push(["Forest damage", SEVERITY_COLORS[3]]);
-  if (L.sat) chips.push(["Clouds", "#b8c2cc"]);
+  if (L.gust && data.era5) chips.push([tr("Gusts", "Rajadas"), "linear-gradient(90deg,#f0d25a,#e64632,#781488)"]);
+  else if (L.wind && data.era5) chips.push([tr("Wind", "Vento"), "#dfe6ee"]);
+  if (L.rain && rain) chips.push([tr("Rain", "Chuva"), "linear-gradient(90deg,#326eff,#c83cdc)"]);
+  if (L.floods) chips.push([tr("Flood water", "Água de cheia"), "#3c96f5"]);
+  if (L.gauges) chips.push([tr("Rivers", "Rios"), `linear-gradient(90deg,${LEVEL_STOPS.map(([, c]) => c).join(",")})`]);
+  if (L.forest && forest) chips.push([tr("Forest damage", "Danos na floresta"), SEVERITY_COLORS[3]]);
+  if (L.sat) chips.push([tr("Clouds", "Nuvens"), "#b8c2cc"]);
   if ((L.gust || L.wind) && data.era5) {
     const stops = [40, 70, 90, 110, 130, 160, 200].map((k, i, a) => { const c = gustColor(k); return `rgba(${c[0]},${c[1]},${c[2]},${Math.max(c[3], 60) / 255}) ${(i / (a.length - 1)) * 100}%`; });
-    parts.push(`<div>Gusts, ERA5 (km/h) · max in previous hour</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>40</span><span>90</span><span>130</span><span>200</span></div>`);
-    parts.push(`<div>Dots: measured station peaks · * not validated</div>`);
+    parts.push(`<div>${tr("Gusts, ERA5 (km/h) · max in previous hour", "Rajadas, ERA5 (km/h) · máximo na hora anterior")}</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>40</span><span>90</span><span>130</span><span>200</span></div>`);
+    parts.push(`<div>${tr("Dots: measured station peaks · * not validated", "Pontos: máximos medidos nas estações · * não validado")}</div>`);
   }
   if (L.rain && rain) {
     const stops = [0.3, ...RAIN_LEGEND, 30].map((k, i, a) => { const c = rainColor(k); return `rgba(${c[0]},${c[1]},${c[2]},${Math.max(c[3], 90) / 255}) ${(i / (a.length - 1)) * 100}%`; });
-    parts.push(`<div>Rain, satellite estimate (NASA IMERG, mm/h, half-hourly)</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>0.5</span><span>4</span><span>15</span><span>30</span></div>`);
+    parts.push(`<div>${tr("Rain, satellite estimate (NASA IMERG, mm/h, half-hourly)", "Chuva, estimativa de satélite (NASA IMERG, mm/h, de meia em meia hora)")}</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>${dec(0.5, 1)}</span><span>4</span><span>15</span><span>30</span></div>`);
   }
   if (L.floods) {
-    parts.push(`<div><span style="color:#4c9bff">■</span> Flooded area seen by radar satellite (Copernicus EMS), fading as it ages; dashed line = mapped area</div>`);
-    if (modelData) parts.push(`<div><span style="color:#3c96f5">■</span> Water between satellite maps, interpolated along the terrain; <span style="color:#aaebff">■</span> edge advancing or receding. Before the first map: scaled by the gauge; after the last: held. An estimate, not a flood simulation.</div>`);
+    parts.push(tr(`<div><span style="color:#4c9bff">■</span> Flooded area seen by radar satellite (Copernicus EMS), fading as it ages; dashed line = mapped area</div>`,
+      `<div><span style="color:#4c9bff">■</span> Área inundada vista por satélite radar (Copernicus EMS), a desvanecer com o tempo; linha tracejada = área cartografada</div>`));
+    if (modelData) parts.push(tr(`<div><span style="color:#3c96f5">■</span> Water between satellite maps, interpolated along the terrain; <span style="color:#aaebff">■</span> edge advancing or receding. Before the first map: scaled by the gauge; after the last: held. An estimate, not a flood simulation.</div>`,
+      `<div><span style="color:#3c96f5">■</span> Água entre mapas de satélite, interpolada ao longo do terreno; <span style="color:#aaebff">■</span> rebordo a avançar ou a recuar. Antes do primeiro mapa: escalada pela estação hidrométrica; depois do último: mantida. Uma estimativa, não uma simulação de cheia.</div>`));
   }
   if (L.gauges) {
-    parts.push(`<div>River level within its own range this period (SNIRH gauges); streaks move faster when higher</div><div class="ramp" style="background:linear-gradient(90deg,${LEVEL_STOPS.map(([f, c]) => `${c} ${f * 100}%`).join(",")})"></div><div class="row"><span>lowest</span><span>peak</span></div>`);
-    parts.push(`<div><span style="color:#6b7480">┅</span> gauge silent · <span style="color:#2c5d8a">━</span> no gauge · reservoirs coloured by how full</div>`);
-    if (L.terrain) parts.push(`<div>Columns: gauge level within its own range</div>`);
+    parts.push(`<div>${tr("River level within its own range this period (SNIRH gauges); streaks move faster when higher", "Nível do rio dentro do seu próprio intervalo neste período (estações SNIRH); os traços andam mais depressa quando está mais alto")}</div><div class="ramp" style="background:linear-gradient(90deg,${LEVEL_STOPS.map(([f, c]) => `${c} ${f * 100}%`).join(",")})"></div><div class="row"><span>${tr("lowest", "mínimo")}</span><span>${tr("peak", "máximo")}</span></div>`);
+    parts.push(tr(`<div><span style="color:#6b7480">┅</span> gauge silent · <span style="color:#2c5d8a">━</span> no gauge · reservoirs coloured by how full</div>`,
+      `<div><span style="color:#6b7480">┅</span> estação sem dados · <span style="color:#2c5d8a">━</span> sem estação · albufeiras coloridas pelo enchimento</div>`));
+    if (L.terrain) parts.push(`<div>${tr("Columns: gauge level within its own range", "Colunas: nível da estação dentro do seu intervalo")}</div>`);
   }
   if (L.forest && forest) {
-    parts.push(`<div>Wind-damaged forest (Copernicus EMS): <span style="color:${SEVERITY_COLORS[1]}">■</span> low <span style="color:${SEVERITY_COLORS[2]}">■</span> moderate <span style="color:${SEVERITY_COLORS[3]}">■</span> high; appears at the local gust peak (modelled)</div>`);
-    if (state.act !== 1) parts.push(`<div><span style="color:${ALERT_COLOR}">■</span> Satellite disturbance alert, on the day first seen (Global Forest Watch)</div>`);
+    parts.push(tr(`<div>Wind-damaged forest (Copernicus EMS): <span style="color:${SEVERITY_COLORS[1]}">■</span> low <span style="color:${SEVERITY_COLORS[2]}">■</span> moderate <span style="color:${SEVERITY_COLORS[3]}">■</span> high; appears at the local gust peak (modelled)</div>`,
+      `<div>Floresta danificada pelo vento (Copernicus EMS): <span style="color:${SEVERITY_COLORS[1]}">■</span> baixo <span style="color:${SEVERITY_COLORS[2]}">■</span> moderado <span style="color:${SEVERITY_COLORS[3]}">■</span> alto; aparece na hora da rajada máxima local (modelada)</div>`));
+    if (state.act !== 1) parts.push(tr(`<div><span style="color:${ALERT_COLOR}">■</span> Satellite disturbance alert, on the day first seen (Global Forest Watch)</div>`,
+      `<div><span style="color:${ALERT_COLOR}">■</span> Alerta de perturbação por satélite, no dia em que foi visto pela primeira vez (Global Forest Watch)</div>`));
   }
-  if (L.sat) parts.push(`<div>Clouds: MTG infrared 10.5 µm © EUMETSAT</div>`);
+  if (L.sat) parts.push(`<div>${tr("Clouds: MTG infrared 10.5 µm © EUMETSAT", "Nuvens: infravermelho MTG 10,5 µm © EUMETSAT")}</div>`);
   const lg = $("#legend");
-  lg.innerHTML = `<button class="lg-head" aria-expanded="${legendOpen}">${chips.map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join("")}<span class="lg-more">${legendOpen ? "hide key ▾" : "key ▸"}</span></button><div class="lg-body">${parts.join("")}</div>`;
+  lg.innerHTML = `<button class="lg-head" aria-expanded="${legendOpen}">${chips.map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join("")}<span class="lg-more">${legendOpen ? tr("hide key ▾", "ocultar legenda ▾") : tr("key ▸", "legenda ▸")}</span></button><div class="lg-body">${parts.join("")}</div>`;
   lg.classList.toggle("closed", !legendOpen);
   lg.hidden = parts.length === 0;
 }
@@ -730,10 +774,10 @@ document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.a
 // Oleiro) is left out: Leiria's mayor later said it was not caused by the storm.
 const VICTIMS_SRC = "https://observador.pt/2026/01/28/da-sao-tomense-recem-chegada-ao-entregador-de-pao-quem-sao-as-vitimas-mortais-da-depressao-kristin/";
 const DEATHS: { t: number; lon: number; lat: number; text: string; anchor: "left" | "right" | "top" }[] = [
-  { t: at(1, 28, 11, 50), lon: -8.3487, lat: 37.264, text: "Silves · a car swept away by a flooded stream", anchor: "right" },
-  { t: at(1, 28, 15, 7), lon: -8.9889, lat: 38.9121, text: "Vila Franca de Xira · a tree falls on a van", anchor: "right" },
-  { t: at(1, 28, 15, 7), lon: -8.8071, lat: 39.7438, text: "Leiria · two deaths", anchor: "left" },
-  { t: at(1, 28, 17, 30), lon: -8.9299, lat: 39.7496, text: "Marinha Grande · one death", anchor: "top" },
+  { t: at(1, 28, 11, 50), lon: -8.3487, lat: 37.264, text: tr("Silves · a car swept away by a flooded stream", "Silves · carro arrastado por uma ribeira transbordada"), anchor: "right" },
+  { t: at(1, 28, 15, 7), lon: -8.9889, lat: 38.9121, text: tr("Vila Franca de Xira · a tree falls on a van", "Vila Franca de Xira · árvore cai sobre uma carrinha"), anchor: "right" },
+  { t: at(1, 28, 15, 7), lon: -8.8071, lat: 39.7438, text: tr("Leiria · two deaths", "Leiria · duas mortes"), anchor: "left" },
+  { t: at(1, 28, 17, 30), lon: -8.9299, lat: 39.7496, text: tr("Marinha Grande · one death", "Marinha Grande · uma morte"), anchor: "top" },
 ];
 // Civil Protection (ANEPC) occurrences since 16:00 on 27 January, as reported; the readout interpolates between them.
 const OCC: [number, number][] = [[at(1, 27, 16), 0], [at(1, 28, 8), 1500], [at(1, 28, 12), 3300], [at(1, 28, 14), 4183], [at(1, 28, 22), 5463]];
@@ -750,7 +794,13 @@ function occAt(t: number): number {
 /** True while a story title card (the cold open or an act card) is on screen: the map stays uncluttered. */
 function onCard() { return state.mode === "story" && !!(state.chapter?.cover || state.chapter?.actcard); }
 // The closing chapter: the totals across the three acts, the sources, and where to go next.
-const END_FIGS: [string, string, boolean?][] = [   // third value: a measured extreme, shown in red
+const END_FIGS: [string, string, boolean?][] = PT ? [
+  ["176 km/h", "rajada mais forte medida, Base Aérea de Monte Real (IPMA)", true],
+  ["~1 000 000", "clientes sem eletricidade no pico (E-REDES)"],
+  ["~460 mm", "de chuva na bacia do Mondego, 26 jan – 13 fev (NASA IMERG)"],
+  ["3500", "pessoas retiradas do Baixo Mondego depois da rotura dos Casais"],
+  ["14 803 ha", "de floresta cartografada como danificada pelo vento (Copernicus EMS)"],
+] : [   // third value: a measured extreme, shown in red
   ["176 km/h", "strongest gust measured, Monte Real air base (IPMA)", true],
   ["~1,000,000", "electricity customers cut off at the peak (E-REDES)"],
   ["~460 mm", "of rain on the Mondego basin, 26 Jan – 13 Feb (NASA IMERG)"],
@@ -758,15 +808,15 @@ const END_FIGS: [string, string, boolean?][] = [   // third value: a measured ex
   ["14,803 ha", "of forest mapped as wind-damaged (Copernicus EMS)"],
 ];
 const END_SOURCES: [string, string][] = [
-  ["Clouds: EUMETSAT MTG infrared", "https://view.eumetsat.int/"],
-  ["Wind: ERA5 reanalysis, Copernicus Climate Data Store", "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"],
-  ["Rain: NASA GPM IMERG", "https://gpm.nasa.gov/data/imerg"],
-  ["Rivers and reservoirs: SNIRH / APA", "https://snirh.apambiente.pt/"],
-  ["Flood maps: Copernicus EMS EMSR861", "https://rapidmapping.emergency.copernicus.eu/EMSR861/"],
-  ["Flood maps: Copernicus EMS EMSR864", "https://rapidmapping.emergency.copernicus.eu/EMSR864/"],
-  ["Forest damage: Copernicus EMS EMSN233", "https://riskandrecovery.emergency.copernicus.eu/EMSN233/"],
-  ["Forest alerts: Global Forest Watch", "https://www.globalforestwatch.org/"],
-  ["Station gusts: IPMA", "https://www.ipma.pt/"],
+  [tr("Clouds: EUMETSAT MTG infrared", "Nuvens: infravermelho MTG da EUMETSAT"), "https://view.eumetsat.int/"],
+  [tr("Wind: ERA5 reanalysis, Copernicus Climate Data Store", "Vento: reanálise ERA5, Copernicus Climate Data Store"), "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"],
+  [tr("Rain: NASA GPM IMERG", "Chuva: NASA GPM IMERG"), "https://gpm.nasa.gov/data/imerg"],
+  [tr("Rivers and reservoirs: SNIRH / APA", "Rios e albufeiras: SNIRH / APA"), "https://snirh.apambiente.pt/"],
+  [tr("Flood maps: Copernicus EMS EMSR861", "Mapas de cheias: Copernicus EMS EMSR861"), "https://rapidmapping.emergency.copernicus.eu/EMSR861/"],
+  [tr("Flood maps: Copernicus EMS EMSR864", "Mapas de cheias: Copernicus EMS EMSR864"), "https://rapidmapping.emergency.copernicus.eu/EMSR864/"],
+  [tr("Forest damage: Copernicus EMS EMSN233", "Danos na floresta: Copernicus EMS EMSN233"), "https://riskandrecovery.emergency.copernicus.eu/EMSN233/"],
+  [tr("Forest alerts: Global Forest Watch", "Alertas florestais: Global Forest Watch"), "https://www.globalforestwatch.org/"],
+  [tr("Station gusts: IPMA", "Rajadas nas estações: IPMA"), "https://www.ipma.pt/"],
 ];
 function endingHtml(): HTMLElement {
   const d = document.createElement("div"); d.className = "ending";
@@ -777,7 +827,7 @@ function endingHtml(): HTMLElement {
     const sp = document.createElement("span"); sp.textContent = what;
     f.append(b, sp); figs.appendChild(f);
   }
-  const h = document.createElement("h3"); h.textContent = "Sources";
+  const h = document.createElement("h3"); h.textContent = tr("Sources", "Fontes");
   const ul = document.createElement("ul"); ul.className = "end-sources";
   for (const [name, url] of END_SOURCES) {
     const li = document.createElement("li"); const a = document.createElement("a");
@@ -785,9 +835,9 @@ function endingHtml(): HTMLElement {
     li.appendChild(a); ul.appendChild(li);
   }
   const btns = document.createElement("div"); btns.className = "end-btns";
-  const ex = document.createElement("button"); ex.textContent = "Explore the events and their sources";
+  const ex = document.createElement("button"); ex.textContent = tr("Explore the events and their sources", "Explorar os acontecimentos e as suas fontes");
   ex.addEventListener("click", () => setMode("explore"));
-  const again = document.createElement("button"); again.textContent = "Watch from the start";
+  const again = document.createElement("button"); again.textContent = tr("Watch from the start", "Ver desde o início");
   again.addEventListener("click", () => { $("#left").scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("ch-open")?.scrollIntoView({ behavior: "smooth" }); });
   btns.append(ex, again);
   d.append(figs, h, ul, btns);

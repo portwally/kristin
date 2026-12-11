@@ -292,3 +292,10 @@ section.chart.hero h3 { font-size: 18px; }
 
 /* act title chapters work as section headings: always at full brightness */
 .chapter.actchap { opacity: 1; }
+
+/* language switch */
+.langs { display: flex; gap: 2px; margin-left: 10px; }
+.langs button { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 7px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.langs button.on { background: #1f2a38; color: var(--text); border-color: #3d6aa8; }
+@media (max-width: 760px) { .langs { margin-left: 4px; } .langs button { padding: 3px 6px; font-size: 11px; } }
+

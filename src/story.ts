@@ -1,6 +1,8 @@
 // Story chapters (concept B). Each chapter sets the clock, the camera and which layers matter.
 // Every figure here comes from data/events.csv or the SNIRH series; sources are listed in the event feed.
 import { at } from "./data";
+import { PT } from "./i18n";
+import { STORY_PT } from "./story_pt";
 
 export type ChartKey = "gust" | "msl" | "power" | "rain" | "levels" | "res" | "forest";
 
@@ -153,3 +155,7 @@ export const CHAPTERS: Chapter[] = [
     t: at(4, 30), camera: { center: [-8.45, 39.75], zoom: 7.4, pitch: 20 }, layers: { forest: true }, chart: "forest", ending: true,
   },
 ];
+
+// Portuguese: same chapters, same figures, text from story_pt.ts
+if (PT) for (const c of CHAPTERS) Object.assign(c, STORY_PT[c.id] ?? {});
+

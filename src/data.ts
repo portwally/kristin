@@ -1,10 +1,11 @@
 // Loading and sampling of the prepared data in public/data.
+import { PT } from "./i18n";
 // Time everywhere is "hours since 2026-01-26 00:00 UTC" (UTC = WET in winter).
 
 export const T0 = Date.UTC(2026, 0, 26, 0);
 
 export interface EventItem {
-  t: number; timeKnown: boolean; place: string; text: string; cat: string;
+  t: number; timeKnown: boolean; place: string; text: string; textPt?: string; cat: string;
   conf: "H" | "M" | "L"; src: string; lon: number | null; lat: number | null; where: string | null;
 }
 export interface GustPeak { t: number; kmh: number; name: string; lon: number; lat: number; official: boolean }
@@ -142,8 +143,9 @@ export async function loadAll(): Promise<Data> {
 }
 
 // ------------------------------------------------------------------ time helpers
-const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DOW = PT ? ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MON = PT ? ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+  : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function toDate(t: number) { return new Date(T0 + Math.round(t * 60) * 60_000); }
 
