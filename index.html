@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kristin · Storm and floods in central Portugal, Jan–Apr 2026</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header id="top">
+      <div class="brand">
+        <h1>Kristin</h1>
+        <p>Storm and floods in central Portugal · 27 Jan – 30 Apr 2026 · reconstruction</p>
+      </div>
+      <nav class="acts" aria-label="Acts">
+        <button data-act="1" class="on">Act 1 · The wind</button>
+        <button data-act="2">Act 2 · The water</button>
+        <button data-act="3">Act 3 · The forest</button>
+      </nav>
+      <nav class="modes" aria-label="Mode">
+        <button data-mode="story" class="on">Story</button>
+        <button data-mode="explore">Explore</button>
+      </nav>
+    </header>
+
+    <main>
+      <aside id="left">
+        <div id="story"></div>
+        <div id="explore" hidden>
+          <fieldset class="toggles">
+            <legend>Layers</legend>
+            <label><input type="checkbox" data-layer="sat" checked /> Satellite infrared</label>
+            <label><input type="checkbox" data-layer="gust" checked /> Gust field (ERA5)</label>
+            <label><input type="checkbox" data-layer="wind" checked /> Wind particles (ERA5)</label>
+            <label><input type="checkbox" data-layer="rain" checked /> Rain (NASA IMERG satellite)</label>
+            <label><input type="checkbox" data-layer="floods" checked /> Observed flood extent</label>
+            <label><input type="checkbox" data-layer="gauges" checked /> Rivers, gauges, reservoirs</label>
+            <label><input type="checkbox" data-layer="forest" checked /> Forest damage</label>
+            <label><input type="checkbox" data-layer="terrain" /> 3D terrain</label>
+          </fieldset>
+          <h2 class="feedhead">Events near this time</h2>
+          <ol id="feed"></ol>
+        </div>
+      </aside>
+
+      <section id="mapwrap">
+        <div id="map"></div>
+        <canvas id="particles"></canvas>
+        <canvas id="streaks"></canvas>
+        <div id="clock"><span class="when"></span><span class="tz">WET = UTC</span></div>
+        <div id="legend"></div>
+        <div id="floodbadges"></div>
+        <div id="forestcount" hidden></div>
+        <div id="notice" hidden></div>
+      </section>
+
+      <aside id="right"></aside>
+    </main>
+
+    <footer id="timeline">
+      <button id="play" aria-label="Play">▶</button>
+      <select id="speed" aria-label="Speed">
+        <option value="1">1 h/s</option>
+        <option value="3" selected>3 h/s</option>
+        <option value="8">8 h/s</option>
+        <option value="24">1 day/s</option>
+        <option value="168">1 week/s</option>
+      </select>
+      <div id="track">
+        <svg id="ticks"></svg>
+        <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Time" />
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

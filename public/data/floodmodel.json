@@ -1,0 +1,311 @@
+{
+ "note": "Flood extent between Copernicus EMS satellite passes, interpolated along the terrain: new water advances from existing water, receding water dries farthest first. Outside the pass window the extent is scaled by the gauge level. An estimate, not a flood simulation.",
+ "areas": [
+  {
+   "aoi": "Coimbra",
+   "coords": [
+    [
+     -8.884506225585938,
+     40.26983390742804
+    ],
+    [
+     -8.350982666015625,
+     40.26983390742804
+    ],
+    [
+     -8.350982666015625,
+     39.91315967072844
+    ],
+    [
+     -8.884506225585938,
+     39.91315967072844
+    ]
+   ],
+   "width": 1554,
+   "height": 1358,
+   "gauge": "Ponte Santa Clara (Coimbra)",
+   "breach": {
+    "lonlat": [
+     -8.4795,
+     40.2285
+    ],
+    "t": 401,
+    "pass": "EMSR864_AOI05_DEL_MONIT03_v1"
+   },
+   "passes": [
+    {
+     "t": 162.567,
+     "product": "EMSR861_AOI05_DEL_PRODUCT_v1",
+     "sensor": "Sentinel-1",
+     "km2": 96.2
+    },
+    {
+     "t": 294.45,
+     "product": "EMSR864_AOI05_DEL_PRODUCT_v2",
+     "sensor": "RADARSAT-2",
+     "km2": 118.9
+    },
+    {
+     "t": 318.583,
+     "product": "EMSR864_AOI05_DEL_MONIT01_v1",
+     "sensor": "Sentinel-1",
+     "km2": 102.1
+    },
+    {
+     "t": 378.367,
+     "product": "EMSR864_AOI05_DEL_MONIT02_v1",
+     "sensor": "COSMO-SkyMed SG",
+     "km2": 111.0
+    },
+    {
+     "t": 426.367,
+     "product": "EMSR864_AOI05_DEL_MONIT03_v1",
+     "sensor": "COSMO-SkyMed",
+     "km2": 92.9
+    },
+    {
+     "t": 479.2,
+     "product": "EMSR864_AOI05_DEL_MONIT04_v1",
+     "sensor": "ICEYE",
+     "km2": 125.8
+    }
+   ],
+   "segments": [
+    {
+     "kind": "before",
+     "t": 162.567,
+     "image": "data/floodmodel/coimbra_before.png",
+     "base": 2.29,
+     "ref": 3.42299
+    },
+    {
+     "kind": "between",
+     "ta": 162.567,
+     "tb": 294.45,
+     "image": "data/floodmodel/coimbra_0.png",
+     "gain_km2": 35.5,
+     "loss_km2": 12.7
+    },
+    {
+     "kind": "between",
+     "ta": 294.45,
+     "tb": 318.583,
+     "image": "data/floodmodel/coimbra_1.png",
+     "gain_km2": 7.1,
+     "loss_km2": 24.0
+    },
+    {
+     "kind": "between",
+     "ta": 318.583,
+     "tb": 378.367,
+     "image": "data/floodmodel/coimbra_2.png",
+     "gain_km2": 14.7,
+     "loss_km2": 5.7
+    },
+    {
+     "kind": "between",
+     "ta": 378.367,
+     "tb": 426.367,
+     "image": "data/floodmodel/coimbra_3.png",
+     "gain_km2": 14.3,
+     "loss_km2": 32.4
+    },
+    {
+     "kind": "between",
+     "ta": 426.367,
+     "tb": 479.2,
+     "image": "data/floodmodel/coimbra_4.png",
+     "gain_km2": 38.6,
+     "loss_km2": 5.8
+    }
+   ],
+   "leaveOneOut": [
+    {
+     "hidden": "EMSR864_AOI05_DEL_PRODUCT_v2",
+     "sensor": "RADARSAT-2",
+     "t": 294.45,
+     "interpolated": 0.749,
+     "holdPrevious": 0.634,
+     "nearestPass": 0.753
+    },
+    {
+     "hidden": "EMSR864_AOI05_DEL_MONIT01_v1",
+     "sensor": "Sentinel-1",
+     "t": 318.583,
+     "interpolated": 0.784,
+     "holdPrevious": 0.753,
+     "nearestPass": 0.753
+    },
+    {
+     "hidden": "EMSR864_AOI05_DEL_MONIT02_v1",
+     "sensor": "COSMO-SkyMed SG",
+     "t": 378.367,
+     "interpolated": 0.751,
+     "holdPrevious": 0.825,
+     "nearestPass": 0.628
+    },
+    {
+     "hidden": "EMSR864_AOI05_DEL_MONIT03_v1",
+     "sensor": "COSMO-SkyMed",
+     "t": 426.367,
+     "interpolated": 0.647,
+     "holdPrevious": 0.628,
+     "nearestPass": 0.628
+    }
+   ]
+  },
+  {
+   "aoi": "Leiria",
+   "coords": [
+    [
+     -8.945960998535156,
+     39.894723763816785
+    ],
+    [
+     -8.750953674316406,
+     39.894723763816785
+    ],
+    [
+     -8.750953674316406,
+     39.62314383558126
+    ],
+    [
+     -8.945960998535156,
+     39.62314383558126
+    ]
+   ],
+   "width": 568,
+   "height": 1029,
+   "gauge": null,
+   "breach": null,
+   "passes": [
+    {
+     "t": 265.667,
+     "product": "EMSR864_AOI04_DEL_PRODUCT_v1",
+     "sensor": "ICEYE",
+     "km2": 12.6
+    },
+    {
+     "t": 318.567,
+     "product": "EMSR864_AOI04_DEL_MONIT01_v1",
+     "sensor": "Sentinel-1",
+     "km2": 7.7
+    },
+    {
+     "t": 378.683,
+     "product": "EMSR864_AOI04_DEL_MONIT02_v1",
+     "sensor": "PAZ",
+     "km2": 9.0
+    }
+   ],
+   "segments": [
+    {
+     "kind": "between",
+     "ta": 265.667,
+     "tb": 318.567,
+     "image": "data/floodmodel/leiria_0.png",
+     "gain_km2": 0.4,
+     "loss_km2": 5.3
+    },
+    {
+     "kind": "between",
+     "ta": 318.567,
+     "tb": 378.683,
+     "image": "data/floodmodel/leiria_1.png",
+     "gain_km2": 2.2,
+     "loss_km2": 0.9
+    }
+   ],
+   "leaveOneOut": [
+    {
+     "hidden": "EMSR864_AOI04_DEL_MONIT01_v1",
+     "sensor": "Sentinel-1",
+     "t": 318.567,
+     "interpolated": 0.639,
+     "holdPrevious": 0.561,
+     "nearestPass": 0.561
+    }
+   ]
+  },
+  {
+   "aoi": "Salvaterra de Magos",
+   "coords": [
+    [
+     -9.17633056640625,
+     39.49503349220295
+    ],
+    [
+     -7.987060546875,
+     39.49503349220295
+    ],
+    [
+     -7.987060546875,
+     38.641545280855446
+    ],
+    [
+     -9.17633056640625,
+     38.641545280855446
+    ]
+   ],
+   "width": 1732,
+   "height": 1601,
+   "gauge": "Almourol",
+   "breach": null,
+   "passes": [
+    {
+     "t": 287.133,
+     "product": "EMSR864_AOI03_DEL_PRODUCT_v1",
+     "sensor": "ICEYE",
+     "km2": 400.6
+    },
+    {
+     "t": 306.583,
+     "product": "EMSR864_AOI03_DEL_MONIT01_v2",
+     "sensor": "Sentinel-1",
+     "km2": 508.4
+    },
+    {
+     "t": 318.583,
+     "product": "EMSR864_AOI03_DEL_MONIT02_v1",
+     "sensor": "Sentinel-1",
+     "km2": 550.5
+    }
+   ],
+   "segments": [
+    {
+     "kind": "before",
+     "t": 287.133,
+     "image": "data/floodmodel/salvaterra_before.png",
+     "base": 5.64,
+     "ref": 9.797929999999996
+    },
+    {
+     "kind": "between",
+     "ta": 287.133,
+     "tb": 306.583,
+     "image": "data/floodmodel/salvaterra_0.png",
+     "gain_km2": 187.0,
+     "loss_km2": 79.3
+    },
+    {
+     "kind": "between",
+     "ta": 306.583,
+     "tb": 318.583,
+     "image": "data/floodmodel/salvaterra_1.png",
+     "gain_km2": 88.2,
+     "loss_km2": 46.1
+    }
+   ],
+   "leaveOneOut": [
+    {
+     "hidden": "EMSR864_AOI03_DEL_MONIT01_v2",
+     "sensor": "Sentinel-1",
+     "t": 306.583,
+     "interpolated": 0.687,
+     "holdPrevious": 0.547,
+     "nearestPass": 0.775
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "1627759068": {
+  "name": "Ponte Conraria",
+  "river": "Ceira",
+  "lat": 40.2161287957,
+  "lon": -8.4461733686
+ },
+ "1627743414": {
+  "name": "Almourol",
+  "river": "Tejo",
+  "lat": 39.4816791441,
+  "lon": -8.4004162366
+ },
+ "1627743384": {
+  "name": "Aguieira",
+  "river": "Mondego",
+  "lat": 40.4194981726,
+  "lon": -8.2531498124
+ },
+ "1627759328": {
+  "name": "Raiva",
+  "river": "Mondego",
+  "lat": 40.2975726386,
+  "lon": -8.2675710977
+ },
+ "1627758668": {
+  "name": "Fronhas",
+  "river": "Alva",
+  "lat": 40.2290686331,
+  "lon": -7.9854791591
+ },
+ "1627759030": {
+  "name": "Ponte Cabouco",
+  "river": "Ceira",
+  "lat": 40.2161287957,
+  "lon": -8.4461733686
+ },
+ "1627743896": {
+  "name": "Castelo de Bode",
+  "river": "Zêzere",
+  "lat": 39.6028840252,
+  "lon": -8.3867495159
+ },
+ "1627759162": {
+  "name": "Ponte Penacova",
+  "river": "Mondego",
+  "lat": 40.2975726386,
+  "lon": -8.2675710977
+ },
+ "1627759222": {
+  "name": "Ponte Santa Clara Coimbra",
+  "river": "Mondego",
+  "lat": 40.2161287957,
+  "lon": -8.4461733686
+ },
+ "1627743374": {
+  "name": "Açude Ponte Coimbra",
+  "river": "Mondego",
+  "lat": 40.2161287957,
+  "lon": -8.4461733686
+ },
+ "1627758916": {
+  "name": "Ómnias",
+  "river": "Tejo",
+  "lat": 39.1589357007,
+  "lon": -8.5799736237
+ }
+}

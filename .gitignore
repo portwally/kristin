@@ -1,0 +1,20 @@
+node_modules
+dist
+.venv
+data/raw/cems/*.zip
+data/raw/cems/x
+data/raw/era5/*.zip
+.DS_Store
+data/raw/emsn233/*.zip
+data/raw/hydrobasins/*.zip
+data/raw/hydrobasins/*.shp
+data/raw/imerg/
+# large or re-downloadable raw inputs (fetch scripts recreate them)
+data/raw/emsn233/GDB_EMSN233/
+data/raw/hydrobasins/
+data/raw/era5_openmeteo/
+data/raw/cerra/*.grib
+data/raw/cds/*.nc
+# probe output with session cookies
+data/raw/fluvio-probe/
+data/raw/weather/gibs_caps.xml

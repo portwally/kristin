@@ -1,0 +1,25 @@
+HTTP/2 200 
+content-type: application/json;charset=utf-8
+content-length: 915877
+date: Thu, 10 Dec 2026 22:21:18 GMT
+content-md5: 9415947dd6045285deeb89abbac3ea7e
+server: ServerTokens ProductOnly
+vary: Accept-Encoding
+x-frame-options: SAMEORIGIN
+access-control-allow-origin: *
+x-xss-protection: 1; mode=block
+cmr-request-id: 0ac5e24e-5368-40e2-a047-8cc2b5fb395d
+cmr-request-id: 0ac5e24e-5368-40e2-a047-8cc2b5fb395d
+content-sha1: 5ad8eda7e5acd4bcc6026a70cd0437be5b3a9653
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+cmr-search-after: ["lpcloud",1771327834811,4049171096]
+cmr-hits: 48
+access-control-expose-headers: CMR-Hits, CMR-Request-Id, X-Request-Id, CMR-Scroll-Id, CMR-Search-After, CMR-Timed-Out, CMR-Shapefile-Original-Point-Count, CMR-Shapefile-Simplified-Point-Count
+x-content-type-options: nosniff
+cmr-took: 83
+x-request-id: pV702V9JvtWNNwxthtQXv8TszX--t3cuT5F3adZ0Tvm0cGtCrFMEFQ==
+x-cache: Miss from cloudfront
+via: 1.1 021d4ae15691e6e229fd131534aecef8.cloudfront.net (CloudFront)
+x-amz-cf-pop: LIS50-P2
+x-amz-cf-id: pV702V9JvtWNNwxthtQXv8TszX--t3cuT5F3adZ0Tvm0cGtCrFMEFQ==
+
