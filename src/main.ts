@@ -541,9 +541,11 @@ function setTime(t: number) {
       : `<div class="sub">waiting for the first station peak…</div>`);
   } else if (state.mode === "story" && state.chapter?.bignum === "occ") {
     big.hidden = false;
-    const n = Math.round(occAt(t) / 10) * 10;
-    const reported = OCC.some(([ot]) => Math.abs(ot - t) < 0.25);
-    setHtml(big, `<div class="num calm">${n.toLocaleString("en-GB")}</div><div class="sub">Civil Protection occurrences since 16:00 on 27 January</div>`
+    const rep = OCC.find(([ot]) => Math.abs(ot - t) < 0.25);   // at a reported time show the reported figure exactly
+    const reported = !!rep;
+    const n = rep ? rep[1] : Math.round(occAt(t) / 10) * 10;
+    const approx = rep ? rep[0] === OCC[1][0] : false;   // the 08:00 figure was reported as "~1500"
+    setHtml(big, `<div class="num calm">${approx ? "~" : ""}${n.toLocaleString("en-GB")}</div><div class="sub">Civil Protection occurrences since 16:00 on 27 January</div>`
       + `<div class="sub model">${reported ? "reported count" : "between reported counts (interpolated)"} · tree falls, collapsed structures, flooding</div>`);
   } else big.hidden = true;
 
