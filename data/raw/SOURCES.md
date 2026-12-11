@@ -86,7 +86,7 @@ Leave-one-out test (IoU with the hidden pass, inside the area all three passes m
   Licence: marked public; no formal licence text found. **Check before publishing.**
 - **Time of fall (modelled):** EMSN233 has no dates. Each cell is timed by the peak of the ERA5 hourly gust
   (bilinear, half an hour before the reported hour, refined between hours). With the current ERA5 field all
-  damage falls between 04:30 and 05:30 UTC on 28 Jan. Rebuild after the ERA5 field changes (`npm run data`).
+  damage falls between 05:00 and 06:10 UTC on 28 Jan (half of it by 05:20). Rebuild after the ERA5 field changes (`npm run data`).
 - **Satellite discovery:** Global Forest Watch `umd_glad_dist_alerts` (OPERA/HLS vegetation disturbance),
   public PNG tiles at zoom 12 cached in `data/raw/gfw_dist/` (`scripts/fetch_gfw_dist.py`). Decoded as
   day = R*255 + G from 2020-12-31 (checked: the jump in alerts starts the week of 21 Feb, matching the first

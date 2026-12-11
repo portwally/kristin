@@ -45,9 +45,9 @@ export const CHAPTERS: Chapter[] = [
     camera: { center: [-8.75, 39.85], zoom: 8.2 }, layers: { wind: true, gust: true },
   },
   {
-    id: "forest", act: 1, kicker: "Wed 28 Jan · 04:30–05:30", title: "The forests go down",
+    id: "forest", act: 1, kicker: "Wed 28 Jan · 05:00–06:10", title: "The forests go down",
     body: "Behind the gust front, pine and eucalyptus stands between the coast at Marinha Grande and Ferreira do Zêzere fall. Copernicus later maps 14,803 ha of wind-damaged forest here, 4,447 ha of it severe, and calls that conservative; in the Mata Nacional de Leiria, ICNF counts about 1,200 ha of adult pine more than 90 % destroyed. When each patch appears is modelled: it is the hour the strongest ERA5 gust passed over it.",
-    t: at(1, 28, 5, 0), play: [at(1, 28, 4, 0), at(1, 28, 6, 30)], speed: 0.3,
+    t: at(1, 28, 5, 30), play: [at(1, 28, 4, 30), at(1, 28, 7, 0)], speed: 0.3,
     camera: { center: [-8.68, 39.74], zoom: 9.2, pitch: 35 }, layers: { gust: true, forest: true },
   },
   {
