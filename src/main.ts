@@ -51,11 +51,13 @@ if (!data.era5) {
   n.textContent = "Wind fields: ERA5 via Open-Meteo, a temporary stand-in until the Climate Data Store download arrives.";
 }
 
+// The area the satellite frames and ERA5 cover (16°W–5°W, 36°N–44°N), less the outer 8 % where both fade out:
+// the wide chapters fit this to the window, so the data fills the map at any window size.
+const DATA_BOX: [[number, number], [number, number]] = [[-15.1, 36.65], [-5.9, 43.35]];
 const map: MLMap = new MLMap({
   container: "map",
   style: "https://tiles.openfreemap.org/styles/dark",
-  center: CHAPTERS[0].camera.center,
-  zoom: CHAPTERS[0].camera.zoom,
+  ...(CHAPTERS[0].camera.fit ? { bounds: DATA_BOX } : { center: CHAPTERS[0].camera.center, zoom: CHAPTERS[0].camera.zoom }),
   attributionControl: { compact: true, customAttribution: [
     "Clouds: MTG IR © EUMETSAT", "Wind: ERA5 © ECMWF / Copernicus C3S" + (data.era5?.meta.source?.includes("Open-Meteo") ? " via Open-Meteo" : ""), "Rain: NASA GPM IMERG", "Floods: Copernicus EMS EMSR861/864",
     "Rivers: SNIRH / APA", "Terrain: Mapzen terrain tiles (AWS Open Data)"] },
@@ -828,7 +830,8 @@ function activateChapter(c: Chapter, force = false) {
   document.body.classList.toggle("cover", !!(c.cover || c.actcard));
   // chapter cameras are framed for a ~900 px wide map: on a narrower map zoom out so the same area stays in view
   const zoomFit = Math.min(0, Math.log2(map.getContainer().clientWidth / 900));
-  map.flyTo({ center: c.camera.center, zoom: c.camera.zoom + zoomFit, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
+  const fitted = c.camera.fit ? map.cameraForBounds(DATA_BOX) : undefined;
+  map.flyTo({ center: fitted?.center ?? c.camera.center, zoom: fitted?.zoom ?? c.camera.zoom + zoomFit, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
   setTime(c.t);
   if (c.play) { setTime(c.play[0]); if (!state.playing) startPlay(); } else stopPlay();
 }

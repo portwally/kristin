@@ -19,7 +19,8 @@ export interface Chapter {
   cover?: boolean;          // the opening title card
   actcard?: boolean;        // a full-screen act title card over the live map
   ending?: boolean;         // the closing chapter: totals, sources and where to go next
-  camera: { center: [number, number]; zoom: number; pitch?: number; bearing?: number };
+  // fit: frame the whole data area (satellite and ERA5) to the window instead of using center/zoom
+  camera: { center: [number, number]; zoom: number; pitch?: number; bearing?: number; fit?: boolean };
   chart?: ChartKey | "none"; // the one chart shown large next to this chapter ("none": no chart)
   layers: { sat?: boolean; gust?: boolean; wind?: boolean; floods?: boolean; terrain?: boolean; gauges?: boolean; forest?: boolean; rain?: boolean };
 }
@@ -29,29 +30,29 @@ export const CHAPTERS: Chapter[] = [
     id: "open", act: 1, kicker: "Portugal · 27–28 January 2026", title: "Kristin",
     body: "In one night a storm crossed central Portugal with the strongest gusts its stations had recorded, and weeks of rain followed. This is that night and the weeks after it, rebuilt hour by hour from open satellite, weather, river and emergency-mapping data. Scroll to begin.",
     t: at(1, 27, 21), play: [at(1, 27, 21), at(1, 28, 6)], speed: 2, cover: true,
-    camera: { center: [-10.6, 40.3], zoom: 5.1 }, layers: { sat: true, wind: true },
+    camera: { center: [-10.5, 40.0], zoom: 5.6, fit: true }, layers: { sat: true, wind: true },
   },
   {
     id: "act1", act: 1, kicker: "Act 1 · 27–28 January", title: "The wind", actcard: true,
     body: "A low deepens explosively off the coast in the evening and crosses central Portugal before dawn.",
     t: at(1, 27, 18), play: [at(1, 27, 18), at(1, 28, 8)],
-    camera: { center: [-9.6, 40.0], zoom: 5.6 }, layers: { sat: true, wind: true, gust: true },
+    camera: { center: [-10.5, 40.0], zoom: 5.6, fit: true }, layers: { sat: true, wind: true, gust: true },
   },
   {
     id: "train", act: 1, kicker: "20–27 January", title: "A storm train",
     body: "Storms Ingrid (20 Jan) and Joseph (25 Jan) had already soaked central Portugal. By 24 January the Tejo flood plan was at yellow. Heavy rain on 26–27 January left the ground with nowhere to put more water.",
-    t: at(1, 27, 0), camera: { center: [-10.5, 40.0], zoom: 4.9 }, layers: { wind: true, gust: true }, chart: "rain",
+    t: at(1, 27, 0), camera: { center: [-10.5, 40.0], zoom: 5.6, fit: true }, layers: { wind: true, gust: true }, chart: "rain",
   },
   {
     id: "warn", act: 1, kicker: "Tue 27 Jan · 10:19", title: "Red warnings, and a name",
     body: "IPMA issues red wind warnings for Porto, Aveiro and Coimbra for 03:00–06:00 the next morning, and red sea warnings for ten coastal districts. In the afternoon the new low is named Kristin; forecast gusts rise to 160–180 km/h. At 16:00 Civil Protection goes to its highest readiness level.",
-    t: at(1, 27, 12), camera: { center: [-11.5, 40.5], zoom: 4.8 }, layers: { sat: true, wind: true }, chart: "msl",
+    t: at(1, 27, 12), camera: { center: [-10.5, 40.0], zoom: 5.6, fit: true }, layers: { sat: true, wind: true }, chart: "msl",
   },
   {
     id: "bomb", act: 1, kicker: "Tue 27 Jan 21:00 → Wed 28 Jan 03:00", title: "Explosive deepening offshore",
     body: "West of the coast the low deepens explosively. Watch the cloud head curl into a hook as the pressure falls. The L marks ERA5's lowest sea-level pressure each hour; ERA5's ~30 km grid smooths the real minimum (about 975 hPa reported at landfall).",
     t: at(1, 27, 21), play: [at(1, 27, 21), at(1, 28, 3)],
-    camera: { center: [-11.0, 40.0], zoom: 5.2 }, layers: { sat: true, wind: true }, chart: "msl",
+    camera: { center: [-10.5, 40.0], zoom: 5.6, fit: true }, layers: { sat: true, wind: true }, chart: "msl",
   },
   {
     id: "sting", act: 1, kicker: "Wed 28 Jan · 02:49", title: "The sting jet is spotted",
