@@ -229,11 +229,31 @@ sat_dir = RAW / "sat"
 frames_out = OUT / "sat"
 frames_out.mkdir(exist_ok=True)
 frames = []
+from PIL import Image
+import numpy as np
+
+
+def sat_alpha(img):
+    """Transparency for one IR frame: warm, cloud-free pixels (dark) let the map through, cold cloud tops
+    (bright) stay; the outer 18 % fades out so the frame has no hard box edge. Grey values are unchanged."""
+    v = np.asarray(img, np.float32)
+    k = np.clip((v - 45) / 110, 0, 1)
+    cloud = k * k * (3 - 2 * k)
+    h, w = v.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    e = np.minimum.reduce([xx / w, (w - 1 - xx) / w, yy / h, (h - 1 - yy) / h]) / 0.18
+    e = np.clip(e, 0, 1); edge = e * e * (3 - 2 * e)
+    return (cloud * edge * 255).astype(np.uint8)
+
+
+for old in frames_out.glob("ir_*.jpg"):   # earlier builds shipped plain JPEGs
+    old.unlink()
 for p in sorted(sat_dir.glob("ir_*.jpg")):
     t = dt.datetime.strptime(p.stem[3:], "%Y%m%dT%H%M")
-    target = frames_out / p.name
+    target = frames_out / (p.stem + ".webp")
     if not target.exists():
-        target.write_bytes(p.read_bytes())
-    frames.append([round(hours(t), 3), f"data/sat/{p.name}"])
+        g = Image.open(p).convert("L")
+        Image.merge("LA", (g, Image.fromarray(sat_alpha(g)))).convert("RGBA").save(target, "WEBP", quality=55, alpha_quality=70, method=4)
+    frames.append([round(hours(t), 3), f"data/sat/{target.name}"])
 W, S, E, N = -16.0, 36.0, -5.0, 44.0
 dump("sat.json", {"bounds": [W, S, E, N], "credit": "MTG IR 10.5 µm © EUMETSAT", "frames": frames})

@@ -68,10 +68,29 @@ export class Era5 {
     return out;
   }
 
+  private slices = new Map<string, Float32Array>();
+  /** Decoded field for one integer time index, row-major [iy][ix]; cached. */
+  slice(name: string, ti: number): Float32Array {
+    const key = `${name}|${ti}`; let a = this.slices.get(key);
+    if (a) return a;
+    const m = this.meta, v = m.vars[name], g = this.grids[name], n = m.nx * m.ny, o = ti * n;
+    a = new Float32Array(n);
+    for (let i = 0; i < n; i++) a[i] = v.offset + v.scale * g[o + i];
+    if (this.slices.size > 64) this.slices.delete(this.slices.keys().next().value!);
+    this.slices.set(key, a);
+    return a;
+  }
+
+  private lowCache = new Map<number, { lon: number; lat: number; hPa: number } | null>();
   /** Grid position and value of the lowest sea-level pressure at hour t (nearest hour). */
   low(t: number): { lon: number; lat: number; hPa: number } | null {
     const m = this.meta;
     const ti = Math.round(Math.min(Math.max(t - m.tStart, 0), m.nt - 1));
+    if (this.lowCache.has(ti)) return this.lowCache.get(ti)!;
+    const r = this.lowAt(ti); this.lowCache.set(ti, r); return r;
+  }
+  private lowAt(ti: number): { lon: number; lat: number; hPa: number } | null {
+    const m = this.meta;
     let best = Infinity, bx = 0, by = 0;
     for (let iy = 0; iy < m.ny; iy++) for (let ix = 0; ix < m.nx; ix++) {
       const v = this.cell("msl", ti, iy, ix);

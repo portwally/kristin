@@ -1,11 +1,11 @@
-import { Map as MLMap, NavigationControl, Popup, ScaleControl, setWorkerUrl, type GeoJSONSource, type ImageSource } from "maplibre-gl";
+import { Map as MLMap, NavigationControl, Popup, ScaleControl, setWorkerUrl, type CanvasSource, type GeoJSONSource, type ImageSource } from "maplibre-gl";
 // MapLibre 6 looks for its worker next to its own module; a bundled build has to say where it went.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "./style.css";
 import { at, fmtDay, fmtTime, loadAll, valueAt, type Data, type EventItem, type FloodPass } from "./data";
 import { WindParticles, renderGustField, gustColor } from "./wind";
 import { Chart } from "./charts";
-import { CHAPTERS, type Chapter } from "./story";
+import { CHAPTERS, type Chapter, type ChartKey } from "./story";
 import { Rivers, LEVEL_STOPS, type RiverNet } from "./rivers";
 import { FloodModelLayer, type FloodModel } from "./floodmodel";
 import { Rain, RAIN_LEGEND, rainColor, type RainMeta } from "./rain";
@@ -83,13 +83,14 @@ map.addLayer({ id: "hillshade", type: "hillshade", source: "dem", layout: { visi
 const [sw, ss, se, sn] = data.sat.bounds;
 const satCoords: [[number, number], [number, number], [number, number], [number, number]] = [[sw, sn], [se, sn], [se, ss], [sw, ss]];
 map.addSource("sat", { type: "image", url: data.sat.frames[0][1], coordinates: satCoords });
-map.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.55, "raster-fade-duration": 0, "raster-resampling": "linear" } }, firstSymbol);
+map.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.85, "raster-fade-duration": 0, "raster-resampling": "linear" } }, firstSymbol);
 
 // gust field (ERA5)
 const gustCanvas = document.createElement("canvas");
 if (data.era5) {
   const { coords } = renderGustField(data.era5, state.t, gustCanvas);
-  map.addSource("gust", { type: "image", url: gustCanvas.toDataURL(), coordinates: coords as never });
+  // a canvas source: redrawing the canvas and nudging the source is far cheaper than re-encoding a PNG each hour
+  map.addSource("gust", { type: "canvas", canvas: gustCanvas, coordinates: coords as never, animate: false });
   map.addLayer({ id: "gust", type: "raster", source: "gust", paint: { "raster-opacity": 0.75, "raster-fade-duration": 0, "raster-resampling": "linear" } }, firstSymbol);
 }
 
@@ -112,6 +113,39 @@ if (modelData) floodModel.load(modelData, data.gauges, data.floods.length ? `flo
 const forestMeta = await fetch("data/forest.json").then((r) => (r.ok ? (r.json() as Promise<ForestMeta>) : null)).catch(() => null);
 const forest = forestMeta ? new ForestLayer(map, forestMeta, data.floods.length ? `flood-${data.floods[0].product}` : undefined) : null;
 if (forest) await forest.load("data/forest.png");
+// the Casais dike breach (Coimbra, 11 Feb 17:00): a pulsing ring at the reported location and the A1 next to it
+const breach = modelData?.areas.find((a) => a.breach)?.breach ?? null;
+const A1_CLOSED = at(2, 11, 17, 45);
+map.addSource("a1", { type: "geojson", data: "data/a1_casais.json" });
+map.addLayer({ id: "a1-glow", type: "line", source: "a1", layout: { visibility: "none", "line-cap": "round" },
+  paint: { "line-color": "#ffb84d", "line-width": 9, "line-opacity": 0.25, "line-blur": 4 } });
+map.addLayer({ id: "a1-line", type: "line", source: "a1", layout: { visibility: "none", "line-cap": "round" },
+  paint: { "line-color": "#ffc46b", "line-width": 2.5 } });
+map.addLayer({ id: "a1-label", type: "symbol", source: "a1", layout: { visibility: "none", "symbol-placement": "line", "text-field": "A1",
+  "text-font": ["Noto Sans Bold"], "text-size": 12, "symbol-spacing": 400 },
+  paint: { "text-color": "#ffd9a0", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
+map.addSource("breach", { type: "geojson", data: fc(breach ? [pt(breach.lonlat[0], breach.lonlat[1], {})] : []) });
+map.addLayer({ id: "breach-pulse", type: "circle", source: "breach", layout: { visibility: "none" },
+  paint: { "circle-radius": 10, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#ff5a4f", "circle-stroke-width": 3.5, "circle-stroke-opacity": 0.8, "circle-pitch-alignment": "map" } });
+map.addLayer({ id: "breach-dot", type: "circle", source: "breach", layout: { visibility: "none" },
+  paint: { "circle-radius": 7, "circle-color": "#ff5a4f", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+map.addSource("breach-label", { type: "geojson", data: fc([]) });
+map.addLayer({ id: "breach-label", type: "symbol", source: "breach-label",
+  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 14, "text-anchor": "bottom", "text-offset": [0, -1.4], "text-allow-overlap": true, "text-max-width": 16 },
+  paint: { "text-color": "#ffd0cc", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
+let pulseRaf = 0;
+function pulse(on: boolean) {
+  if (on === (pulseRaf !== 0)) return;
+  if (!on) { cancelAnimationFrame(pulseRaf); pulseRaf = 0; return; }
+  const t0 = performance.now();
+  const loop = (now: number) => {
+    const f = ((now - t0) / 1600) % 1;            // one ring every 1.6 s
+    map.setPaintProperty("breach-pulse", "circle-radius", 10 + f * 70);
+    map.setPaintProperty("breach-pulse", "circle-stroke-opacity", 0.9 * (1 - f));
+    pulseRaf = requestAnimationFrame(loop);
+  };
+  pulseRaf = requestAnimationFrame(loop);
+}
 map.addSource("flood-outline", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "flood-outline", type: "line", source: "flood-outline", paint: { "line-color": "#4c9bff", "line-width": 1, "line-dasharray": [2, 2], "line-opacity": 0.8 } });
 
@@ -139,14 +173,18 @@ for (const id of ["rivers-live", "rivers-silent", "rivers-context", "reservoirs"
   map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; popup.remove(); });
 }
 
-// station gust peaks
+// station gust peaks: a ring expands once when each peak is recorded
+map.addSource("peak-rings", { type: "geojson", data: fc([]) });
+map.addLayer({ id: "peak-rings", type: "circle", source: "peak-rings",
+  paint: { "circle-radius": ["interpolate", ["linear"], ["get", "f"], 0, 8, 1, 64], "circle-color": "rgba(0,0,0,0)",
+    "circle-stroke-color": ["get", "color"], "circle-stroke-width": 3, "circle-stroke-opacity": ["-", 1, ["get", "f"]] } });
 map.addSource("peaks", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "peaks", type: "circle", source: "peaks",
   paint: { "circle-radius": ["interpolate", ["linear"], ["get", "kmh"], 120, 5, 210, 11], "circle-color": ["get", "color"],
-    "circle-stroke-color": ["case", ["get", "official"], "#ffffff", "#ffffff"], "circle-stroke-width": ["case", ["get", "official"], 1.2, 0],
+    "circle-stroke-color": ["case", ["get", "dead"], "#ffb0a8", "#ffffff"], "circle-stroke-width": ["case", ["get", "dead"], 2.5, ["get", "official"], 1.2, 0],
     "circle-opacity": ["get", "op"] } });
 map.addLayer({ id: "peak-labels", type: "symbol", source: "peaks",
-  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, -1.3], "text-anchor": "bottom", "text-allow-overlap": true },
+  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["get", "fresh"], 22, 12], "text-offset": [0, -0.9], "text-anchor": "bottom", "text-allow-overlap": true },
   paint: { "text-color": "#ffe0b8", "text-halo-color": "#0e1116", "text-halo-width": 1.6, "text-opacity": ["get", "op"] } });
 
 // events with a location
@@ -160,6 +198,9 @@ map.addSource("low", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "low", type: "symbol", source: "low",
   layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 15, "text-allow-overlap": true },
   paint: { "text-color": "#ff7b7b", "text-halo-color": "#0e1116", "text-halo-width": 2 } });
+
+// the breach marks sit above every other point layer
+for (const id of ["a1-glow", "a1-line", "a1-label", "breach-pulse", "breach-dot", "breach-label"]) map.moveLayer(id);
 
 const particles = data.era5 ? new WindParticles(map, $("#particles") as HTMLCanvasElement, data.era5) : null;
 
@@ -180,7 +221,25 @@ function pt(lon: number, lat: number, props: Record<string, unknown>): GeoJSON.F
 }
 function esc(s: string) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!); }
 function srcLink(src: string) { return src.startsWith("http") ? `<a href="${esc(src)}" target="_blank" rel="noopener">source</a>` : esc(src); }
-function setVis(id: string, on: boolean) { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
+const visCache: Record<string, boolean> = {};
+function setVis(id: string, on: boolean) {
+  if (visCache[id] === on || !map.getLayer(id)) return;
+  visCache[id] = on; map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+}
+/** push GeoJSON to a source only when its key changed: setData re-tiles in the worker, the most expensive call per frame */
+const dataKeys: Record<string, string> = {};
+function setDataIf(id: string, key: string, build: () => GeoJSON.Feature[]) {
+  if (dataKeys[id] === key) return;
+  dataKeys[id] = key; (map.getSource(id) as GeoJSONSource).setData(fc(build()));
+}
+const paintCache: Record<string, number> = {};
+function setOpacity(id: string, v: number) {
+  const r = Math.round(v * 50) / 50;
+  if (paintCache[id] === r) return;
+  paintCache[id] = r; map.setPaintProperty(id, "raster-opacity", r);
+}
+function setHtml(el: HTMLElement, html: string) { if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; } }
+function refreshCanvas(id: string) { const src = map.getSource(id) as CanvasSource | undefined; if (src) { src.play(); requestAnimationFrame(() => src.pause()); } }
 
 // ------------------------------------------------------------------ charts (A)
 const right = $("#right");
@@ -189,6 +248,10 @@ const gaugeColors: Record<string, string> = {
   Almourol: "#4fd1a5", Aguieira: "#4c9bff", Raiva: "#7fd1ff", Fronhas: "#9b8cff", "Castelo de Bode": "#4fd1a5",
 };
 const lpmr = data.metar["LPMR"]?.obs ?? [];
+const gaugeRange = new Map(data.gauges.map((g) => {
+  const vals = g.series.map((s) => s[1]).filter((v): v is number => v != null);
+  return [g, [Math.min(...vals), Math.max(...vals)]] as const;
+}));
 const lpmrGap: [number, number] | null = (() => {
   // the Monte Real wind sensor stops reporting after the 05:00 peak
   const after = lpmr.filter((o) => o[0] >= at(1, 28, 5, 30));
@@ -197,6 +260,7 @@ const lpmrGap: [number, number] | null = (() => {
   return firstMissing ? [firstMissing[0], back ? back[0] : firstMissing[0] + 24] : null;
 })();
 
+const SENSOR_DEAD = lpmrGap ? lpmrGap[0] : at(1, 28, 5, 30);
 const era5Gust = data.era5 ? data.era5.series("gust", ...MONTE_REAL) : [];
 const era5Msl = data.era5 ? data.era5.series("msl", ...MONTE_REAL) : [];
 
@@ -244,6 +308,22 @@ const chartForest = forestMeta ? new Chart(right, [
   note: "Copernicus mapped 14,803 ha (conservative, ~59 % accuracy); local estimates run far higher. Alerts are dated when a satellite first saw the change." }) : null;
 
 const charts = [chartGust, chartMsl, chartPower, ...(chartRain ? [chartRain] : []), chartLevels, chartRes, ...(chartForest ? [chartForest] : [])];
+const chartByKey: Partial<Record<ChartKey, Chart>> = { gust: chartGust, msl: chartMsl, power: chartPower, rain: chartRain ?? undefined,
+  levels: chartLevels, res: chartRes, forest: chartForest ?? undefined };
+const ACT_CHART: Record<Act, ChartKey> = { 1: "gust", 2: "levels", 3: "forest" };
+/** Story mode: one chart, large, chosen by the chapter. Explore: all charts, small. */
+function layoutCharts() {
+  const story = state.mode === "story";
+  const key = story ? (state.chapter?.chart ?? ACT_CHART[state.act]) : null;
+  for (const [k, c] of Object.entries(chartByKey) as [ChartKey, Chart | undefined][]) {
+    if (!c) continue;
+    const hero = story && k === key;
+    c.box.hidden = story && !hero;
+    c.box.classList.toggle("hero", hero);
+    c.setHeight(hero ? 230 : 96);
+  }
+  if (story) right.scrollTo({ top: 0 });
+}
 
 // ------------------------------------------------------------------ timeline
 const scrub = $<HTMLInputElement>("#scrub");
@@ -286,14 +366,19 @@ ticks.addEventListener("click", (ev) => {
 });
 scrub.addEventListener("input", () => { stopPlay(); setTime(scrubToT(+scrub.value)); });
 
-let last = 0, raf = 0;
+let last = 0, raf = 0, holdUntil = 0;
 function playLoop(ts: number) {
   if (!state.playing) return;
   const dt = last ? (ts - last) / 1000 : 0; last = ts;
   const [a, b] = state.chapter?.play && state.mode === "story" ? state.chapter.play : range();
   const speed = state.mode === "story" && state.chapter?.speed ? state.chapter.speed : state.speed;
+  if (ts < holdUntil) { raf = requestAnimationFrame(playLoop); return; }   // a held beat: the clock waits
   let t = state.t + dt * speed;
-  if (t > b) t = a;
+  const hold = state.mode === "story" ? state.chapter?.hold : undefined;
+  if (hold && state.t < hold[0] && t >= hold[0]) { t = hold[0]; holdUntil = ts + hold[1] * 1000; }
+  if (t > b) {   // rest on the last frame for 1.5 s, then loop
+    if (state.t < b) { t = b; holdUntil = ts + 1500; } else t = a;
+  }
   setTime(t);
   raf = requestAnimationFrame(playLoop);
 }
@@ -327,15 +412,17 @@ function setTime(t: number) {
   if (data.era5) {
     const h = Math.round(t);
     if (h !== lastGustHour && data.era5.has(h)) {
-      const { coords } = renderGustField(data.era5, h, gustCanvas);
-      (map.getSource("gust") as ImageSource).updateImage({ url: gustCanvas.toDataURL(), coordinates: coords as never });
+      renderGustField(data.era5, h, gustCanvas);
+      refreshCanvas("gust");
       lastGustHour = h;
     }
     setVis("gust", L.gust && data.era5.has(t));
     if (particles) { particles.t = t; particles.enabled = L.wind; if (!L.wind) particles.clear(); }
     const low = data.era5.low(t);
-    const showLow = state.act === 1 && low != null && low.hPa < 1000;
-    (map.getSource("low") as GeoJSONSource).setData(fc(showLow ? [pt(low!.lon, low!.lat, { label: `L ${Math.round(low!.hPa)}` })] : []));
+    const cover = state.mode === "story" && !!state.chapter?.cover;   // the title card stays clean
+    const showLow = state.act === 1 && !cover && low != null && low.hPa < 1000;
+    setDataIf("low", showLow ? `${low!.lon.toFixed(2)},${low!.lat.toFixed(2)},${Math.round(low!.hPa)}` : "",
+      () => (showLow ? [pt(low!.lon, low!.lat, { label: `L ${Math.round(low!.hPa)}` })] : []));
   }
 
   rain?.update(t, L.rain);
@@ -347,29 +434,31 @@ function setTime(t: number) {
     setVis(`flood-${p.product}`, shown.has(p.product));
     // the observed water is exact only at the pass time: fade it as it ages so the modelled spread shows through
     // where the interpolated layer exists it takes over within hours; elsewhere the old map stays, faded
-    if (shown.has(p.product)) map.setPaintProperty(`flood-${p.product}`, "raster-opacity", floodModel.has(p.aoi)
+    if (shown.has(p.product)) setOpacity(`flood-${p.product}`, floodModel.has(p.aoi)
       ? Math.max(0, 0.85 - Math.max(0, t - p.t - 1) / 8 * 0.85)
       : Math.max(0.3, 0.85 - Math.max(0, t - p.t - 3) / 24 * 0.55));
   }
   floodModel.update(t, L.floods);
-  (map.getSource("flood-outline") as GeoJSONSource).setData(fc(latest.map((p) => ({ type: "Feature", properties: {},
-    geometry: { type: "LineString", coordinates: p.outline } }))));
+  // the breach: marker from 17:00 on 11 Feb, rings for the first six hours and while the clock holds on it
+  const bOn = !!breach && L.floods && state.act === 2 && t >= breach.t - 1e-6;
+  setVis("breach-dot", bOn); setVis("breach-pulse", bOn && t - breach!.t < 6);
+  pulse(bOn && t - breach!.t < 6);
+  const a1On = !!breach && L.floods && state.act === 2 && t >= breach.t - 3 && t - breach.t < 60;
+  setVis("a1-glow", a1On); setVis("a1-line", a1On); setVis("a1-label", a1On);
+  setDataIf("breach-label", bOn ? (t >= A1_CLOSED ? "closed" : "breach") : "", () => bOn
+    ? [pt(breach!.lonlat[0], breach!.lonlat[1], { label: `Casais dike breaks · 17:00${t >= A1_CLOSED ? "\nA1 closed ~17:45" : ""}\n(approximate location)` })] : []);
+  setDataIf("flood-outline", latest.map((p) => p.product).join(","), () => latest.map((p) => ({ type: "Feature", properties: {},
+    geometry: { type: "LineString", coordinates: p.outline } })));
   const badges = $("#floodbadges");
   const passBadges = latest.map((p) => {
-    const d = document.createElement("div");
     const age = t - p.t;
-    if (age > 30) d.className = "stale";
     const ml = floodModel.label(p.aoi);
-    d.innerHTML = `<b>${esc(p.aoi)}</b> · ${esc(p.sensor)} ${esc(fmtTime(p.t))} <span class="age">· seen ${age < 1 ? "now" : `${Math.round(age)} h ago`}</span>${ml ? `<br><span class="age">water shown: ${esc(ml)}</span>` : ""}`;
-    return d;
+    return `<div${age > 30 ? ' class="stale"' : ""}><b>${esc(p.aoi)}</b> · ${esc(p.sensor)} ${esc(fmtTime(p.t))} <span class="age">· seen ${age < 1 ? "now" : `${Math.round(age)} h ago`}</span>${ml ? `<br><span class="age">water shown: ${esc(ml)}</span>` : ""}</div>`;
   });
   // areas whose modelled water shows before their first satellite map
-  const early = L.floods ? floodModel.areas().filter((a) => !latest.some((p) => p.aoi === a.aoi) && floodModel.label(a.aoi)).map((a) => {
-    const d = document.createElement("div");
-    d.innerHTML = `<b>${esc(a.aoi)}</b> · no satellite map yet<br><span class="age">water shown: ${esc(floodModel.label(a.aoi))}</span>`;
-    return d;
-  }) : [];
-  badges.replaceChildren(...passBadges, ...early);
+  const early = L.floods ? floodModel.areas().filter((a) => !latest.some((p) => p.aoi === a.aoi) && floodModel.label(a.aoi)).map((a) =>
+    `<div><b>${esc(a.aoi)}</b> · no satellite map yet<br><span class="age">water shown: ${esc(floodModel.label(a.aoi))}</span></div>`) : [];
+  setHtml(badges, [...passBadges, ...early].join(""));
 
   // forest damage
   const fc_ = $("#forestcount");
@@ -379,16 +468,17 @@ function setTime(t: number) {
     const c = forest.counts(t);
     const fmt = (v: number) => Math.round(v).toLocaleString("en-GB");
     fc_.hidden = false;
-    fc_.innerHTML = `<div>Forest down: <b>${fmt(c.fallen)}</b> of ${fmt(c.total)} ha</div><div class="muted">Copernicus EMS damage map; time of fall from the ERA5 gust peak (modelled)</div>`
-      + (alerts ? `<div style="margin-top:4px">Satellite alerts so far: <b style="color:${ALERT_COLOR}">${fmt(c.detectedIn + c.detectedOut)}</b> ha</div><div class="muted">${fmt(c.detectedIn)} ha inside the damage map, ${fmt(c.detectedOut)} ha elsewhere (alerts also catch felling and salvage)</div>` : "");
+    setHtml(fc_, `<div>Forest down: <b>${fmt(c.fallen)}</b> of ${fmt(c.total)} ha</div><div class="muted">Copernicus EMS damage map; time of fall from the ERA5 gust peak (modelled)</div>`
+      + (alerts ? `<div style="margin-top:4px">Satellite alerts so far: <b style="color:${ALERT_COLOR}">${fmt(c.detectedIn + c.detectedOut)}</b> ha</div><div class="muted">${fmt(c.detectedIn)} ha inside the damage map, ${fmt(c.detectedOut)} ha elsewhere (alerts also catch felling and salvage)</div>` : ""));
   } else { forest?.update(t, false, false); fc_.hidden = true; }
 
   // gauges
   const gaugeFeats: GeoJSON.Feature[] = [], cols: GeoJSON.Feature[] = [];
-  if (L.gauges) for (const g of data.gauges) {
-    const v = valueAt(g.series, t, g.kind === "volume" ? 26 : 3);
-    const vals = g.series.map((s) => s[1]);
-    const lo = Math.min(...vals), hi = Math.max(...vals);
+  const gv = L.gauges ? data.gauges.map((g) => valueAt(g.series, t, g.kind === "volume" ? 26 : 3)) : [];
+  const gKey = gv.map((v) => (v == null ? "-" : v.toFixed(2))).join(",");
+  if (L.gauges && dataKeys.gauges !== gKey) data.gauges.forEach((g, gi) => {
+    const v = gv[gi];
+    const [lo, hi] = gaugeRange.get(g)!;
     const color = gaugeColors[g.name] ?? "#4c9bff";
     const label = v == null ? `${g.name}: no data` : g.kind === "volume" ? `${g.name} ${Math.round(v)} hm³` : `${g.name} ${v.toFixed(2)} m`;
     gaugeFeats.push(pt(g.lon, g.lat, { color: v == null ? "#555" : color, label,
@@ -399,9 +489,9 @@ function setTime(t: number) {
       cols.push({ type: "Feature", properties: { color, h: 150 + f * 2500 },
         geometry: { type: "Polygon", coordinates: [[[g.lon - d, g.lat - d * 0.77], [g.lon + d, g.lat - d * 0.77], [g.lon + d, g.lat + d * 0.77], [g.lon - d, g.lat + d * 0.77], [g.lon - d, g.lat - d * 0.77]]] } });
     }
-  }
-  (map.getSource("gauges") as GeoJSONSource).setData(fc(gaugeFeats));
-  (map.getSource("gauge-cols") as GeoJSONSource).setData(fc(cols));
+  });
+  setDataIf("gauges", gKey, () => gaugeFeats);
+  setDataIf("gauge-cols", gKey, () => cols);
   setVis("gauges", L.gauges); setVis("gauge-labels", L.gauges);
   setVis("gauge-cols", L.gauges && L.terrain);
   rivers.visible = L.gauges;
@@ -409,18 +499,43 @@ function setTime(t: number) {
   for (const id of rivers.layerIds()) setVis(id, L.gauges);
 
   // station gust peaks (appear at their time and stay)
-  (map.getSource("peaks") as GeoJSONSource).setData(fc(state.act === 1 ? data.peaks.filter((p) => p.t <= t + 1e-6).map((p) => {
+  const peaksNow = state.act === 1 && !(state.mode === "story" && state.chapter?.cover) ? data.peaks.filter((p) => p.t <= t + 1e-6) : [];
+  // Monte Real's anemometer is destroyed after its 05:00 reading: its dot goes hollow when the reports stop
+  const isDead = (p: { name: string }) => p.name.includes("Monte Real") && t >= SENSOR_DEAD;
+  const fresh = (p: { t: number }) => t - p.t < 0.6;
+  setDataIf("peaks", peaksNow.map((p) => `${p.name}${t - p.t < 1 ? "!" : ""}${fresh(p) ? "f" : ""}${isDead(p) ? "x" : ""}`).join("|"), () => peaksNow.map((p) => {
     const c = gustColor(p.kmh);
-    return pt(p.lon, p.lat, { kmh: p.kmh, official: p.official, op: t - p.t < 1 ? 1 : 0.8,
-      color: `rgb(${c[0]},${c[1]},${c[2]})`, label: `${Math.round(p.kmh)}${p.official ? "" : "*"}`,
+    return pt(p.lon, p.lat, { kmh: p.kmh, official: p.official, op: t - p.t < 1 ? 1 : 0.8, fresh: fresh(p), dead: isDead(p),
+      color: isDead(p) ? "rgba(0,0,0,0)" : `rgb(${c[0]},${c[1]},${c[2]})`,
+      label: `${Math.round(p.kmh)}${p.official ? "" : "*"}${isDead(p) ? "\nsensor destroyed" : ""}`,
       html: `<b>${esc(p.name)}</b><br>Gust ${p.kmh} km/h at ${esc(fmtTime(p.t, false))}${p.official ? "" : "<br><i>* not an IPMA station, not validated</i>"}${p.name.includes("Monte Real") ? "<br><i>Air Force station, not in IPMA's network; value cited by IPMA</i>" : ""}` });
-  }) : []));
+  }));
+
+  const rings = peaksNow.filter((p) => t - p.t < 0.5);
+  const ringF = (p: { t: number }) => Math.round(((t - p.t) / 0.5) * 25) / 25;
+  setDataIf("peak-rings", rings.map((p) => `${p.name}${ringF(p)}`).join("|"), () => rings.map((p) => {
+    const c = gustColor(p.kmh); return pt(p.lon, p.lat, { f: ringF(p), color: `rgb(${c[0]},${c[1]},${c[2]})` });
+  }));
+
+  // big readout for the peak chapter: the strongest validated gust measured so far, against the model at the same place
+  const big = $("#bignum");
+  if (state.mode === "story" && state.chapter?.bignum === "gust") {
+    const top = peaksNow.filter((p) => p.official).sort((a, b) => b.kmh - a.kmh)[0];
+    const model = top && data.era5 ? data.era5.sample("gust", Math.round(top.t), top.lon, top.lat) : NaN;
+    big.hidden = false;
+    setHtml(big, top
+      ? `<div class="num">${Math.round(top.kmh)}<span> km/h</span></div><div class="sub">strongest gust measured so far · ${esc(top.name)}, ${esc(fmtTime(top.t, false))}</div>`
+        + (Number.isFinite(model) ? `<div class="sub model">ERA5 model, same place and hour: ${Math.round(model)} km/h</div>` : "")
+      : `<div class="sub">waiting for the first station peak…</div>`);
+  } else big.hidden = true;
 
   // events near the current time
   const win = state.act === 1 ? 6 : state.act === 2 ? 48 : 24 * 7;
-  (map.getSource("events") as GeoJSONSource).setData(fc(data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind").map((e) =>
-    pt(e.lon!, e.lat!, { color: CAT_COLOR[e.cat] ?? "#aaa", where: e.where, op: 1 - (t - e.t) / win,
-      html: `<b>${esc(fmtTime(e.t))}</b> · ${esc(e.place)}<br>${esc(e.text)}<br><span style="color:#9aa5b4">confidence ${e.conf}${e.where === "town" ? " · placed at town centre" : ""}</span>` }))));
+  const evNow = data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind");
+  const evOp = (e: EventItem) => Math.round((1 - (t - e.t) / win) * 10) / 10;   // fade in tenths: re-push 10× per window, not every frame
+  setDataIf("events", evNow.map((e) => `${e.t}:${evOp(e)}`).join(","), () => evNow.map((e) =>
+    pt(e.lon!, e.lat!, { color: CAT_COLOR[e.cat] ?? "#aaa", where: e.where, op: evOp(e),
+      html: `<b>${esc(fmtTime(e.t))}</b> · ${esc(e.place)}<br>${esc(e.text)}<br><span style="color:#9aa5b4">confidence ${e.conf}${e.where === "town" ? " · placed at town centre" : ""}</span>` })));
 
   updateFeed();
   updateCharts();
@@ -492,9 +607,22 @@ function applyTerrain() {
   map.setTerrain(on ? { source: "dem", exaggeration: 1.8 } : null);
 }
 
+let legendOpen = false;
+$("#legend").addEventListener("click", (e) => {
+  if (!(e.target as Element).closest(".lg-head")) return;
+  legendOpen = !legendOpen; drawLegend();
+});
 function drawLegend() {
   const L = effectiveLayers();
   const parts: string[] = [];
+  const chips: [string, string][] = [];
+  if (L.gust && data.era5) chips.push(["Gusts", "linear-gradient(90deg,#f0d25a,#e64632,#781488)"]);
+  else if (L.wind && data.era5) chips.push(["Wind", "#dfe6ee"]);
+  if (L.rain && rain) chips.push(["Rain", "linear-gradient(90deg,#326eff,#c83cdc)"]);
+  if (L.floods) chips.push(["Flood water", "#3c96f5"]);
+  if (L.gauges) chips.push(["Rivers", `linear-gradient(90deg,${LEVEL_STOPS.map(([, c]) => c).join(",")})`]);
+  if (L.forest && forest) chips.push(["Forest damage", SEVERITY_COLORS[3]]);
+  if (L.sat) chips.push(["Clouds", "#b8c2cc"]);
   if ((L.gust || L.wind) && data.era5) {
     const stops = [40, 70, 90, 110, 130, 160, 200].map((k, i, a) => { const c = gustColor(k); return `rgba(${c[0]},${c[1]},${c[2]},${Math.max(c[3], 60) / 255}) ${(i / (a.length - 1)) * 100}%`; });
     parts.push(`<div>Gusts, ERA5 (km/h) · max in previous hour</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>40</span><span>90</span><span>130</span><span>200</span></div>`);
@@ -518,8 +646,10 @@ function drawLegend() {
     if (state.act !== 1) parts.push(`<div><span style="color:${ALERT_COLOR}">■</span> Satellite disturbance alert, on the day first seen (Global Forest Watch)</div>`);
   }
   if (L.sat) parts.push(`<div>Clouds: MTG infrared 10.5 µm © EUMETSAT</div>`);
-  $("#legend").innerHTML = parts.join("");
-  $("#legend").hidden = parts.length === 0;
+  const lg = $("#legend");
+  lg.innerHTML = `<button class="lg-head" aria-expanded="${legendOpen}">${chips.map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join("")}<span class="lg-more">${legendOpen ? "hide key ▾" : "key ▸"}</span></button><div class="lg-body">${parts.join("")}</div>`;
+  lg.classList.toggle("closed", !legendOpen);
+  lg.hidden = parts.length === 0;
 }
 
 document.querySelectorAll<HTMLInputElement>(".toggles input").forEach((cb) => {
@@ -538,8 +668,10 @@ function setAct(act: Act, keepTime = false) {
   drawTicks();
   drawLegend();
   // the forest chart is what matters in Act 3: bring it to the top of the panel; elsewhere start at the top
-  if (act === 3 && chartForest) right.scrollTo({ top: chartForest.box.offsetTop - right.offsetTop, behavior: "smooth" });
-  else right.scrollTo({ top: 0, behavior: "smooth" });
+  if (state.mode === "explore") {
+    if (act === 3 && chartForest) right.scrollTo({ top: chartForest.box.offsetTop - right.offsetTop, behavior: "smooth" });
+    else right.scrollTo({ top: 0, behavior: "smooth" });
+  }
   if (!keepTime) setTime(Math.min(Math.max(state.t, a), b));
 }
 document.querySelectorAll<HTMLButtonElement>(".acts button").forEach((b) => b.addEventListener("click", () => {
@@ -557,8 +689,10 @@ function setMode(mode: "story" | "explore") {
   document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
   $("#story").hidden = mode !== "story";
   $("#explore").hidden = mode !== "explore";
-  if (mode === "explore") { state.chapter = null; feedKey = ""; }
-  applyTerrain(); drawLegend(); setTime(state.t);
+  document.body.classList.toggle("story", mode === "story");
+  if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = true; $("#coldopen").hidden = true; document.body.classList.remove("cover"); }
+  else legendOpen = false;
+  layoutCharts(); applyTerrain(); drawLegend(); setTime(state.t);
   if (mode === "story") activateChapter(currentChapter ?? CHAPTERS[0], true);
 }
 document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "story" | "explore")));
@@ -586,7 +720,9 @@ function activateChapter(c: Chapter, force = false) {
   currentChapter = c; state.chapter = c;
   document.querySelectorAll(".chapter").forEach((el) => el.classList.toggle("active", (el as HTMLElement).dataset.id === c.id));
   if (state.act !== c.act) setAct(c.act, true);
-  applyTerrain(); drawLegend();
+  layoutCharts(); applyTerrain(); drawLegend();
+  $("#coldopen").hidden = !c.cover;
+  document.body.classList.toggle("cover", !!c.cover);
   map.flyTo({ center: c.camera.center, zoom: c.camera.zoom, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
   setTime(c.t);
   if (c.play) { setTime(c.play[0]); if (!state.playing) startPlay(); } else stopPlay();
@@ -600,6 +736,9 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll(".chapter").forEach((el) => io.observe(el));
 
 // ------------------------------------------------------------------ start
+// dev-only hook for timing the scene update from the browser console
+if (import.meta.env.DEV) (window as unknown as { __setTime: (t: number) => void }).__setTime = setTime;
 window.addEventListener("resize", drawTicks);
+document.body.classList.add("story");
 setAct(1, true);
 activateChapter(CHAPTERS[0], true);

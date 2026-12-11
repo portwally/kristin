@@ -33,6 +33,7 @@ export class Chart {
   private cursor: SVGLineElement;
   private readout: HTMLDivElement;
   private range: [number, number] = [0, 1];
+  private shape = ""; private vals: HTMLElement[] = [];
   private W = 300; private H = 96; private pad = { l: 34, r: 8, t: 6, b: 16 };
 
   constructor(host: HTMLElement, private series: Series[], private opts: ChartOpts) {
@@ -54,6 +55,13 @@ export class Chart {
   }
 
   setRange(a: number, b: number) { this.range = [a, b]; this.draw(); }
+
+  /** chart height in px (the SVG is drawn 1:1, so text is not stretched) */
+  setHeight(h: number) {
+    if (h === this.H) return;
+    this.H = h; this.svg.setAttribute("viewBox", `0 0 ${this.W} ${h}`); this.svg.style.height = `${h}px`;
+    this.draw();
+  }
 
   private x(t: number) {
     const [a, b] = this.range; const { l, r } = this.pad;
@@ -127,13 +135,20 @@ export class Chart {
     const x = this.x(t);
     this.cursor.setAttribute("x1", String(x)); this.cursor.setAttribute("x2", String(x));
     this.cursor.setAttribute("y1", String(this.pad.t)); this.cursor.setAttribute("y2", String(this.H - this.pad.b));
-    this.readout.replaceChildren(...values.map((v) => {
-      const s = document.createElement("span");
-      s.innerHTML = `<i style="background:${v.color}"></i>`;
-      s.append(`${v.label} `);
-      const b = document.createElement("b"); b.textContent = v.value; s.append(b);
-      return s;
-    }));
-    this.readout.title = fmtTime(t);
+    // rebuild the readout only when its labels change; otherwise just swap the numbers
+    const shape = values.map((v) => v.label + v.color).join("|");
+    if (shape !== this.shape) {
+      this.shape = shape;
+      this.readout.replaceChildren(...values.map((v) => {
+        const s = document.createElement("span");
+        s.innerHTML = `<i style="background:${v.color}"></i>`;
+        s.append(`${v.label} `);
+        s.append(document.createElement("b"));
+        return s;
+      }));
+      this.vals = [...this.readout.querySelectorAll("b")];
+    }
+    values.forEach((v, i) => { const b = this.vals[i]; if (b.textContent !== v.value) b.textContent = v.value; });
+    const title = fmtTime(t); if (this.readout.title !== title) this.readout.title = title;
   }
 }

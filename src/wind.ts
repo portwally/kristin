@@ -13,14 +13,17 @@ export class WindParticles {
   private ps: P[] = [];
   private raf = 0;
   enabled = true;
+  private moving = false;
   t = 0;
 
   constructor(private map: MLMap, private canvas: HTMLCanvasElement, private era5: Era5, private count = 2600) {
     this.ctx = canvas.getContext("2d")!;
     const reset = () => { this.resize(); this.clear(); };
     map.on("resize", reset);
-    map.on("movestart", () => this.clear());
-    map.on("move", () => this.clear());
+    // while the camera moves, old trails no longer line up with the map: fade them fast instead of wiping
+    // every frame, so the wind stays visible during chapter fly-ins
+    map.on("movestart", () => { this.moving = true; });
+    map.on("moveend", () => { this.moving = false; });
     this.resize();
     this.seed();
     const loop = () => { this.step(); this.raf = requestAnimationFrame(loop); };
@@ -55,7 +58,7 @@ export class WindParticles {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     // fade previous trails
     ctx.globalCompositeOperation = "destination-in";
-    ctx.fillStyle = "rgba(0,0,0,0.9)";
+    ctx.fillStyle = this.moving ? "rgba(0,0,0,0.45)" : "rgba(0,0,0,0.9)";
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = "source-over";
     if (!this.enabled || !this.era5.has(this.t)) return;
@@ -114,21 +117,40 @@ export function gustColor(kmh: number): [number, number, number, number] {
 function mercY(lat: number) { return Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)); }
 function invMercY(y: number) { return (360 / Math.PI) * Math.atan(Math.exp(y)) - 90; }
 
+const GUST_LUT = (() => { const a = new Uint8ClampedArray(256 * 4); for (let k = 0; k < 256; k++) a.set(gustColor(k), k * 4); return a; })();
+
+/** soft edge: alpha falls to 0 over the outer `f` of the image, so rasters fade into the dark instead of ending in a box */
+export function edgeFade(i: number, j: number, W: number, H: number, f = 0.08): number {
+  const e = Math.min(i / W, (W - 1 - i) / W, j / H, (H - 1 - j) / H) / f;
+  return e >= 1 ? 1 : e <= 0 ? 0 : e * e * (3 - 2 * e);
+}
+
 export function renderGustField(era5: Era5, t: number, canvas: HTMLCanvasElement) {
   const [w, s, e, n] = era5.bounds;
+  const m = era5.meta;
   const W = 220, H = Math.round(W * ((mercY(n) - mercY(s)) / (((e - w) * Math.PI) / 180)));
-  canvas.width = W; canvas.height = H;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
   const ctx = canvas.getContext("2d")!;
   const img = ctx.createImageData(W, H);
+  // hourly field (t is a whole hour here): decode once, then bilinear with precomputed row/column weights
+  const ti = Math.round(Math.min(Math.max(t - m.tStart, 0), m.nt - 1));
+  const g = era5.slice("gust", ti);
+  const cx0 = new Int32Array(W), cx1 = new Int32Array(W), cwx = new Float32Array(W);
+  for (let i = 0; i < W; i++) {
+    const fx = Math.min(m.nx - 1, Math.max(0, ((w + ((e - w) * (i + 0.5)) / W) - m.lon0) / m.dlon));
+    cx0[i] = Math.floor(fx); cx1[i] = Math.min(cx0[i] + 1, m.nx - 1); cwx[i] = fx - cx0[i];
+  }
   const y0 = mercY(n), y1 = mercY(s);
   for (let j = 0; j < H; j++) {
     const lat = invMercY(y0 + ((y1 - y0) * (j + 0.5)) / H);
+    const fy = Math.min(m.ny - 1, Math.max(0, (lat - m.lat0) / m.dlat));
+    const r0 = Math.floor(fy) * m.nx, r1 = Math.min(Math.floor(fy) + 1, m.ny - 1) * m.nx, wy = fy - Math.floor(fy);
     for (let i = 0; i < W; i++) {
-      const lon = w + ((e - w) * (i + 0.5)) / W;
-      const g = era5.sample("gust", t, lon, lat);
-      const c = Number.isNaN(g) ? [0, 0, 0, 0] : gustColor(g);
-      const o = (j * W + i) * 4;
-      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = c[3];
+      const a = g[r0 + cx0[i]], b = g[r0 + cx1[i]], c = g[r1 + cx0[i]], d = g[r1 + cx1[i]], wx = cwx[i];
+      const v = (a + (b - a) * wx) * (1 - wy) + (c + (d - c) * wx) * wy;
+      const k = Math.min(255, Math.max(0, Math.round(v))) * 4, o = (j * W + i) * 4;
+      img.data[o] = GUST_LUT[k]; img.data[o + 1] = GUST_LUT[k + 1]; img.data[o + 2] = GUST_LUT[k + 2];
+      img.data[o + 3] = GUST_LUT[k + 3] * edgeFade(i, j, W, H);
     }
   }
   ctx.putImageData(img, 0, 0);

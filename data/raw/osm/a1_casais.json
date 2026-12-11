@@ -1,0 +1,1959 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T11:53:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 12643010,
+  "bounds": {
+    "minlat": 40.2004984,
+    "minlon": -8.4886219,
+    "maxlat": 40.2013439,
+    "maxlon": -8.4883776
+  },
+  "nodes": [
+    185513688,
+    115402327
+  ],
+  "geometry": [
+    { "lat": 40.2013439, "lon": -8.4886219 },
+    { "lat": 40.2004984, "lon": -8.4883776 }
+  ],
+  "tags": {
+    "change:lanes": "yes|not_right|not_left|yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 17914733,
+  "bounds": {
+    "minlat": 40.2013439,
+    "minlon": -8.4888002,
+    "maxlat": 40.2020640,
+    "maxlon": -8.4886219
+  },
+  "nodes": [
+    185513686,
+    185513688
+  ],
+  "geometry": [
+    { "lat": 40.2020640, "lon": -8.4888002 },
+    { "lat": 40.2013439, "lon": -8.4886219 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "change:lanes": "yes|not_right|not_left|yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 17914791,
+  "bounds": {
+    "minlat": 40.2013153,
+    "minlon": -8.4885883,
+    "maxlat": 40.2020846,
+    "maxlon": -8.4884219
+  },
+  "nodes": [
+    185513405,
+    185513406
+  ],
+  "geometry": [
+    { "lat": 40.2013153, "lon": -8.4884219 },
+    { "lat": 40.2020846, "lon": -8.4885883 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 17915728,
+  "bounds": {
+    "minlat": 40.2020846,
+    "minlon": -8.4888757,
+    "maxlat": 40.2037602,
+    "maxlon": -8.4885883
+  },
+  "nodes": [
+    185513406,
+    185522927,
+    185522929
+  ],
+  "geometry": [
+    { "lat": 40.2020846, "lon": -8.4885883 },
+    { "lat": 40.2029484, "lon": -8.4887759 },
+    { "lat": 40.2037602, "lon": -8.4888757 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 21118376,
+  "bounds": {
+    "minlat": 40.1874749,
+    "minlon": -8.4899902,
+    "maxlat": 40.1955462,
+    "maxlon": -8.4872534
+  },
+  "nodes": [
+    3961002600,
+    115402211,
+    3961002599,
+    115402239,
+    3961002598,
+    185528167,
+    185528168,
+    115402223,
+    115402256,
+    1108961490
+  ],
+  "geometry": [
+    { "lat": 40.1955462, "lon": -8.4872793 },
+    { "lat": 40.1946623, "lon": -8.4872534 },
+    { "lat": 40.1935826, "lon": -8.4872884 },
+    { "lat": 40.1926939, "lon": -8.4873885 },
+    { "lat": 40.1918179, "lon": -8.4875542 },
+    { "lat": 40.1909399, "lon": -8.4877612 },
+    { "lat": 40.1900668, "lon": -8.4880944 },
+    { "lat": 40.1889196, "lon": -8.4887466 },
+    { "lat": 40.1876473, "lon": -8.4898195 },
+    { "lat": 40.1874749, "lon": -8.4899902 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 21118380,
+  "bounds": {
+    "minlat": 40.1994368,
+    "minlon": -8.4881146,
+    "maxlat": 40.1995989,
+    "maxlon": -8.4880646
+  },
+  "nodes": [
+    227133827,
+    209250826
+  ],
+  "geometry": [
+    { "lat": 40.1995989, "lon": -8.4881146 },
+    { "lat": 40.1994368, "lon": -8.4880646 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 21118468,
+  "bounds": {
+    "minlat": 40.1998875,
+    "minlon": -8.4884219,
+    "maxlat": 40.2013153,
+    "maxlon": -8.4879953
+  },
+  "nodes": [
+    185516892,
+    26684165,
+    431358261,
+    185513405
+  ],
+  "geometry": [
+    { "lat": 40.1998875, "lon": -8.4879953 },
+    { "lat": 40.2005287, "lon": -8.4881864 },
+    { "lat": 40.2012238, "lon": -8.4883948 },
+    { "lat": 40.2013153, "lon": -8.4884219 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 21118470,
+  "bounds": {
+    "minlat": 40.1994719,
+    "minlon": -8.4879207,
+    "maxlat": 40.1996323,
+    "maxlon": -8.4878725
+  },
+  "nodes": [
+    227134041,
+    227133531
+  ],
+  "geometry": [
+    { "lat": 40.1994719, "lon": -8.4878725 },
+    { "lat": 40.1996323, "lon": -8.4879207 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "change:lanes": "yes|not_right|not_left|yes",
+    "destination:lanes": "Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Coimbra Sul;Taveiro;Alfarelos",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 29075521,
+  "bounds": {
+    "minlat": 40.2147023,
+    "minlon": -8.4871748,
+    "maxlat": 40.2167760,
+    "maxlon": -8.4870873
+  },
+  "nodes": [
+    208729438,
+    13570701352,
+    13570701353,
+    13570701365,
+    1108961085,
+    13570701368,
+    13570701369,
+    115402317
+  ],
+  "geometry": [
+    { "lat": 40.2167760, "lon": -8.4870911 },
+    { "lat": 40.2164711, "lon": -8.4870873 },
+    { "lat": 40.2161874, "lon": -8.4870900 },
+    { "lat": 40.2159693, "lon": -8.4870939 },
+    { "lat": 40.2157158, "lon": -8.4871034 },
+    { "lat": 40.2154665, "lon": -8.4871148 },
+    { "lat": 40.2151792, "lon": -8.4871329 },
+    { "lat": 40.2147023, "lon": -8.4871748 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes",
+    "width": "7.75"
+  }
+},
+{
+  "type": "way",
+  "id": 29075522,
+  "bounds": {
+    "minlat": 40.2217983,
+    "minlon": -8.4872443,
+    "maxlat": 40.2320456,
+    "maxlon": -8.4868847
+  },
+  "nodes": [
+    185522946,
+    185522948,
+    185522950,
+    185522952,
+    185522953,
+    185522955,
+    185522957,
+    185522958,
+    185522960,
+    1104747248
+  ],
+  "geometry": [
+    { "lat": 40.2217983, "lon": -8.4871796 },
+    { "lat": 40.2230519, "lon": -8.4872443 },
+    { "lat": 40.2242970, "lon": -8.4872443 },
+    { "lat": 40.2255553, "lon": -8.4872272 },
+    { "lat": 40.2267348, "lon": -8.4872014 },
+    { "lat": 40.2280323, "lon": -8.4871156 },
+    { "lat": 40.2297164, "lon": -8.4870298 },
+    { "lat": 40.2304372, "lon": -8.4869868 },
+    { "lat": 40.2315643, "lon": -8.4869010 },
+    { "lat": 40.2320456, "lon": -8.4868847 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 29075523,
+  "bounds": {
+    "minlat": 40.2110770,
+    "minlon": -8.4879685,
+    "maxlat": 40.2143336,
+    "maxlon": -8.4872279
+  },
+  "nodes": [
+    13594114384,
+    208729439,
+    208736489,
+    115402299
+  ],
+  "geometry": [
+    { "lat": 40.2143336, "lon": -8.4872279 },
+    { "lat": 40.2139061, "lon": -8.4872895 },
+    { "lat": 40.2127648, "lon": -8.4875052 },
+    { "lat": 40.2110770, "lon": -8.4879685 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 29075524,
+  "bounds": {
+    "minlat": 40.2147294,
+    "minlon": -8.4870149,
+    "maxlat": 40.2168052,
+    "maxlon": -8.4869291
+  },
+  "nodes": [
+    185522940,
+    13570701366,
+    13570701367,
+    1108961344,
+    13570701364,
+    13570701363,
+    13570701351,
+    185522942
+  ],
+  "geometry": [
+    { "lat": 40.2147294, "lon": -8.4870149 },
+    { "lat": 40.2149437, "lon": -8.4869931 },
+    { "lat": 40.2154455, "lon": -8.4869564 },
+    { "lat": 40.2156965, "lon": -8.4869440 },
+    { "lat": 40.2159493, "lon": -8.4869340 },
+    { "lat": 40.2162028, "lon": -8.4869300 },
+    { "lat": 40.2165428, "lon": -8.4869291 },
+    { "lat": 40.2168052, "lon": -8.4869323 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "width": "7.75"
+  }
+},
+{
+  "type": "way",
+  "id": 88824894,
+  "bounds": {
+    "minlat": 40.2378269,
+    "minlon": -8.4887846,
+    "maxlat": 40.2687148,
+    "maxlon": -8.4830255
+  },
+  "nodes": [
+    1712101249,
+    8501324147,
+    111381857,
+    111381858,
+    208717270,
+    1712101234,
+    111381859,
+    1712101233,
+    111381862,
+    111381863,
+    1712101218,
+    111381864,
+    208717271,
+    5538644268,
+    111381865,
+    5538644274,
+    5538644270,
+    5538644272,
+    208717273,
+    5538644277,
+    5538644276,
+    111381866,
+    208717697,
+    111381867,
+    208718587,
+    208725096,
+    111381868,
+    208725498,
+    208725733,
+    111381869,
+    5538644293,
+    5538644295,
+    111381870,
+    5538644284,
+    208726221,
+    5538644282,
+    111381871,
+    5538644280,
+    208726363,
+    111381875,
+    1104747262
+  ],
+  "geometry": [
+    { "lat": 40.2687148, "lon": -8.4835012 },
+    { "lat": 40.2683709, "lon": -8.4834865 },
+    { "lat": 40.2675187, "lon": -8.4833478 },
+    { "lat": 40.2663554, "lon": -8.4831338 },
+    { "lat": 40.2655568, "lon": -8.4830467 },
+    { "lat": 40.2646860, "lon": -8.4830255 },
+    { "lat": 40.2635747, "lon": -8.4831508 },
+    { "lat": 40.2626342, "lon": -8.4833742 },
+    { "lat": 40.2613266, "lon": -8.4838827 },
+    { "lat": 40.2602393, "lon": -8.4845007 },
+    { "lat": 40.2591860, "lon": -8.4852810 },
+    { "lat": 40.2585993, "lon": -8.4857752 },
+    { "lat": 40.2581031, "lon": -8.4861669 },
+    { "lat": 40.2576254, "lon": -8.4865294 },
+    { "lat": 40.2571865, "lon": -8.4868013 },
+    { "lat": 40.2568383, "lon": -8.4869801 },
+    { "lat": 40.2564048, "lon": -8.4871666 },
+    { "lat": 40.2559686, "lon": -8.4873308 },
+    { "lat": 40.2553730, "lon": -8.4875026 },
+    { "lat": 40.2549785, "lon": -8.4875700 },
+    { "lat": 40.2545882, "lon": -8.4876144 },
+    { "lat": 40.2536563, "lon": -8.4876532 },
+    { "lat": 40.2529161, "lon": -8.4876678 },
+    { "lat": 40.2518222, "lon": -8.4875906 },
+    { "lat": 40.2508985, "lon": -8.4876077 },
+    { "lat": 40.2497818, "lon": -8.4877100 },
+    { "lat": 40.2487467, "lon": -8.4878388 },
+    { "lat": 40.2476419, "lon": -8.4880776 },
+    { "lat": 40.2465742, "lon": -8.4883071 },
+    { "lat": 40.2455333, "lon": -8.4885207 },
+    { "lat": 40.2449670, "lon": -8.4886290 },
+    { "lat": 40.2445756, "lon": -8.4886907 },
+    { "lat": 40.2441852, "lon": -8.4887379 },
+    { "lat": 40.2437189, "lon": -8.4887743 },
+    { "lat": 40.2432269, "lon": -8.4887846 },
+    { "lat": 40.2427731, "lon": -8.4887770 },
+    { "lat": 40.2422445, "lon": -8.4887400 },
+    { "lat": 40.2417203, "lon": -8.4886745 },
+    { "lat": 40.2411954, "lon": -8.4885630 },
+    { "lat": 40.2388016, "lon": -8.4879075 },
+    { "lat": 40.2378269, "lon": -8.4876904 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxheight": "default",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95239569,
+  "bounds": {
+    "minlat": 40.2320636,
+    "minlon": -8.4876904,
+    "maxlat": 40.2378269,
+    "maxlon": -8.4870406
+  },
+  "nodes": [
+    1104747262,
+    115402335,
+    208727173,
+    115402353,
+    208727257,
+    1104747264
+  ],
+  "geometry": [
+    { "lat": 40.2378269, "lon": -8.4876904 },
+    { "lat": 40.2358728, "lon": -8.4872551 },
+    { "lat": 40.2347917, "lon": -8.4871350 },
+    { "lat": 40.2339202, "lon": -8.4870835 },
+    { "lat": 40.2328390, "lon": -8.4870406 },
+    { "lat": 40.2320636, "lon": -8.4870723 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95239571,
+  "bounds": {
+    "minlat": 40.2217833,
+    "minlon": -8.4874268,
+    "maxlat": 40.2320636,
+    "maxlon": -8.4870723
+  },
+  "nodes": [
+    1104747264,
+    208727409,
+    208727556,
+    208728211,
+    208728343,
+    115402291,
+    208728881
+  ],
+  "geometry": [
+    { "lat": 40.2320636, "lon": -8.4870723 },
+    { "lat": 40.2315809, "lon": -8.4870921 },
+    { "lat": 40.2304932, "lon": -8.4871521 },
+    { "lat": 40.2280293, "lon": -8.4872981 },
+    { "lat": 40.2267645, "lon": -8.4873839 },
+    { "lat": 40.2255522, "lon": -8.4874268 },
+    { "lat": 40.2217833, "lon": -8.4873407 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95239572,
+  "bounds": {
+    "minlat": 40.2320456,
+    "minlon": -8.4875325,
+    "maxlat": 40.2379146,
+    "maxlon": -8.4868581
+  },
+  "nodes": [
+    1104747248,
+    185522962,
+    185522963,
+    185522965,
+    185522966,
+    185522967,
+    1104747266
+  ],
+  "geometry": [
+    { "lat": 40.2320456, "lon": -8.4868847 },
+    { "lat": 40.2328290, "lon": -8.4868581 },
+    { "lat": 40.2336611, "lon": -8.4868581 },
+    { "lat": 40.2348275, "lon": -8.4869268 },
+    { "lat": 40.2359413, "lon": -8.4870727 },
+    { "lat": 40.2374746, "lon": -8.4874417 },
+    { "lat": 40.2379146, "lon": -8.4875325 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95239573,
+  "bounds": {
+    "minlat": 40.2379146,
+    "minlon": -8.4886129,
+    "maxlat": 40.2663636,
+    "maxlon": -8.4828732
+  },
+  "nodes": [
+    1104747266,
+    185522968,
+    185524231,
+    185524232,
+    5538644281,
+    185524234,
+    5538644283,
+    185524235,
+    5538644285,
+    5538644279,
+    5538644296,
+    5538644294,
+    185524237,
+    185524238,
+    185524239,
+    185524240,
+    185524241,
+    185524242,
+    185524243,
+    185524244,
+    185524245,
+    185524247,
+    5538644278,
+    208707580,
+    5538644273,
+    5538644271,
+    5538644275,
+    208707581,
+    5538644269,
+    208707582,
+    208707583,
+    208707585,
+    208707587,
+    208707589,
+    208707590,
+    208707592,
+    208707594,
+    208707595,
+    208707601
+  ],
+  "geometry": [
+    { "lat": 40.2379146, "lon": -8.4875325 },
+    { "lat": 40.2388898, "lon": -8.4877336 },
+    { "lat": 40.2400822, "lon": -8.4881026 },
+    { "lat": 40.2411993, "lon": -8.4883816 },
+    { "lat": 40.2417341, "lon": -8.4884875 },
+    { "lat": 40.2422468, "lon": -8.4885586 },
+    { "lat": 40.2427689, "lon": -8.4886007 },
+    { "lat": 40.2432139, "lon": -8.4886129 },
+    { "lat": 40.2437023, "lon": -8.4886025 },
+    { "lat": 40.2441512, "lon": -8.4885660 },
+    { "lat": 40.2445477, "lon": -8.4885204 },
+    { "lat": 40.2449119, "lon": -8.4884584 },
+    { "lat": 40.2455057, "lon": -8.4883477 },
+    { "lat": 40.2465491, "lon": -8.4881386 },
+    { "lat": 40.2476322, "lon": -8.4879050 },
+    { "lat": 40.2486843, "lon": -8.4876735 },
+    { "lat": 40.2498634, "lon": -8.4875447 },
+    { "lat": 40.2509443, "lon": -8.4874589 },
+    { "lat": 40.2519335, "lon": -8.4874417 },
+    { "lat": 40.2529619, "lon": -8.4875018 },
+    { "lat": 40.2536557, "lon": -8.4875012 },
+    { "lat": 40.2545699, "lon": -8.4874593 },
+    { "lat": 40.2549646, "lon": -8.4874184 },
+    { "lat": 40.2553778, "lon": -8.4873449 },
+    { "lat": 40.2559381, "lon": -8.4871755 },
+    { "lat": 40.2563716, "lon": -8.4869991 },
+    { "lat": 40.2567966, "lon": -8.4868222 },
+    { "lat": 40.2571407, "lon": -8.4866476 },
+    { "lat": 40.2575540, "lon": -8.4863808 },
+    { "lat": 40.2580426, "lon": -8.4860317 },
+    { "lat": 40.2585093, "lon": -8.4856561 },
+    { "lat": 40.2591244, "lon": -8.4851324 },
+    { "lat": 40.2601762, "lon": -8.4843588 },
+    { "lat": 40.2613135, "lon": -8.4837196 },
+    { "lat": 40.2626188, "lon": -8.4832128 },
+    { "lat": 40.2635565, "lon": -8.4829903 },
+    { "lat": 40.2646818, "lon": -8.4828732 },
+    { "lat": 40.2655307, "lon": -8.4828842 },
+    { "lat": 40.2663636, "lon": -8.4829738 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxheight": "default",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640594,
+  "bounds": {
+    "minlat": 40.2110674,
+    "minlon": -8.4877749,
+    "maxlat": 40.2144544,
+    "maxlon": -8.4870495
+  },
+  "nodes": [
+    185522935,
+    185522937,
+    185522939,
+    13594114383
+  ],
+  "geometry": [
+    { "lat": 40.2110674, "lon": -8.4877749 },
+    { "lat": 40.2127526, "lon": -8.4873485 },
+    { "lat": 40.2138911, "lon": -8.4871204 },
+    { "lat": 40.2144544, "lon": -8.4870495 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640607,
+  "bounds": {
+    "minlat": 40.2099152,
+    "minlon": -8.4883076,
+    "maxlat": 40.2110770,
+    "maxlon": -8.4879685
+  },
+  "nodes": [
+    115402299,
+    185526349
+  ],
+  "geometry": [
+    { "lat": 40.2110770, "lon": -8.4879685 },
+    { "lat": 40.2099152, "lon": -8.4883076 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640612,
+  "bounds": {
+    "minlat": 40.2068353,
+    "minlon": -8.4890128,
+    "maxlat": 40.2099152,
+    "maxlon": -8.4883076
+  },
+  "nodes": [
+    185526349,
+    1108961353,
+    115402281,
+    3961002607
+  ],
+  "geometry": [
+    { "lat": 40.2099152, "lon": -8.4883076 },
+    { "lat": 40.2089391, "lon": -8.4885639 },
+    { "lat": 40.2073327, "lon": -8.4889235 },
+    { "lat": 40.2068353, "lon": -8.4890128 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640621,
+  "bounds": {
+    "minlat": 40.2073120,
+    "minlon": -8.4887598,
+    "maxlat": 40.2096750,
+    "maxlon": -8.4882008
+  },
+  "nodes": [
+    185522932,
+    185522933,
+    185522934
+  ],
+  "geometry": [
+    { "lat": 40.2073120, "lon": -8.4887598 },
+    { "lat": 40.2086568, "lon": -8.4884666 },
+    { "lat": 40.2096750, "lon": -8.4882008 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640623,
+  "bounds": {
+    "minlat": 40.2096750,
+    "minlon": -8.4882008,
+    "maxlat": 40.2110674,
+    "maxlon": -8.4877749
+  },
+  "nodes": [
+    185522934,
+    185522935
+  ],
+  "geometry": [
+    { "lat": 40.2096750, "lon": -8.4882008 },
+    { "lat": 40.2110674, "lon": -8.4877749 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640631,
+  "bounds": {
+    "minlat": 40.2037602,
+    "minlon": -8.4889488,
+    "maxlat": 40.2053383,
+    "maxlon": -8.4888757
+  },
+  "nodes": [
+    185522929,
+    3961002606,
+    185522930
+  ],
+  "geometry": [
+    { "lat": 40.2037602, "lon": -8.4888757 },
+    { "lat": 40.2045335, "lon": -8.4889402 },
+    { "lat": 40.2053383, "lon": -8.4889488 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640636,
+  "bounds": {
+    "minlat": 40.2028807,
+    "minlon": -8.4890683,
+    "maxlat": 40.2037092,
+    "maxlon": -8.4889481
+  },
+  "nodes": [
+    185526351,
+    115402296
+  ],
+  "geometry": [
+    { "lat": 40.2037092, "lon": -8.4890683 },
+    { "lat": 40.2028807, "lon": -8.4889481 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 95640666,
+  "bounds": {
+    "minlat": 40.1872206,
+    "minlon": -8.4900086,
+    "maxlat": 40.1965592,
+    "maxlon": -8.4870578
+  },
+  "nodes": [
+    1108961315,
+    185521170,
+    185521171,
+    185521174,
+    185521175,
+    185521176,
+    185521177,
+    6701068725,
+    14455226901,
+    185521179,
+    185521180,
+    185521181
+  ],
+  "geometry": [
+    { "lat": 40.1872206, "lon": -8.4900086 },
+    { "lat": 40.1875783, "lon": -8.4896725 },
+    { "lat": 40.1888677, "lon": -8.4885536 },
+    { "lat": 40.1900150, "lon": -8.4879141 },
+    { "lat": 40.1909090, "lon": -8.4875474 },
+    { "lat": 40.1917990, "lon": -8.4873501 },
+    { "lat": 40.1926597, "lon": -8.4871821 },
+    { "lat": 40.1939558, "lon": -8.4870813 },
+    { "lat": 40.1943980, "lon": -8.4870667 },
+    { "lat": 40.1946693, "lon": -8.4870578 },
+    { "lat": 40.1955614, "lon": -8.4870686 },
+    { "lat": 40.1965592, "lon": -8.4871838 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95640675,
+  "bounds": {
+    "minlat": 40.2037092,
+    "minlon": -8.4891664,
+    "maxlat": 40.2063854,
+    "maxlon": -8.4890683
+  },
+  "nodes": [
+    1108960817,
+    115402311,
+    3961002605,
+    185526351
+  ],
+  "geometry": [
+    { "lat": 40.2063854, "lon": -8.4890917 },
+    { "lat": 40.2053270, "lon": -8.4891664 },
+    { "lat": 40.2045219, "lon": -8.4891481 },
+    { "lat": 40.2037092, "lon": -8.4890683 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 389767780,
+  "bounds": {
+    "minlat": 40.2687148,
+    "minlon": -8.4835012,
+    "maxlat": 40.2702329,
+    "maxlon": -8.4833734
+  },
+  "nodes": [
+    111381856,
+    3929311410,
+    208714741,
+    1712101249
+  ],
+  "geometry": [
+    { "lat": 40.2702329, "lon": -8.4833734 },
+    { "lat": 40.2696921, "lon": -8.4834613 },
+    { "lat": 40.2692797, "lon": -8.4835005 },
+    { "lat": 40.2687148, "lon": -8.4835012 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "right_of:1",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 389767782,
+  "bounds": {
+    "minlat": 40.2683872,
+    "minlon": -8.4833453,
+    "maxlat": 40.2711216,
+    "maxlon": -8.4829619
+  },
+  "nodes": [
+    3929311409,
+    208707605,
+    246781859,
+    8501324152,
+    208707606,
+    8501324151,
+    208707607
+  ],
+  "geometry": [
+    { "lat": 40.2683872, "lon": -8.4833238 },
+    { "lat": 40.2687123, "lon": -8.4833453 },
+    { "lat": 40.2692857, "lon": -8.4833362 },
+    { "lat": 40.2696926, "lon": -8.4833008 },
+    { "lat": 40.2702386, "lon": -8.4832120 },
+    { "lat": 40.2706031, "lon": -8.4831256 },
+    { "lat": 40.2711216, "lon": -8.4829619 }
+  ],
+  "tags": {
+    "change:lanes": "no|not_left|yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "right_of:1",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 392905851,
+  "bounds": {
+    "minlat": 40.1974627,
+    "minlon": -8.4880646,
+    "maxlat": 40.1994368,
+    "maxlon": -8.4875437
+  },
+  "nodes": [
+    209250826,
+    185839392
+  ],
+  "geometry": [
+    { "lat": 40.1994368, "lon": -8.4880646 },
+    { "lat": 40.1974627, "lon": -8.4875437 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905852,
+  "bounds": {
+    "minlat": 40.1987372,
+    "minlon": -8.4878725,
+    "maxlat": 40.1994719,
+    "maxlon": -8.4876484
+  },
+  "nodes": [
+    26684166,
+    227134041
+  ],
+  "geometry": [
+    { "lat": 40.1987372, "lon": -8.4876484 },
+    { "lat": 40.1994719, "lon": -8.4878725 }
+  ],
+  "tags": {
+    "change:lanes": "yes|not_right|not_left|yes",
+    "destination:lanes": "Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Coimbra Sul;Taveiro;Alfarelos",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 392905853,
+  "bounds": {
+    "minlat": 40.2020640,
+    "minlon": -8.4888659,
+    "maxlat": 40.2024337,
+    "maxlon": -8.4888002
+  },
+  "nodes": [
+    3961002602,
+    185513686
+  ],
+  "geometry": [
+    { "lat": 40.2024337, "lon": -8.4888659 },
+    { "lat": 40.2020640, "lon": -8.4888002 }
+  ],
+  "tags": {
+    "change:lanes": "yes|not_right|not_left|yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905854,
+  "bounds": {
+    "minlat": 40.1996323,
+    "minlon": -8.4879953,
+    "maxlat": 40.1998875,
+    "maxlon": -8.4879207
+  },
+  "nodes": [
+    227133531,
+    185516892
+  ],
+  "geometry": [
+    { "lat": 40.1996323, "lon": -8.4879207 },
+    { "lat": 40.1998875, "lon": -8.4879953 }
+  ],
+  "tags": {
+    "change:lanes": "yes|not_right|not_left|yes",
+    "destination:lanes": "Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Porto;Figueira da Foz;Coimbra Norte|Coimbra Sul;Taveiro;Alfarelos",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 392905857,
+  "bounds": {
+    "minlat": 40.2063808,
+    "minlon": -8.4888809,
+    "maxlat": 40.2073120,
+    "maxlon": -8.4887598
+  },
+  "nodes": [
+    185522931,
+    185522932
+  ],
+  "geometry": [
+    { "lat": 40.2063808, "lon": -8.4888809 },
+    { "lat": 40.2073120, "lon": -8.4887598 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905860,
+  "bounds": {
+    "minlat": 40.2063854,
+    "minlon": -8.4890917,
+    "maxlat": 40.2068353,
+    "maxlon": -8.4890128
+  },
+  "nodes": [
+    3961002607,
+    1108960817
+  ],
+  "geometry": [
+    { "lat": 40.2068353, "lon": -8.4890128 },
+    { "lat": 40.2063854, "lon": -8.4890917 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905862,
+  "bounds": {
+    "minlat": 40.2053383,
+    "minlon": -8.4889488,
+    "maxlat": 40.2063808,
+    "maxlon": -8.4888809
+  },
+  "nodes": [
+    185522930,
+    185522931
+  ],
+  "geometry": [
+    { "lat": 40.2053383, "lon": -8.4889488 },
+    { "lat": 40.2063808, "lon": -8.4888809 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 392905863,
+  "bounds": {
+    "minlat": 40.1995989,
+    "minlon": -8.4883776,
+    "maxlat": 40.2004984,
+    "maxlon": -8.4881146
+  },
+  "nodes": [
+    115402327,
+    227133827
+  ],
+  "geometry": [
+    { "lat": 40.2004984, "lon": -8.4883776 },
+    { "lat": 40.1995989, "lon": -8.4881146 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905864,
+  "bounds": {
+    "minlat": 40.1955462,
+    "minlon": -8.4875437,
+    "maxlat": 40.1974627,
+    "maxlon": -8.4872793
+  },
+  "nodes": [
+    185839392,
+    8149135733,
+    115402339,
+    3961002600
+  ],
+  "geometry": [
+    { "lat": 40.1974627, "lon": -8.4875437 },
+    { "lat": 40.1971813, "lon": -8.4874964 },
+    { "lat": 40.1965519, "lon": -8.4873807 },
+    { "lat": 40.1955462, "lon": -8.4872793 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "4",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "placement": "middle_of:2",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 392905865,
+  "bounds": {
+    "minlat": 40.1965592,
+    "minlon": -8.4876484,
+    "maxlat": 40.1987372,
+    "maxlon": -8.4871838
+  },
+  "nodes": [
+    185521181,
+    185521182,
+    4080915384,
+    26684166
+  ],
+  "geometry": [
+    { "lat": 40.1965592, "lon": -8.4871838 },
+    { "lat": 40.1973555, "lon": -8.4872957 },
+    { "lat": 40.1977239, "lon": -8.4873814 },
+    { "lat": 40.1987372, "lon": -8.4876484 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 405959987,
+  "bounds": {
+    "minlat": 40.2024337,
+    "minlon": -8.4889481,
+    "maxlat": 40.2028807,
+    "maxlon": -8.4888659
+  },
+  "nodes": [
+    115402296,
+    3961002602
+  ],
+  "geometry": [
+    { "lat": 40.2028807, "lon": -8.4889481 },
+    { "lat": 40.2024337, "lon": -8.4888659 }
+  ],
+  "tags": {
+    "change:lanes": "yes|not_right|not_left",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "3",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 915196779,
+  "bounds": {
+    "minlat": 40.2678151,
+    "minlon": -8.4833238,
+    "maxlat": 40.2683872,
+    "maxlon": -8.4832428
+  },
+  "nodes": [
+    8501324153,
+    3929311409
+  ],
+  "geometry": [
+    { "lat": 40.2678151, "lon": -8.4832428 },
+    { "lat": 40.2683872, "lon": -8.4833238 }
+  ],
+  "tags": {
+    "change:lanes": "no|no",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxheight:signed": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 915196780,
+  "bounds": {
+    "minlat": 40.2663636,
+    "minlon": -8.4832428,
+    "maxlat": 40.2678151,
+    "maxlon": -8.4829738
+  },
+  "nodes": [
+    208707601,
+    208707602,
+    8501324153
+  ],
+  "geometry": [
+    { "lat": 40.2663636, "lon": -8.4829738 },
+    { "lat": 40.2675240, "lon": -8.4831882 },
+    { "lat": 40.2678151, "lon": -8.4832428 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes",
+    "turn:lanes": "through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 1476658039,
+  "bounds": {
+    "minlat": 40.2176179,
+    "minlon": -8.4872808,
+    "maxlat": 40.2203697,
+    "maxlon": -8.4871237
+  },
+  "nodes": [
+    13544560599,
+    115402284,
+    13594114385
+  ],
+  "geometry": [
+    { "lat": 40.2203697, "lon": -8.4872808 },
+    { "lat": 40.2180352, "lon": -8.4871521 },
+    { "lat": 40.2176179, "lon": -8.4871237 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1476658040,
+  "bounds": {
+    "minlat": 40.2203697,
+    "minlon": -8.4873407,
+    "maxlat": 40.2217833,
+    "maxlon": -8.4872808
+  },
+  "nodes": [
+    208728881,
+    13544560599
+  ],
+  "geometry": [
+    { "lat": 40.2217833, "lon": -8.4873407 },
+    { "lat": 40.2203697, "lon": -8.4872808 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1476658041,
+  "bounds": {
+    "minlat": 40.2203848,
+    "minlon": -8.4871796,
+    "maxlat": 40.2217983,
+    "maxlon": -8.4871225
+  },
+  "nodes": [
+    185522945,
+    185522946
+  ],
+  "geometry": [
+    { "lat": 40.2203848, "lon": -8.4871225 },
+    { "lat": 40.2217983, "lon": -8.4871796 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1476658042,
+  "bounds": {
+    "minlat": 40.2174484,
+    "minlon": -8.4871225,
+    "maxlat": 40.2203848,
+    "maxlon": -8.4869540
+  },
+  "nodes": [
+    13570701349,
+    185522943,
+    185522945
+  ],
+  "geometry": [
+    { "lat": 40.2174484, "lon": -8.4869540 },
+    { "lat": 40.2183398, "lon": -8.4870040 },
+    { "lat": 40.2203848, "lon": -8.4871225 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1482373629,
+  "bounds": {
+    "minlat": 40.2144544,
+    "minlon": -8.4870495,
+    "maxlat": 40.2147294,
+    "maxlon": -8.4870149
+  },
+  "nodes": [
+    13594114383,
+    185522940
+  ],
+  "geometry": [
+    { "lat": 40.2144544, "lon": -8.4870495 },
+    { "lat": 40.2147294, "lon": -8.4870149 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1482373630,
+  "bounds": {
+    "minlat": 40.2168052,
+    "minlon": -8.4869540,
+    "maxlat": 40.2174484,
+    "maxlon": -8.4869323
+  },
+  "nodes": [
+    185522942,
+    13570701348,
+    13570701349
+  ],
+  "geometry": [
+    { "lat": 40.2168052, "lon": -8.4869323 },
+    { "lat": 40.2170840, "lon": -8.4869385 },
+    { "lat": 40.2174484, "lon": -8.4869540 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1482373632,
+  "bounds": {
+    "minlat": 40.2143336,
+    "minlon": -8.4872279,
+    "maxlat": 40.2147023,
+    "maxlon": -8.4871748
+  },
+  "nodes": [
+    115402317,
+    13594114384
+  ],
+  "geometry": [
+    { "lat": 40.2147023, "lon": -8.4871748 },
+    { "lat": 40.2143336, "lon": -8.4872279 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1482373634,
+  "bounds": {
+    "minlat": 40.2167760,
+    "minlon": -8.4871237,
+    "maxlat": 40.2176179,
+    "maxlon": -8.4870911
+  },
+  "nodes": [
+    13594114385,
+    13570701350,
+    13570701347,
+    208729438
+  ],
+  "geometry": [
+    { "lat": 40.2176179, "lon": -8.4871237 },
+    { "lat": 40.2174491, "lon": -8.4871122 },
+    { "lat": 40.2171045, "lon": -8.4870981 },
+    { "lat": 40.2167760, "lon": -8.4870911 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "int_ref": "E 01;E 80",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "120",
+    "minspeed": "50",
+    "name": "Autoestrada do Norte",
+    "oneway": "yes",
+    "operator": "Brisa",
+    "ref": "A 1",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+}
+
+  ]
+}

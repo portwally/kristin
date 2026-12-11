@@ -16,10 +16,12 @@ export const ALERT_COLOR = "#b7ff4a";
 
 export class ForestLayer {
   private grid: Uint8ClampedArray | null = null;
+  private cells = new Int32Array();
   private canvas = document.createElement("canvas");
   private ctx: CanvasRenderingContext2D;
   private img: ImageData;
   private key = "";
+  private vis: boolean | null = null;
 
   constructor(private map: MLMap, public meta: ForestMeta, beforeId?: string) {
     this.canvas.width = meta.width; this.canvas.height = meta.height;
@@ -35,6 +37,10 @@ export class ForestLayer {
     const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
     const x = c.getContext("2d", { willReadFrequently: true })!; x.drawImage(im, 0, 0);
     this.grid = x.getImageData(0, 0, im.width, im.height).data;
+    // most of the grid is empty: keep the byte offsets of cells that ever show, and only loop over those
+    const idx: number[] = [];
+    for (let p = 0, g = this.grid, n = g.length; p < n; p += 4) if (g[p] !== 255 || g[p + 2] !== 255) idx.push(p);
+    this.cells = Int32Array.from(idx);
   }
 
   /** A: step index reached at t (fractional); B: day index reached at t. */
@@ -51,15 +57,19 @@ export class ForestLayer {
   }
 
   update(t: number, visible: boolean, showAlerts: boolean) {
-    this.map.setLayoutProperty("forest", "visibility", visible ? "visible" : "none");
+    if (visible !== this.vis) { this.vis = visible; this.map.setLayoutProperty("forest", "visibility", visible ? "visible" : "none"); }
     if (!visible || !this.grid) return;
-    const { a, b } = this.idx(t);
+    // clamp to the last step of each series: past it nothing changes, so the key must stop changing too
+    const { a: ra, b: rb } = this.idx(t);
+    const a = Math.min(ra, this.meta.a.cumHa.length + 2), b = Math.min(rb, this.meta.b.cumHaInside.length + 1);
     const key = `${Math.floor(a)}|${showAlerts ? Math.floor(b) : -1}`;
     if (key === this.key) return;
     this.key = key;
     const g = this.grid, out = this.img.data;
     const aNow = Math.floor(a), bNow = showAlerts ? Math.floor(b) : -1;
-    for (let p = 0, n = g.length; p < n; p += 4) {
+    const cells = this.cells;
+    for (let i = 0, n = cells.length; i < n; i++) {
+      const p = cells[i];
       const st = g[p], sev = g[p + 1], day = g[p + 2];
       if (day !== 255 && day <= bNow) { out[p] = 183; out[p + 1] = 255; out[p + 2] = 74; out[p + 3] = 235; continue; }
       if (st !== 255 && st <= aNow) {
