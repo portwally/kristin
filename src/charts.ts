@@ -8,6 +8,7 @@ export interface Series {
   kind?: "line" | "dots" | "step";
   dash?: string;
   axis?: "left" | "right";
+  maxGap?: number; // hours between points before the line breaks (default 3, steps 400)
 }
 
 export interface ChartOpts {
@@ -99,7 +100,9 @@ export class Chart {
       const tx = el("text", { x: xx + 2, y: this.H - 4, class: "tick" }); tx.textContent = fmtDay(d); svg.appendChild(tx);
     }
     for (const s of this.series) {
-      const pts = s.points.filter(([t]) => t >= a - 2 && t <= b + 2);
+      const gap = s.maxGap ?? (s.kind === "step" ? 400 : 3);
+      const m = Math.max(2, Math.min(gap, 400));
+      const pts = s.points.filter(([t]) => t >= a - m && t <= b + m);
       if (s.kind === "dots") {
         for (const [t, v] of pts) if (v != null)
           svg.appendChild(el("circle", { cx: this.x(t), cy: y(v), r: 2.4, fill: s.color }));
@@ -107,7 +110,7 @@ export class Chart {
       }
       let d = ""; let pen = false; let prevT = -Infinity;
       for (const [t, v] of pts) {
-        if (v == null || t - prevT > (s.kind === "step" ? 400 : 3)) pen = false;
+        if (v == null || t - prevT > gap) pen = false;
         if (v == null) { prevT = t; continue; }
         if (s.kind === "step" && pen) d += `H${this.x(t)}V${y(v)}`;
         else d += `${pen ? "L" : "M"}${this.x(t)},${y(v)}`;

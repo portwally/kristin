@@ -236,9 +236,10 @@ const chartRes = new Chart(right, resGauges.map((g) => ({
 })), { title: "Reservoir storage change", unit: "hm³ since 20 Jan (daily)" });
 
 const chartForest = forestMeta ? new Chart(right, [
-  { label: "Forest down (timed by gust peak)", color: "#e8843a", kind: "step", points: forestMeta.a.cumHa.map((v, k) => [forestMeta.a.t0 + k * forestMeta.a.step, v] as [number, number]) },
-  { label: "Alerts inside damage map", color: ALERT_COLOR, points: forestMeta.b.cumHaInside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
-  { label: "Alerts elsewhere", color: "#6f8f3a", points: forestMeta.b.cumHaOutside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
+  { label: "Forest down (timed by gust peak)", color: "#e8843a", kind: "step", maxGap: 5000, points: [...forestMeta.a.cumHa.map((v, k) => [forestMeta.a.t0 + k * forestMeta.a.step, v] as [number, number]),
+    [ACTS[3][1], forestMeta.a.cumHa[forestMeta.a.cumHa.length - 1]]] },   // hold the total to the end of Act 3
+  { label: "Alerts inside damage map", color: ALERT_COLOR, maxGap: 30, points: forestMeta.b.cumHaInside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
+  { label: "Alerts elsewhere", color: "#6f8f3a", maxGap: 30, points: forestMeta.b.cumHaOutside.map((v, k) => [forestMeta.b.t0 + k * forestMeta.b.stepH, v] as [number, number]) },
 ], { title: "Forest damage", unit: "ha, cumulative", yMin: 0,
   note: "Copernicus mapped 14,803 ha (conservative, ~59 % accuracy); local estimates run far higher. Alerts are dated when a satellite first saw the change." }) : null;
 
