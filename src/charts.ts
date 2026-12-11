@@ -93,7 +93,9 @@ export class Chart {
       svg.appendChild(tx);
     }
     // day ticks
-    const span = b - a; const every = span > 200 ? 48 : 24;
+    // at most ~5 day labels across the chart: 1, 2, 3 days, then whole weeks
+    const days = (b - a) / 24;
+    const every = 24 * ([1, 2, 3, 7, 14, 21, 28, 56].find((n) => days / n <= 5) ?? 56);
     for (let d = Math.ceil(a / every) * every; d <= b; d += every) {
       const xx = this.x(d);
       svg.appendChild(el("line", { x1: xx, x2: xx, y1: pt, y2: this.H - pb, class: "grid" }));
