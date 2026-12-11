@@ -289,3 +289,6 @@ section.chart.hero h3 { font-size: 18px; }
   #bignum:has(.calm) .sub.model { display: none; }
 }
 
+
+/* act title chapters work as section headings: always at full brightness */
+.chapter.actchap { opacity: 1; }
