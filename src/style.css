@@ -154,3 +154,62 @@ body.story #floodbadges { top: 76px; }
 @keyframes co-bob { 50% { transform: translateY(4px); } }
 body.cover #clock, body.cover #legend, body.cover #right .chart { opacity: 0; transition: opacity 0.6s; }
 #clock, #legend, #right .chart { transition: opacity 0.6s; }
+
+/* ------------------------------------------------------------ phones: map on top, story below */
+@media (max-width: 760px) {
+  #top { flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px; }
+  .brand p { display: none; }
+  .brand h1 { font-size: 16px; }
+  .acts { margin-left: 0; order: 3; width: 100%; }
+  .acts button { flex: 1; padding: 5px 4px; font-size: 13px; }
+  .act-n { display: none; }
+  .modes { margin-left: auto; }
+  .modes button { padding: 4px 9px; font-size: 13px; }
+
+  main { grid-template-columns: 1fr; grid-template-rows: 54% 1fr; }
+  #mapwrap { grid-row: 1; border-bottom: 1px solid var(--line); }
+  #left { grid-row: 2; border-right: 0; }
+  #right { display: none; }
+
+  #story { padding: 0 16px 28vh; }
+  .chapter { min-height: 30vh; padding: 5vh 0 0; }
+  .chapter h2 { font-size: 18px; margin: 2px 0 6px; }
+  .chapter p { font-size: 14px; line-height: 1.55; }
+  .actbreak { margin: 6vh 0 0; }
+
+  #clock { top: 8px; left: 8px; padding: 4px 8px; }
+  #clock .when, body.story #clock .when { font-size: 17px; }
+  body.story #clock { padding: 4px 10px; }
+  #clock .tz { display: none; }
+  #legend { left: 8px; bottom: 26px; max-width: calc(100% - 70px); padding: 4px 8px; font-size: 11px; }
+  #legend .lg-body { max-height: 28vh; overflow-y: auto; }
+  #floodbadges, body.story #floodbadges { top: 44px; left: 8px; right: 50px; }
+  #floodbadges div, body.story #floodbadges div { font-size: 10.5px; padding: 2px 6px; }
+  #floodbadges .age { display: none; }
+  #forestcount { bottom: 30px; right: 8px; max-width: 62%; font-size: 11px; padding: 4px 8px; }
+  #forestcount .muted { display: none; }
+  #forestcount b { font-size: 13px; }
+  #notice { top: 44px; right: 8px; left: 8px; max-width: none; font-size: 11px; }
+  #bignum { top: 46px; left: 10px; }
+  #bignum .num { font-size: 46px; }
+  #bignum .num span { font-size: 15px; }
+  #bignum .sub { font-size: 11px; }
+  .maplibregl-ctrl-scale { display: none; }
+
+  #coldopen { padding: 0 6%; background: linear-gradient(180deg, rgba(5, 7, 10, 0.78), rgba(5, 7, 10, 0.55)); }
+  .co-kicker { font-size: 10.5px; }
+  .co-title { font-size: 54px; margin: 2px 0 12px; }
+  .co-figs { gap: 7px; }
+  .co-figs b { font-size: 19px; }
+  .co-figs span { font-size: 11px; }
+  .co-scroll { margin-top: 12px; font-size: 12px; }
+  .desk-only { display: none; }
+
+  #timeline { gap: 6px; padding: 4px 8px 6px; }
+  #play { width: 34px; padding: 4px 0; }
+  #speed { padding: 4px 4px; font-size: 12px; }
+  #ticks .daylabel { display: none; }
+
+  #explore { padding: 10px 12px; }
+  .toggles { grid-template-columns: 1fr 1fr; font-size: 12px; }
+}

@@ -690,7 +690,7 @@ function setMode(mode: "story" | "explore") {
   $("#story").hidden = mode !== "story";
   $("#explore").hidden = mode !== "explore";
   document.body.classList.toggle("story", mode === "story");
-  if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = true; $("#coldopen").hidden = true; document.body.classList.remove("cover"); }
+  if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = !matchMedia("(max-width: 760px)").matches; $("#coldopen").hidden = true; document.body.classList.remove("cover"); }
   else legendOpen = false;
   layoutCharts(); applyTerrain(); drawLegend(); setTime(state.t);
   if (mode === "story") activateChapter(currentChapter ?? CHAPTERS[0], true);
@@ -723,7 +723,9 @@ function activateChapter(c: Chapter, force = false) {
   layoutCharts(); applyTerrain(); drawLegend();
   $("#coldopen").hidden = !c.cover;
   document.body.classList.toggle("cover", !!c.cover);
-  map.flyTo({ center: c.camera.center, zoom: c.camera.zoom, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
+  // chapter cameras are framed for a ~900 px wide map: on a narrower map zoom out so the same area stays in view
+  const zoomFit = Math.min(0, Math.log2(map.getContainer().clientWidth / 900));
+  map.flyTo({ center: c.camera.center, zoom: c.camera.zoom + zoomFit, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
   setTime(c.t);
   if (c.play) { setTime(c.play[0]); if (!state.playing) startPlay(); } else stopPlay();
 }
