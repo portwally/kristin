@@ -422,7 +422,7 @@ function setTime(t: number) {
     setVis("gust", L.gust && data.era5.has(t));
     if (particles) { particles.t = t; particles.enabled = L.wind; if (!L.wind) particles.clear(); }
     const low = data.era5.low(t);
-    const cover = state.mode === "story" && !!state.chapter?.cover;   // the title card stays clean
+    const cover = onCard();   // title cards stay clean
     const showLow = state.act === 1 && !cover && low != null && low.hPa < 1000;
     setDataIf("low", showLow ? `${low!.lon.toFixed(2)},${low!.lat.toFixed(2)},${Math.round(low!.hPa)}` : "",
       () => (showLow ? [pt(low!.lon, low!.lat, { label: `L ${Math.round(low!.hPa)}` })] : []));
@@ -502,7 +502,7 @@ function setTime(t: number) {
   for (const id of rivers.layerIds()) setVis(id, L.gauges);
 
   // station gust peaks (appear at their time and stay)
-  const peaksNow = state.act === 1 && !(state.mode === "story" && state.chapter?.cover) ? data.peaks.filter((p) => p.t <= t + 1e-6) : [];
+  const peaksNow = state.act === 1 && !onCard() ? data.peaks.filter((p) => p.t <= t + 1e-6) : [];
   // Monte Real's anemometer is destroyed after its 05:00 reading: its dot goes hollow when the reports stop
   const isDead = (p: { name: string }) => p.name.includes("Monte Real") && t >= SENSOR_DEAD;
   const fresh = (p: { t: number }) => t - p.t < 0.6;
@@ -693,7 +693,7 @@ function setMode(mode: "story" | "explore") {
   $("#story").hidden = mode !== "story";
   $("#explore").hidden = mode !== "explore";
   document.body.classList.toggle("story", mode === "story");
-  if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = !matchMedia("(max-width: 760px)").matches; $("#coldopen").hidden = true; document.body.classList.remove("cover"); }
+  if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = !matchMedia("(max-width: 760px)").matches; $("#coldopen").hidden = true; $("#actcard").hidden = true; document.body.classList.remove("cover"); }
   else legendOpen = false;
   layoutCharts(); applyTerrain(); drawLegend(); setTime(state.t);
   if (mode === "story") activateChapter(currentChapter ?? CHAPTERS[0], true);
@@ -701,6 +701,8 @@ function setMode(mode: "story" | "explore") {
 document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "story" | "explore")));
 
 // ------------------------------------------------------------------ story (B)
+/** True while a story title card (the cold open or an act card) is on screen: the map stays uncluttered. */
+function onCard() { return state.mode === "story" && !!(state.chapter?.cover || state.chapter?.actcard); }
 // The closing chapter: the totals across the three acts, the sources, and where to go next.
 const END_FIGS: [string, string][] = [
   ["176 km/h", "strongest gust measured, Monte Real air base (IPMA)"],
@@ -749,12 +751,12 @@ function endingHtml(): HTMLElement {
 const storyEl = $("#story");
 let prevAct = 1;
 for (const c of CHAPTERS) {
-  if (c.act !== prevAct) {
+  if (c.act !== prevAct && !c.actcard) {   // an act without a title card still gets a divider
     const brk = document.createElement("div"); brk.className = "actbreak"; brk.textContent = ACT_NAMES[c.act]; storyEl.appendChild(brk);
-    prevAct = c.act;
   }
+  prevAct = c.act;
   const s = document.createElement("section");
-  s.className = "chapter"; s.id = `ch-${c.id}`; s.dataset.id = c.id;
+  s.className = c.actcard ? "chapter actchap" : "chapter"; s.id = `ch-${c.id}`; s.dataset.id = c.id;
   s.innerHTML = `<div class="kicker ${c.act === 1 ? "" : `act${c.act}`}"></div><h2></h2><p></p>`;
   s.querySelector(".kicker")!.textContent = c.kicker;
   s.querySelector("h2")!.textContent = c.title;
@@ -771,7 +773,15 @@ function activateChapter(c: Chapter, force = false) {
   if (state.act !== c.act) setAct(c.act, true);
   layoutCharts(); applyTerrain(); drawLegend();
   $("#coldopen").hidden = !c.cover;
-  document.body.classList.toggle("cover", !!c.cover);
+  const card = $("#actcard");
+  if (c.actcard) {
+    card.querySelector(".ac-kicker")!.textContent = c.kicker;
+    card.querySelector(".ac-title")!.textContent = c.title;
+    card.querySelector(".ac-sub")!.textContent = c.body;
+    card.className = `act${c.act}`;
+    card.hidden = false; card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";   // replay the fade-in
+  } else card.hidden = true;
+  document.body.classList.toggle("cover", !!(c.cover || c.actcard));
   // chapter cameras are framed for a ~900 px wide map: on a narrower map zoom out so the same area stays in view
   const zoomFit = Math.min(0, Math.log2(map.getContainer().clientWidth / 900));
   map.flyTo({ center: c.camera.center, zoom: c.camera.zoom + zoomFit, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });

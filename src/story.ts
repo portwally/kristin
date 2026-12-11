@@ -16,6 +16,7 @@ export interface Chapter {
   hold?: [number, number]; // optional: stop the clock at this time for this many seconds (a beat)
   bignum?: "gust";          // optional: a large on-map readout for this chapter
   cover?: boolean;          // the opening title card
+  actcard?: boolean;        // a full-screen act title card over the live map
   ending?: boolean;         // the closing chapter: totals, sources and where to go next
   camera: { center: [number, number]; zoom: number; pitch?: number; bearing?: number };
   chart?: ChartKey | "none"; // the one chart shown large next to this chapter ("none": no chart)
@@ -28,6 +29,12 @@ export const CHAPTERS: Chapter[] = [
     body: "In one night a storm crossed central Portugal with the strongest gusts its stations had recorded, and weeks of rain followed. This is that night and the weeks after it, rebuilt hour by hour from open satellite, weather, river and emergency-mapping data. Scroll to begin.",
     t: at(1, 27, 21), play: [at(1, 27, 21), at(1, 28, 6)], speed: 2, cover: true,
     camera: { center: [-10.6, 40.3], zoom: 5.1 }, layers: { sat: true, wind: true },
+  },
+  {
+    id: "act1", act: 1, kicker: "Act 1 · 27–28 January", title: "The wind", actcard: true,
+    body: "A low deepens explosively off the coast in the evening and crosses central Portugal before dawn.",
+    t: at(1, 27, 18), play: [at(1, 27, 18), at(1, 28, 8)],
+    camera: { center: [-9.6, 40.0], zoom: 5.6 }, layers: { sat: true, wind: true, gust: true },
   },
   {
     id: "train", act: 1, kicker: "20–27 January", title: "A storm train",
@@ -81,6 +88,12 @@ export const CHAPTERS: Chapter[] = [
     camera: { center: [-8.42, 40.22], zoom: 9.4, pitch: 50, bearing: -20 }, layers: { gauges: true, terrain: true, rain: true }, chart: "levels",
   },
   {
+    id: "act2", act: 2, kicker: "Act 2 · 31 January – 15 February", title: "The water", actcard: true,
+    body: "Storm after storm falls on ground that is already soaked. The reservoirs make room, the rivers rise, and a dike gives way.",
+    t: at(1, 31), play: [at(1, 26), at(2, 15)], speed: 24,
+    camera: { center: [-8.3, 39.8], zoom: 6.6 }, layers: { rain: true, gauges: true },
+  },
+  {
     id: "dams", act: 2, kicker: "Sat 31 Jan – Sun 1 Feb", title: "The dams make room",
     body: "Aguieira, the big Mondego reservoir, empties 82 million m³ in a single day, and Castelo de Bode on the Zêzere about 97 million m³: space for the next storm. Leonardo is named on 2 February; Marta follows on 5 February.",
     t: at(2, 1, 12), play: [at(1, 30, 0), at(2, 4, 0)],
@@ -109,6 +122,12 @@ export const CHAPTERS: Chapter[] = [
     body: "Radar satellites pass again on 12 and 14 February. Each satellite map shows one moment. Between them nobody saw the water, so the map interpolates along the terrain from one map to the next; the bright edge is water advancing or receding. Tested by hiding a map and predicting it from its neighbours, this beats simply holding the last map in 5 of 6 cases. The calamity declaration for 68 municipalities ends at 23:59 on 15 February.",
     t: at(2, 14, 23, 12), play: [at(2, 12, 0), at(2, 16, 0)],
     camera: { center: [-8.62, 40.18], zoom: 10.4, pitch: 62, bearing: 15 }, layers: { gauges: true, floods: true, terrain: true }, chart: "levels",
+  },
+  {
+    id: "act3", act: 3, kicker: "Act 3 · 28 January – 30 April", title: "The forest", actcard: true,
+    body: "The trees fell in one night, but clouds hid the ground for weeks. It takes satellites three months to find them.",
+    t: at(1, 28), play: [at(1, 28), at(4, 30)], speed: 168,
+    camera: { center: [-8.78, 39.98], zoom: 8.8, pitch: 20 }, layers: { forest: true },
   },
   {
     id: "seen", act: 3, kicker: "28 Jan – 30 Apr", title: "Satellites find the fallen trees",

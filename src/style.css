@@ -152,7 +152,7 @@ body.story #floodbadges { top: 76px; }
 .co-figs span { font-size: 13px; color: #c9d1db; }
 .co-scroll { margin-top: 28px; font-size: 13px; color: var(--muted); animation: co-bob 2.4s ease-in-out infinite; }
 @keyframes co-bob { 50% { transform: translateY(4px); } }
-body.cover #clock, body.cover #legend, body.cover #right .chart { opacity: 0; transition: opacity 0.6s; }
+body.cover #clock, body.cover #legend, body.cover #right .chart, body.cover #forestcount, body.cover #floodbadges, body.cover #bignum { opacity: 0; transition: opacity 0.6s; }
 #clock, #legend, #right .chart { transition: opacity 0.6s; }
 
 /* ------------------------------------------------------------ phones: map on top, story below */
@@ -227,4 +227,25 @@ body.cover #clock, body.cover #legend, body.cover #right .chart { opacity: 0; tr
 .end-btns button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #1b2230; color: #e6ebf2; cursor: pointer; }
 .end-btns button:first-child { background: #2a4a7a; border-color: #3d6aa8; }
 .end-btns button:hover { filter: brightness(1.15); }
+
+/* act title cards: over the live map, and large in the story column */
+#actcard { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(5, 7, 10, 0.6) 0%, rgba(5, 7, 10, 0.25) 70%, rgba(5, 7, 10, 0) 100%); animation: co-in 1.4s ease-out both; }
+#actcard[hidden] { display: none; }
+.ac-kicker { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wind); }
+#actcard.act2 .ac-kicker { color: var(--water); }
+#actcard.act3 .ac-kicker { color: #b7d96a; }
+.ac-title { font-size: clamp(56px, 8vw, 116px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 18px; color: #f4f6f9; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7); }
+.ac-sub { max-width: 520px; font-size: 17px; line-height: 1.5; color: #d5dce5; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
+.chapter.actchap { padding-top: 26vh; min-height: 70vh; }
+.chapter.actchap .kicker { font-size: 13px; letter-spacing: 0.14em; }
+.chapter.actchap h2 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 12px; }
+.chapter.actchap p { font-size: 15px; }
+@media (max-width: 760px) {
+  .ac-title { font-size: 46px; margin: 4px 0 10px; }
+  .ac-sub { font-size: 13px; }
+  .ac-kicker { font-size: 10.5px; }
+  .chapter.actchap { padding-top: 8vh; min-height: 34vh; }
+  .chapter.actchap h2 { font-size: 28px; }
+}
 
