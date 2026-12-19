@@ -58,15 +58,15 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "sting", act: 1, kicker: "Wed 28 Jan · 02:49", title: "The sting jet is spotted",
-    body: "IPMA detects a sting jet, a narrow band of descending air under the cloud head, and the expected landfall point north of Cabo Mondego, and tells the authorities. Leiria's warning goes from orange to red around 04:00 (that time is only in a search snippet, not confirmed).",
+    body: "IPMA detects a sting jet, a narrow band of descending air under the cloud head, and the expected landfall point north of Cabo Mondego, and tells the authorities.",
     t: at(1, 28, 2, 49), play: [at(1, 28, 2), at(1, 28, 5)],
     camera: { center: [-9.2, 39.9], zoom: 6.6 }, layers: { sat: true, wind: true, gust: true }, chart: "gust",
   },
   {
-    id: "peak", act: 1, kicker: "Wed 28 Jan · 05:00–05:40", title: "176 km/h, then the sensor dies",
-    body: "Monte Real air base logs a 176 km/h gust at 05:00, its last reading before the anemometer is destroyed. IPMA's own network peaks at Leiria aerodrome: 156 km/h at 05:20. A wind-farm station at Degracias, Soure, reports 208.8 km/h at 05:40, but it is not an IPMA station and the value is not validated. ERA5's coloured gust field tops out near 130 km/h: the model cannot resolve the jet's core.",
-    t: at(1, 28, 5), play: [at(1, 28, 2, 30), at(1, 28, 6, 30)], speed: 0.4, hold: [at(1, 28, 5), 3], bignum: "gust",
-    camera: { center: [-8.75, 39.85], zoom: 8.2 }, layers: { wind: true, gust: true }, chart: "gust",
+    id: "peak", act: 1, kicker: "Wed 28 Jan · 04:00–06:00", title: "Kristin reaches the coast",
+    body: "At 05:00 Monte Real air base records 176 km/h before losing its anemometer. The roughly 30 km ERA5 grid misses the core of the jet. Twenty minutes later Leiria aerodrome records 156 km/h. The 208.8 km/h report from Degracias remains unvalidated.",
+    t: at(1, 28, 5), play: [at(1, 28, 4), at(1, 28, 6)], speed: 0.1, hold: [at(1, 28, 5), 5], bignum: "gust",
+    camera: { center: [-9.25, 40.12], zoom: 7.6 }, layers: { wind: true, gust: true }, chart: "gust",
   },
   {
     id: "forest", act: 1, kicker: "Wed 28 Jan · 05:00–06:10", title: "The forests go down",
@@ -105,8 +105,8 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: "rain", act: 2, kicker: "20 Jan – 13 Feb", title: "Storm after storm",
-    body: "The ground was wet before Kristin: in the week before, satellites estimate about 85 mm of rain over the Mondego basin. Then the storms come one after another: Kristin, Leonardo on 2 February, Marta on 5 February, and two more wet days on 10 and 11 February that bring about 85 mm on their own, just before the Casais dike gives way. From 26 January to 13 February the Mondego basin gets about 460 mm on average, the Lis about 400 mm and the much larger Tejo basin about 195 mm. These are satellite estimates (NASA IMERG), not corrected with rain gauges; ERA5 gives a similar 430 mm for the Mondego.",
-    t: at(2, 5, 12), play: [at(1, 30, 0), at(2, 14, 0)], speed: 12,
+    body: "Rain was building up before Kristin arrived. Follow the average across the Mondego basin alongside river levels. Each period includes all rain in those dates. The totals cannot tell us how much flooding each storm caused.",
+    t: at(2, 5, 12), play: [at(1, 20), at(2, 14)], speed: 18,
     camera: { center: [-8.2, 39.7], zoom: 6.7 }, layers: { gauges: true, rain: true }, chart: "rain",
   },
   {

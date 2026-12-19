@@ -1,3 +1,9 @@
+import { documentary } from "./documentary";
+import { municipalities } from "./municipalities";
+import { rainReplay, rainStops } from "./rainReplay";
+import { forestComparison } from "./forestCompare";
+import { setupRadar, scans } from "./radar";
+import { isobars, stormTrack } from "./pressure";
 import { Map as MLMap, NavigationControl, Popup, ScaleControl, setWorkerUrl, type CanvasSource, type GeoJSONSource, type ImageSource } from "maplibre-gl";
 // MapLibre 6 looks for its worker next to its own module; a bundled build has to say where it went.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
@@ -14,7 +20,7 @@ import { ForestLayer, SEVERITY_COLORS, ALERT_COLOR, type ForestMeta } from "./fo
 
 // ------------------------------------------------------------------ constants
 type Act = 1 | 2 | 3;
-const ACTS: Record<Act, [number, number]> = { 1: [at(1, 26, 12), at(1, 31, 0)], 2: [at(1, 30, 0), at(2, 16, 12)], 3: [at(1, 27, 0), at(4, 30, 0)] };
+const ACTS: Record<Act, [number, number]> = { 1: [at(1, 26, 12), at(1, 31, 0)], 2: [at(1, 20), at(2, 16, 12)], 3: [at(1, 27, 0), at(4, 30, 0)] };
 const ACT_NAMES: Record<Act, string> = PT ? { 1: "Ato 1 · O vento", 2: "Ato 2 · A água", 3: "Ato 3 · A floresta" } : { 1: "Act 1 · The wind", 2: "Act 2 · The water", 3: "Act 3 · The forest" };
 const CAT_COLOR: Record<string, string> = {
   warning: "#f5c542", alert: "#f5c542", meteorology: "#9ec5ff", wind: "#ffb86b", power: "#c792ea",
@@ -107,6 +113,10 @@ if (data.era5) {
 const rainMeta = await fetch("data/imerg/meta.json").then((r) => (r.ok ? (r.json() as Promise<RainMeta>) : null)).catch(() => null);
 const rain = rainMeta ? new Rain(map, rainMeta, firstSymbol) : null;
 if (rain) await rain.load("data/imerg/rain.bin");
+const accumulation = rain && rainReplay(rain, data.gauges, t => {
+  if (!rainChapter()) activateChapter(CHAPTERS.find(c=>c.id==="rain")!);
+  stopPlay(); setTime(t);
+});
 
 // flood extents: one image per satellite pass, shown when it is the latest pass for its area
 for (const p of data.floods) {
@@ -193,7 +203,7 @@ map.addLayer({ id: "peaks", type: "circle", source: "peaks",
     "circle-stroke-color": ["case", ["get", "dead"], "#ffb0a8", "#ffffff"], "circle-stroke-width": ["case", ["get", "dead"], 2.5, ["get", "official"], 1.2, 0],
     "circle-opacity": ["get", "op"] } });
 map.addLayer({ id: "peak-labels", type: "symbol", source: "peaks",
-  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["get", "fresh"], 22, 12], "text-offset": [0, -0.9], "text-anchor": "bottom", "text-allow-overlap": true },
+  layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["get", "fresh"], 22, 12], "text-radial-offset": 0.85, "text-anchor": ["get","anchor"], "text-allow-overlap": true },
   paint: { "text-color": "#ffe0b8", "text-halo-color": "#0e1116", "text-halo-width": 1.6, "text-opacity": ["get", "op"] } });
 
 // events with a location
@@ -211,6 +221,14 @@ map.addLayer({ id: "death-labels", type: "symbol", source: "deaths",
     "text-offset": ["match", ["get", "anchor"], "left", ["literal", [0.8, 0]], "right", ["literal", [-0.8, 0]], ["literal", [0, 0.7]]], "text-allow-overlap": true },
   paint: { "text-color": "#e8edf3", "text-halo-color": "#0e1116", "text-halo-width": 1.6 } });
 
+for (const id of ["isobars", "storm-track"]) map.addSource(id, { type:"geojson", data:fc([]) });
+map.addLayer({ id:"isobars", type:"line", source:"isobars",
+  paint: { "line-color":"#def5ff", "line-opacity":0.42, "line-width":1.1 } }, "peak-rings");
+map.addLayer({ id:"storm-track", type:"line", source:"storm-track",
+  paint:{ "line-color":"#87e6ff", "line-width":2.5, "line-dasharray":[3,2] } }, "peak-rings");
+map.addLayer({ id:"track-times", type:"symbol", source:"storm-track", filter:["==",["geometry-type"],"Point"],
+  layout:{ "text-field":["get","label"], "text-size":12, "text-font":["Noto Sans Bold"], "text-offset":[0,-1] },
+  paint:{ "text-color":"#87e6ff", "text-halo-color":"#101722", "text-halo-width":2 } });
 // pressure minimum
 map.addSource("low", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "low", type: "symbol", source: "low",
@@ -285,6 +303,7 @@ function refreshCanvas(id: string) { const src = map.getSource(id) as CanvasSour
 
 // ------------------------------------------------------------------ charts (A)
 const right = $("#right");
+const updateRadar = setupRadar(map, data.peaks, t => { stopPlay(); setTime(t); }, stopPlay);
 const gaugeColors: Record<string, string> = {
   "Ponte Santa Clara (Coimbra)": "#4c9bff", "Ponte Penacova": "#7fd1ff", "Ponte Conraria": "#9b8cff", "Ponte Cabouco": "#c3b8ff",
   Almourol: "#4fd1a5", Aguieira: "#4c9bff", Raiva: "#7fd1ff", Fronhas: "#9b8cff", "Castelo de Bode": "#4fd1a5",
@@ -309,12 +328,18 @@ const era5Msl = data.era5 ? data.era5.series("msl", ...MONTE_REAL) : [];
 const chartGust = new Chart(right, [
   { label: tr("ERA5 at Monte Real", "ERA5 em Monte Real"), color: "#ffb86b", points: era5Gust },
   { label: "METAR Monte Real", color: "#ffffff", kind: "dots", points: lpmr.map((o) => [o[0], o[2] != null ? o[2] * KMH_PER_KT : null]) },
-  { label: tr("Station peaks", "Máximos das estações"), color: "#ff5c5c", kind: "dots", points: data.peaks.map((p) => [p.t, p.kmh]) },
+  { label: tr("Station peaks", "Máximos das estações"), color: "#ff5c5c", kind: "dots", points: data.peaks.filter(p => p.official).map(p => [p.t, p.kmh]) },
+  { label: tr("Unvalidated", "Por validar"), color: "#c39fff", kind: "dots", hollow: true,
+    points: data.peaks.filter(p => !p.official).map(p => [p.t, p.kmh]) },
 ], { title: tr("Wind gusts", "Rajadas de vento"), unit: "km/h", yMin: 0,
-  note: tr("Model gusts (line) miss the sting jet's core; dots are measured. Monte Real's sensor was destroyed after 05:00.",
-    "As rajadas do modelo (linha) falham o núcleo do sting jet; os pontos são medidos. O sensor de Monte Real foi destruído depois das 05:00."),
+  note: tr("ERA5 shows the maximum gust in the previous hour at Monte Real. Its sensor stopped reporting after 05:00.",
+    "O ERA5 mostra a rajada máxima na hora anterior em Monte Real. O sensor deixou de transmitir após as 05:00."),
   gaps: lpmrGap ? [[lpmrGap[0], lpmrGap[1], tr("Monte Real sensor out", "Sensor de Monte Real inoperacional")]] : [] });
 
+const key = document.createElement("div");
+key.className = "gust-key";
+key.innerHTML = `<span>● ${tr("Station peaks","Máximos das estações")}</span><span>○ ${tr("Unvalidated","Por validar")}</span>`;
+chartGust.box.querySelector(".note")!.before(key);
 const chartMsl = new Chart(right, [
   { label: tr("ERA5 at Monte Real", "ERA5 em Monte Real"), color: "#9ec5ff", points: era5Msl },
   { label: "METAR Monte Real", color: "#ffffff", kind: "dots", points: lpmr.map((o) => [o[0], o[4]]) },
@@ -361,13 +386,18 @@ const ACT_CHART: Record<Act, ChartKey> = { 1: "gust", 2: "levels", 3: "forest" }
 /** Story mode: one chart, large, chosen by the chapter. Explore: all charts, small. */
 function layoutCharts() {
   const story = state.mode === "story";
+  document.body.classList.toggle("landfall", landfall());
+  document.body.classList.toggle("rain-replay",rainChapter());
+  chartRain?.setRange(...range());
+  chartGust.setRange(...range());
+  drawTicks();
   const key = story ? (state.chapter?.chart ?? ACT_CHART[state.act]) : null;
   for (const [k, c] of Object.entries(chartByKey) as [ChartKey, Chart | undefined][]) {
     if (!c) continue;
     const hero = story && k === key;
     c.box.hidden = story && !hero;
     c.box.classList.toggle("hero", hero);
-    c.setHeight(hero ? 230 : 96);
+    c.setHeight(hero ? (landfall() ? 158 : 230) : 96);
   }
   if (story) right.scrollTo({ top: 0 });
 }
@@ -375,7 +405,9 @@ function layoutCharts() {
 // ------------------------------------------------------------------ timeline
 const scrub = $<HTMLInputElement>("#scrub");
 const ticks = $("#ticks") as unknown as SVGSVGElement;
-function range() { return ACTS[state.act]; }
+function landfall() { return state.mode === "story" && state.chapter?.id === "peak"; }
+function rainChapter() { return !!accumulation && state.mode==="story" && state.chapter?.id==="rain"; }
+function range() { return landfall() || rainChapter() ? state.chapter!.play! : ACTS[state.act]; }
 function tToScrub(t: number) { const [a, b] = range(); return Math.round(((t - a) / (b - a)) * 1000); }
 function scrubToT(v: number) { const [a, b] = range(); return a + (v / 1000) * (b - a); }
 
@@ -397,6 +429,12 @@ function drawTicks() {
     const every = Math.max(1, Math.ceil((b - a) / 24 / 16));
     if ((d / 24) % every === 0) parts.push(`<text class="daylabel" x="${x(d) + 3}" y="28">${fmtDay(d)}</text>`);
   }
+  if (landfall()) {
+    for (let i = 0; i <= 4; i++) {
+      const hour = a + i/2;
+      parts.push(`<text class="daylabel" text-anchor="${i===0?"start":i===4?"end":"middle"}" x="${x(hour)}" y="28">${fmtTime(hour,false)}</text>`);
+    }
+  }
   data.events.forEach((e, i) => {
     if (e.t < a || e.t > b) return;
     const c = CAT_COLOR[e.cat] ?? "#aaa";
@@ -408,6 +446,7 @@ ticks.addEventListener("click", (ev) => {
   const i = (ev.target as Element).getAttribute("data-i");
   if (i == null) return;
   const e = data.events[+i];
+  if (landfall() || rainChapter()) stopPlay();
   setTime(e.t);
   if (e.lon != null && e.lat != null && state.mode === "explore") map.flyTo({ center: [e.lon, e.lat], zoom: Math.max(map.getZoom(), 8) });
 });
@@ -426,14 +465,22 @@ function playLoop(ts: number) {
   let t = state.t + dt * speed;
   const hold = state.mode === "story" ? state.chapter?.hold : undefined;
   if (hold && state.t < hold[0] && t >= hold[0]) { t = hold[0]; holdUntil = ts + hold[1] * 1000; }
+  if (landfall()) {
+    const scan = scans.find(hour => state.t < hour && t >= hour);
+    if (scan !== undefined) { t = scan; holdUntil = ts + 3200; }
+  }
+  if (rainChapter()) {
+    const stop = rainStops.find(s => state.t < s.t && t >= s.t);
+    if (stop) { t = stop.t; holdUntil = ts + 3500; }
+  }
   if (t > b) {   // rest on the last frame for 1.5 s, then loop
     if (state.t < b) { t = b; holdUntil = ts + 1500; } else t = a;
   }
   setTime(t);
   raf = requestAnimationFrame(playLoop);
 }
-function startPlay() { state.playing = true; last = 0; $("#play").textContent = "❚❚"; raf = requestAnimationFrame(playLoop); }
-function stopPlay() { state.playing = false; cancelAnimationFrame(raf); $("#play").textContent = "▶"; }
+function startPlay() { $("#play").setAttribute("aria-label",tr("Pause","Pausa")); state.playing = true; last = 0; $("#play").textContent = "❚❚"; raf = requestAnimationFrame(playLoop); }
+function stopPlay() { holdUntil = 0; $("#play").setAttribute("aria-label",tr("Play","Reproduzir")); state.playing = false; cancelAnimationFrame(raf); $("#play").textContent = "▶"; }
 $("#play").addEventListener("click", () => (state.playing ? stopPlay() : startPlay()));
 $<HTMLSelectElement>("#speed").addEventListener("change", (e) => { state.speed = +(e.target as HTMLSelectElement).value; });
 
@@ -447,7 +494,13 @@ function latestPassPerAoi(t: number): FloodPass[] {
 
 function setTime(t: number) {
   state.t = t;
+  updateRadar(landfall(),t);
   scrub.value = String(tToScrub(t));
+  scrub.setAttribute("aria-valuetext",fmtTime(t));
+  if (landfall()) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>(".station-stop"))
+      button.setAttribute("aria-pressed", String(Math.abs(t - Number(button.dataset.hour)) < 1/120));
+  }
   $("#clock .when").textContent = fmtTime(t);
   const L = effectiveLayers();
 
@@ -460,7 +513,7 @@ function setTime(t: number) {
 
   // gust field and particles
   if (data.era5) {
-    const h = Math.round(t);
+    const h = landfall() ? Math.floor(t) : Math.round(t);
     if (h !== lastGustHour && data.era5.has(h)) {
       renderGustField(data.era5, h, gustCanvas);
       refreshCanvas("gust");
@@ -468,14 +521,21 @@ function setTime(t: number) {
     }
     setVis("gust", L.gust && data.era5.has(t));
     if (particles) { particles.t = t; particles.enabled = L.wind; if (!L.wind) particles.clear(); }
-    const low = data.era5.low(t);
+    const grid = data.era5;
+    const showPressure = state.act === 1 && !onCard() && t >= at(1,28,1) && t <= at(1,28,7)
+      && (state.mode === "explore" || ["bomb", "sting", "peak"].includes(state.chapter?.id ?? ""));
+    const hour = showPressure ? Math.floor(t) : h;
+    setDataIf("isobars", showPressure ? String(hour) : "", () => showPressure ? isobars(grid, hour) : []);
+    setDataIf("storm-track", showPressure ? String(hour) : "", () => showPressure ? stormTrack(grid, at(1,28,1), hour) : []);
+    const low = grid.low(hour);
     const cover = onCard();   // title cards stay clean
     const showLow = state.act === 1 && !cover && low != null && low.hPa < 1000;
     setDataIf("low", showLow ? `${low!.lon.toFixed(2)},${low!.lat.toFixed(2)},${Math.round(low!.hPa)}` : "",
-      () => (showLow ? [pt(low!.lon, low!.lat, { label: `L ${Math.round(low!.hPa)}` })] : []));
+      () => (showLow ? [pt(low!.lon, low!.lat, { label: `L ${Math.round(low!.hPa)} hPa` })] : []));
   }
 
-  rain?.update(t, L.rain);
+  rain?.update(t, L.rain, rainChapter());
+  if (rainChapter()) accumulation!.update(t);
 
   // floods
   const latest = L.floods ? latestPassPerAoi(t) : [];
@@ -558,8 +618,9 @@ function setTime(t: number) {
   const fresh = (p: { t: number }) => t - p.t < 0.6;
   setDataIf("peaks", peaksNow.map((p) => `${p.name}${t - p.t < 1 ? "!" : ""}${fresh(p) ? "f" : ""}${isDead(p) ? "x" : ""}`).join("|"), () => peaksNow.map((p) => {
     const c = gustColor(p.kmh);
-    return pt(p.lon, p.lat, { kmh: p.kmh, official: p.official, op: t - p.t < 1 ? 1 : 0.8, fresh: fresh(p), dead: isDead(p),
-      color: isDead(p) ? "rgba(0,0,0,0)" : `rgb(${c[0]},${c[1]},${c[2]})`,
+    return pt(p.lon, p.lat, { anchor: p.name.includes("Leiria") ? "top" : p.name.includes("Monte Real") ? "right" : "bottom",
+      kmh: p.kmh, official: p.official, op: t - p.t < 1 ? 1 : 0.8, fresh: fresh(p), dead: isDead(p),
+      color: !p.official ? "#c39fff" : isDead(p) ? "rgba(0,0,0,0)" : `rgb(${c[0]},${c[1]},${c[2]})`,
       label: `${Math.round(p.kmh)}${p.official ? "" : "*"}${isDead(p) ? tr("\nsensor destroyed", "\nsensor destruído") : ""}`,
       html: `<b>${esc(placeText(p.name))}</b><br>${tr("Gust", "Rajada")} ${dec(p.kmh, p.kmh % 1 ? 1 : 0)} km/h ${tr("at", "às")} ${esc(fmtTime(p.t, false))}${p.official ? "" : tr("<br><i>* not an IPMA station, not validated</i>", "<br><i>* não é uma estação do IPMA, valor não validado</i>")}${p.name.includes("Monte Real") ? tr("<br><i>Air Force station, not in IPMA's network; value cited by IPMA</i>", "<br><i>Estação da Força Aérea, fora da rede do IPMA; valor citado pelo IPMA</i>") : ""}` });
   }));
@@ -573,12 +634,15 @@ function setTime(t: number) {
   // big readout for the peak chapter: the strongest validated gust measured so far, against the model at the same place
   const big = $("#bignum");
   if (state.mode === "story" && state.chapter?.bignum === "gust") {
-    const top = peaksNow.filter((p) => p.official).sort((a, b) => b.kmh - a.kmh)[0];
-    const model = top && data.era5 ? data.era5.sample("gust", Math.round(top.t), top.lon, top.lat) : NaN;
+    const selected = !state.playing && peaksNow.find(p => Math.abs(t-p.t)<1e-6 && /Leiria|Degracias/.test(p.name));
+    const top = selected ?? peaksNow.filter((p) => p.official).sort((a, b) => b.kmh - a.kmh)[0];
+    const model = top && !selected && data.era5 ? data.era5.sample("gust", Math.ceil(top.t), top.lon, top.lat) : NaN;
     big.hidden = false;
     setHtml(big, top
-      ? `<div class="num">${Math.round(top.kmh)}<span> km/h</span></div><div class="sub">${tr("strongest gust measured so far", "rajada mais forte medida até agora")} · ${esc(placeText(top.name))}, ${esc(fmtTime(top.t, false))}</div>`
-        + (Number.isFinite(model) ? `<div class="sub model">${tr("ERA5 model, same place and hour", "modelo ERA5, mesmo local e hora")}: ${Math.round(model)} km/h</div>` : "")
+      ? `<div class="sub">${esc(placeText(top.name))} · ${fmtTime(top.t,false)} UTC</div>
+         <div class="num">${top.official ? Math.round(top.kmh) : dec(top.kmh,1)}<span> km/h</span></div>`
+        + (Number.isFinite(model) ? `<div class="sub model">ERA5 · ${Math.round(model)} km/h · ${Math.round((1-model/top.kmh)*100)}% ${tr("lower","abaixo")}</div>`
+          : !top.official ? `<div class="sub">${tr("* Unvalidated report","* Valor por validar")}</div>` : "")
       : `<div class="sub">${tr("waiting for the first station peak…", "à espera do primeiro máximo numa estação…")}</div>`);
   } else if (state.mode === "story" && state.chapter?.bignum === "occ") {
     big.hidden = false;
@@ -598,7 +662,7 @@ function setTime(t: number) {
 
   // events near the current time
   const win = state.act === 1 ? 6 : state.act === 2 ? 48 : 24 * 7;
-  const evNow = data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind" && !(showDeaths && e.cat === "death"));
+  const evNow = rainChapter() ? [] : data.events.filter((e) => e.lon != null && e.t <= t && t - e.t < win && e.cat !== "wind" && !(showDeaths && e.cat === "death"));
   const evOp = (e: EventItem) => Math.round((1 - (t - e.t) / win) * 10) / 10;   // fade in tenths: re-push 10× per window, not every frame
   setDataIf("events", evNow.map((e) => `${e.t}:${evOp(e)}`).join(","), () => evNow.map((e) =>
     pt(e.lon!, e.lat!, { color: CAT_COLOR[e.cat] ?? "#aaa", where: e.where, op: evOp(e),
@@ -613,9 +677,10 @@ function updateCharts() {
   const f1 = (v: number | null, u = "", d = 0) => (v == null || Number.isNaN(v) ? "–" : `${dec(v, d)}${u}`);
   const lastObs = (i: number) => { let v: number | null = null; for (const o of lpmr) { if (o[0] > t) break; if (t - o[0] < 1.1) v = o[i]; } return v; };
   const lg = lastObs(2);
+  const peak = landfall() && t >= at(1,28,5) ? data.peaks.find(p => p.name.includes("Monte Real")) : undefined;
   chartGust.setTime(t, [
-    { label: "ERA5", value: f1(valueAt(era5Gust, t)), color: "#ffb86b" },
-    { label: "Monte Real", value: lg == null ? "–" : f1(lg * KMH_PER_KT), color: "#fff" },
+    { label: "ERA5", value: f1(valueAt(era5Gust, landfall() ? Math.floor(t) : t)), color: "#ffb86b" },
+    { label: peak ? "Monte Real 05:00" : "Monte Real", value: peak ? f1(peak.kmh) : lg == null ? "–" : f1(lg * KMH_PER_KT), color: peak ? "#ff5c5c" : "#fff" },
   ]);
   chartMsl.setTime(t, [
     { label: "ERA5", value: f1(valueAt(era5Msl, t), "", 1), color: "#9ec5ff" },
@@ -624,7 +689,7 @@ function updateCharts() {
   const pw = [...data.power].reverse().find(([pt0]) => pt0 <= t);
   chartPower.setTime(t, [{ label: pw ? tr(`as of ${fmtTime(pw[0])}`, `às ${fmtTime(pw[0])}`) : tr("no figure yet", "ainda sem valor"), value: pw ? `${Math.round(pw[1] / 1000)}${tr("k", " mil")}` : "–", color: "#c792ea" }]);
   if (chartRain && rain) chartRain.setTime(t, rain.meta.basins.map((b) => {
-    const tot = rain.basinTotal(b, t), r = rain.basinRate(b, t);
+    const tot = rain.basinTotal(b, rainChapter() ? Math.floor(t*2)/2 : t), r = rainChapter() ? null : rain.basinRate(b, t);
     return { label: b.river, value: tot == null ? "–" : `${Math.round(tot)} mm${r != null && r >= 0.1 ? ` · ${dec(r, 1)}/h` : ""}`, color: BASIN_COLORS[b.river] ?? "#aaa" };
   }));
   chartLevels.setTime(t, levelGauges.map((g) => ({ label: g.name.replace(" (Coimbra)", ""), value: f1(valueAt(g.series, t), " m", 2), color: gaugeColors[g.name] ?? "#aaa" })));
@@ -637,26 +702,53 @@ function updateCharts() {
 // ------------------------------------------------------------------ event feed (explore)
 const feed = $("#feed");
 let feedKey = "";
+let previousLayers: typeof state.layers | undefined;
+function syncLayers() {
+  document.querySelectorAll<HTMLInputElement>(".toggles input").forEach(cb=>cb.checked=state.layers[cb.dataset.layer as LayerKey]);
+  applyTerrain(); drawLegend();
+}
+function restoreLayers() {
+  if(previousLayers) { state.layers=previousLayers; previousLayers=undefined; syncLayers(); }
+}
+function localJump(t:number, mode:"wind"|"water"|"forest") {
+  stopPlay();
+  previousLayers ??= state.layers;
+  state.layers = {sat:false,wind:mode==="wind",gust:mode==="wind",rain:false,
+    floods:mode==="water",gauges:mode==="water",forest:mode==="forest",terrain:false};
+  legendOpen=false;
+  setAct(mode==="wind"?1:mode==="water"?2:3,true);
+  syncLayers(); feedKey=""; setTime(t);
+}
+const local = await municipalities(map,data,localJump,()=>{
+  restoreLayers(); feedKey=""; setTime(state.t);
+  map.fitBounds([[-9.65,38.45],[-7.6,40.8]],{padding:30,duration:800});
+}).catch(error=>{console.warn(error);return null;});
+const heading = $(".feedhead");
+const defaultHeading = heading.textContent;
 function updateFeed() {
   if (state.mode !== "explore") return;
   const t = state.t;
-  const near = data.events.filter((e) => Math.abs(e.t - t) < (state.act === 1 ? 8 : state.act === 2 ? 48 : 24 * 7));
-  const key = near.map((e) => e.t).join(",") + "|" + Math.floor(t * 4);
+  const selected = local?.selected();
+  const near = selected ? data.events.filter(e=>local?.includes(e)) : data.events.filter((e) => Math.abs(e.t - t) < (state.act === 1 ? 8 : state.act === 2 ? 48 : 24 * 7));
+  const key = selected?.code ?? near.map((e) => e.t).join(",") + "|" + Math.floor(t * 4);
   if (key === feedKey) return; feedKey = key;
+  heading.textContent = selected ? (near.length ? tr("Local reports · all dates","Registos locais · todas as datas") : tr("No geolocated reports in this selection","Sem registos georreferenciados nesta seleção")) : defaultHeading;
   feed.replaceChildren(...near.map((e: EventItem) => {
     const li = document.createElement("li");
     li.style.setProperty("--c", CAT_COLOR[e.cat] ?? "#aaa");
-    if (e.t > t) li.className = "future";
+    if (!selected && e.t > t) li.className = "future";
     li.innerHTML = `<div class="meta"><span>${esc(e.timeKnown ? fmtTime(e.t) : fmtDay(e.t) + tr(" (time unknown)", " (hora desconhecida)"))}</span><span>${esc(placeText(e.place))}</span><span class="conf" title="${tr("Source confidence", "Confiança na fonte")}">${e.conf}</span></div>${esc(evText(e))} <span class="meta">${srcLink(e.src)}</span>`;
+    li.tabIndex=0;
+    li.onkeydown=e=>{ if(e.target===li && (e.key==="Enter" || e.key===" ")) { e.preventDefault(); li.click(); } };
     li.addEventListener("click", (ev) => {
       if ((ev.target as Element).tagName === "A") return;
+      if(selected) { localJump(e.t,e.t < at(1,29) ? "wind":"water"); return; }
       setTime(e.t);
       if (e.lon != null && e.lat != null) map.flyTo({ center: [e.lon, e.lat], zoom: Math.max(map.getZoom(), 8.5) });
     });
     return li;
   }));
-  const past = [...feed.querySelectorAll("li:not(.future)")];
-  past.at(-1)?.scrollIntoView({ block: "nearest" });
+
 }
 
 // ------------------------------------------------------------------ layers, terrain, legend
@@ -683,9 +775,14 @@ function drawLegend() {
   const L = effectiveLayers();
   const parts: string[] = [];
   const chips: [string, string][] = [];
+  if (state.act === 1 && data.era5) {
+    parts.push(`<div>${tr("01:00–07:00 UTC · ERA5 hourly lows joined by a dashed line. Isobars every 4 hPa.", "01:00–07:00 UTC · A linha tracejada une os mínimos horários do ERA5. Isóbaras de 4 em 4 hPa.")}</div>`);
+    if (landfall()) parts.push(tr("<div>Green dashes · estimated sting-jet corridor, 05:00–05:30 UTC. Open IPMA radar for the method.</div>", "<div>Tracejado verde · corredor estimado do sting jet, 05:00–05:30 UTC. Abra o radar IPMA para ver o método.</div>"));
+    if (landfall()) chips.push([tr("Pressure","Pressão"),"#87e6ff"]);
+  }
   if (L.gust && data.era5) chips.push([tr("Gusts", "Rajadas"), "linear-gradient(90deg,#f0d25a,#e64632,#781488)"]);
   else if (L.wind && data.era5) chips.push([tr("Wind", "Vento"), "#dfe6ee"]);
-  if (L.rain && rain) chips.push([tr("Rain", "Chuva"), "linear-gradient(90deg,#326eff,#c83cdc)"]);
+  if (L.rain && rain && !rainChapter()) chips.push([tr("Rain", "Chuva"), "linear-gradient(90deg,#326eff,#c83cdc)"]);
   if (L.floods) chips.push([tr("Flood water", "Água de cheia"), "#3c96f5"]);
   if (L.gauges) chips.push([tr("Rivers", "Rios"), `linear-gradient(90deg,${LEVEL_STOPS.map(([, c]) => c).join(",")})`]);
   if (L.forest && forest) chips.push([tr("Forest damage", "Danos na floresta"), SEVERITY_COLORS[3]]);
@@ -695,7 +792,9 @@ function drawLegend() {
     parts.push(`<div>${tr("Gusts, ERA5 (km/h) · max in previous hour", "Rajadas, ERA5 (km/h) · máximo na hora anterior")}</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>40</span><span>90</span><span>130</span><span>200</span></div>`);
     parts.push(`<div>${tr("Dots: measured station peaks · * not validated", "Pontos: máximos medidos nas estações · * não validado")}</div>`);
   }
-  if (L.rain && rain) {
+  if (rainChapter()) {
+    parts.push(tr("<div>NASA IMERG · rainfall accumulated in completed half hours since 20 Jan. River levels in metres from SNIRH.</div>", "<div>NASA IMERG · chuva acumulada desde 20 jan em intervalos completos de meia hora. Níveis dos rios em metros do SNIRH.</div>"));
+  } else if (L.rain && rain) {
     const stops = [0.3, ...RAIN_LEGEND, 30].map((k, i, a) => { const c = rainColor(k); return `rgba(${c[0]},${c[1]},${c[2]},${Math.max(c[3], 90) / 255}) ${(i / (a.length - 1)) * 100}%`; });
     parts.push(`<div>${tr("Rain, satellite estimate (NASA IMERG, mm/h, half-hourly)", "Chuva, estimativa de satélite (NASA IMERG, mm/h, de meia em meia hora)")}</div><div class="ramp" style="background:linear-gradient(90deg,${stops.join(",")})"></div><div class="row"><span>${dec(0.5, 1)}</span><span>4</span><span>15</span><span>30</span></div>`);
   }
@@ -748,16 +847,22 @@ function setAct(act: Act, keepTime = false) {
 }
 document.querySelectorAll<HTMLButtonElement>(".acts button").forEach((b) => b.addEventListener("click", () => {
   const act = +b.dataset.act! as Act;
+  if (film.active()) { film.act(act); return; }
   if (state.mode === "story") {
     const first = CHAPTERS.find((c) => c.act === act)!;
     document.getElementById(`ch-${first.id}`)!.scrollIntoView({ behavior: "smooth" });
   } else {
-    setAct(act);
+    if (local?.selected()) localJump(act===1?at(1,28,5):act===2?at(2,11,17):at(4,30),act===1?"wind":act===2?"water":"forest");
+    else setAct(act);
   }
 }));
 
 function setMode(mode: "story" | "explore") {
+  if (film.active()) { film.exit(); if (mode==="story") return; }
+  holdUntil = 0;
   state.mode = mode;
+  local?.show(mode==="explore");
+  if(mode==="story") restoreLayers();
   document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
   $("#story").hidden = mode !== "story";
   $("#explore").hidden = mode !== "explore";
@@ -765,6 +870,7 @@ function setMode(mode: "story" | "explore") {
   if (mode === "explore") { state.chapter = null; feedKey = ""; legendOpen = !matchMedia("(max-width: 760px)").matches; $("#coldopen").hidden = true; $("#actcard").hidden = true; document.body.classList.remove("cover"); }
   else legendOpen = false;
   layoutCharts(); applyTerrain(); drawLegend(); setTime(state.t);
+  if (mode === "explore") $("#left").scrollTop=0;
   if (mode === "story") activateChapter(currentChapter ?? CHAPTERS[0], true);
 }
 document.querySelectorAll<HTMLButtonElement>(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode as "story" | "explore")));
@@ -845,6 +951,11 @@ function endingHtml(): HTMLElement {
 }
 
 const storyEl = $("#story");
+let resumeForest = false;
+const addComparison = forestComparison(
+  () => { resumeForest = state.playing; stopPlay(); },
+  () => { if (resumeForest && !state.playing) startPlay(); },
+);
 let prevAct = 1;
 for (const c of CHAPTERS) {
   if (c.act !== prevAct && !c.actcard) {   // an act without a title card still gets a divider
@@ -857,13 +968,66 @@ for (const c of CHAPTERS) {
   s.querySelector(".kicker")!.textContent = c.kicker;
   s.querySelector("h2")!.textContent = c.title;
   s.querySelector("p")!.textContent = c.body;
+  if(c.cover && local) {
+    const button=document.createElement("button");
+    button.className="town-launch";
+    button.textContent=tr("Find your municipality","Encontre o seu concelho")+" →";
+    button.onclick=()=>{setMode("explore");stopPlay();local.focusTown();};
+    s.append(button);
+  }
+  if (c.cover || c.id === "peak") {
+    const replay = document.createElement("button");
+    replay.className = "replay";
+    replay.textContent = (c.cover ? tr("▶ Watch landfall", "▶ Ver a chegada à costa") : tr("↻ Replay", "↻ Repetir")) + " · 04:00–06:00";
+    replay.onclick = () => {
+      const peak = CHAPTERS.find(ch => ch.id === "peak")!;
+      $("#ch-peak").scrollIntoView({block:"center", behavior:"instant"});
+      activateChapter(peak, true);
+    };
+    s.appendChild(replay);
+  }
+  if (accumulation && (c.cover || c.id === "act2" || c.id === "rain")) {
+    const launch = document.createElement("button");
+    launch.className = "rain-launch";
+    launch.textContent = c.id === "rain" ? tr("↻ Replay rainfall","↻ Repetir a chuva") : tr("▶ Watch rainfall build up","▶ Ver a chuva acumulada");
+    launch.onclick = () => {
+      const chapter = $("#ch-rain");
+      chapter.scrollIntoView({block:"center",behavior:"instant"});
+      // Keep the gauge jumps in view below the period totals on laptop screens.
+      const pane = $("#left");
+      const heading = chapter.querySelector(".kicker")!.getBoundingClientRect();
+      pane.scrollTop += Math.max(0,heading.top - pane.getBoundingClientRect().top - 18);
+      activateChapter(CHAPTERS.find(ch=>ch.id==="rain")!,true);
+    };
+    s.append(launch);
+    if (c.id === "rain") s.append(accumulation.panel);
+  }
+  if (c.id === "peak") {
+    const stops = document.createElement("div");
+    stops.className = "stops";
+    for (const p of data.peaks.filter(p => /Monte Real|Leiria|Degracias/.test(p.name))) {
+      const button = document.createElement("button");
+      button.className = "station-stop";
+      button.dataset.hour = String(p.t);
+      button.textContent = fmtTime(p.t,false) + " · " + p.name.split(/ Air| aerodrome/)[0] + (p.official ? "" : "*");
+      button.onclick = () => { if (!landfall()) activateChapter(c); stopPlay(); setTime(p.t); };
+      stops.appendChild(button);
+    }
+    s.appendChild(stops);
+    const source = document.createElement("div");
+    source.className = "ipma";
+    source.innerHTML = `<a href="https://www.ipma.pt/pt/media/noticias/news.detail.jsp?f=Tempestade_kristin_portugal_continental.html&y=2026" target="_blank" rel="noopener">IPMA · ${dec(175.9,1)} km/h ↗</a> · <a href="https://www.ipma.pt/pt/media/noticias/news.detail.jsp?f=Periodo_excepcional_precipitacao.html&y=2026" target="_blank" rel="noopener">${tr("Later summary","Síntese posterior")} · ${dec(177.8,1)} km/h ↗</a>`;
+    s.appendChild(source);
+  }
+  if (c.cover || ["forest", "act3", "seen", "compare"].includes(c.id)) addComparison(s);
   if (c.ending) s.appendChild(endingHtml());
   storyEl.appendChild(s);
 }
 
 let currentChapter: Chapter | null = null;
-function activateChapter(c: Chapter, force = false) {
+function activateChapter(c: Chapter, force = false, auto = false) {
   if (!force && currentChapter?.id === c.id) return;
+  holdUntil = 0;
   currentChapter = c; state.chapter = c;
   document.querySelectorAll(".chapter").forEach((el) => el.classList.toggle("active", (el as HTMLElement).dataset.id === c.id));
   if (state.act !== c.act) setAct(c.act, true);
@@ -878,20 +1042,36 @@ function activateChapter(c: Chapter, force = false) {
     card.hidden = false; card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";   // replay the fade-in
   } else card.hidden = true;
   document.body.classList.toggle("cover", !!(c.cover || c.actcard));
+  map.resize();
   // chapter cameras are framed for a ~900 px wide map: on a narrower map zoom out so the same area stays in view
   const zoomFit = Math.min(0, Math.log2(map.getContainer().clientWidth / 900));
   const fitted = c.camera.fit ? map.cameraForBounds(DATA_BOX) : undefined;
   map.flyTo({ center: fitted?.center ?? c.camera.center, zoom: fitted?.zoom ?? c.camera.zoom + zoomFit, pitch: c.camera.pitch ?? 0, bearing: c.camera.bearing ?? 0, duration: 2200, essential: true });
-  setTime(c.t);
-  if (c.play) { setTime(c.play[0]); if (!state.playing) startPlay(); } else stopPlay();
+  if(auto) return;
+  setTime(c.play?.[0] ?? c.t);
+  if (c.play) { if (!state.playing) startPlay(); } else stopPlay();
 }
 
 const io = new IntersectionObserver((entries) => {
-  if (state.mode !== "story") return;
+  if (state.mode !== "story" || film.active()) return;
   const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
   if (vis) activateChapter(CHAPTERS.find((c) => c.id === (vis.target as HTMLElement).dataset.id)!);
 }, { root: $("#left"), rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.25, 0.5] });
-document.querySelectorAll(".chapter").forEach((el) => io.observe(el));
+function observeStory() {
+  document.querySelectorAll(".chapter").forEach(el=>io.observe(el));
+}
+const film = documentary(c=>activateChapter(c,true,true),setTime,()=>{
+  io.disconnect();
+  if(state.mode!=="story") setMode("story");
+  stopPlay(); legendOpen=false;
+},c=>{
+  $(".modes [data-mode=story]").classList.add("on");
+  activateChapter(c,true);
+  $("#ch-"+c.id).scrollIntoView({block:"center",behavior:"instant"});
+  observeStory();
+  $(".modes [data-mode=story]").focus({preventScroll:true});
+});
+observeStory();
 
 // ------------------------------------------------------------------ start
 // dev-only hook for timing the scene update from the browser console

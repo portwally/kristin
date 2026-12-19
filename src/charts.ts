@@ -6,6 +6,7 @@ export interface Series {
   color: string;
   points: [number, number | null][];
   kind?: "line" | "dots" | "step";
+  hollow?: boolean;
   dash?: string;
   axis?: "left" | "right";
   maxGap?: number; // hours between points before the line breaks (default 3, steps 400)
@@ -93,7 +94,8 @@ export class Chart {
       const tx = el("text", { x: x0 + 3, y: pt + 9, class: "gaplabel" }); tx.textContent = label; svg.appendChild(tx);
     }
     // y ticks
-    for (const v of [lo + (hi - lo) * 0.1, (lo + hi) / 2, hi - (hi - lo) * 0.1]) {
+    const ticks = b - a <= 4 && lo === 0 && hi > 200 ? [0, 50, 100, 150, 200] : [lo + (hi - lo) * 0.1, (lo + hi) / 2, hi - (hi - lo) * 0.1];
+    for (const v of ticks) {
       const yy = y(v);
       svg.appendChild(el("line", { x1: l, x2: this.W - r, y1: yy, y2: yy, class: "grid" }));
       const tx = el("text", { x: l - 4, y: yy + 3, class: "tick", "text-anchor": "end" });
@@ -103,19 +105,29 @@ export class Chart {
     // day ticks
     // at most ~5 day labels across the chart: 1, 2, 3 days, then whole weeks
     const days = (b - a) / 24;
-    const every = 24 * ([1, 2, 3, 7, 14, 21, 28, 56].find((n) => days / n <= 5) ?? 56);
+    const every = days <= 0.2 ? 1 : 24 * ([1, 2, 3, 7, 14, 21, 28, 56].find((n) => days / n <= 5) ?? 56);
     for (let d = Math.ceil(a / every) * every; d <= b; d += every) {
       const xx = this.x(d);
       svg.appendChild(el("line", { x1: xx, x2: xx, y1: pt, y2: this.H - pb, class: "grid" }));
-      const tx = el("text", { x: xx + 2, y: this.H - 4, class: "tick" }); tx.textContent = fmtDay(d); svg.appendChild(tx);
+      const tx = el("text", { x: xx + 2, y: this.H - 4, class: "tick" }); if (every === 1) {
+        tx.setAttribute("text-anchor", d === b ? "end" : "middle");
+        tx.textContent = fmtTime(d, false);
+      } else tx.textContent = fmtDay(d); svg.appendChild(tx);
     }
     for (const s of this.series) {
       const gap = s.maxGap ?? (s.kind === "step" ? 400 : 3);
       const m = Math.max(2, Math.min(gap, 400));
-      const pts = s.points.filter(([t]) => t >= a - m && t <= b + m);
+      const margin = every === 1 ? 0 : m;
+      const pts = s.points.filter(([t]) => t >= a - margin && t <= b + margin);
       if (s.kind === "dots") {
-        for (const [t, v] of pts) if (v != null)
-          svg.appendChild(el("circle", { cx: this.x(t), cy: y(v), r: 2.4, fill: s.color }));
+        for (const [t, v] of pts) if (v != null && t >= a && t <= b) {
+          const dot = el("circle", { cx: this.x(t), cy: y(v), r: s.hollow ? 4 : 2.8,
+            fill: s.hollow ? "none" : s.color, stroke: s.color, "stroke-width": s.hollow ? 2 : 0 });
+          const title = el("title");
+          title.textContent = s.label + " · " + fmtTime(t, false) + " · " + Math.round(v) + " " + this.opts.unit;
+          dot.appendChild(title);
+          svg.appendChild(dot);
+        }
         continue;
       }
       let d = ""; let pen = false; let prevT = -Infinity;

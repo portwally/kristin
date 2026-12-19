@@ -139,7 +139,8 @@ export async function loadAll(): Promise<Data> {
     json<SatInfo>("data/sat.json"),
     loadEra5(),
   ]);
-  return { events: ev.events, peaks, gauges, floods, metar, power, sat, era5 };
+  return { // Retain the unverified warning in the source archive only.
+    events: ev.events.filter(e => !e.src.includes("hearing summary (snippet)")), peaks, gauges, floods, metar, power, sat, era5 };
 }
 
 // ------------------------------------------------------------------ time helpers

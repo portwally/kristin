@@ -22,11 +22,11 @@ export const STORY_PT: Record<string, { kicker: string; title: string; body: str
   },
   sting: {
     kicker: "qua 28 jan · 02:49", title: "É detetado um sting jet",
-    body: "O IPMA deteta um sting jet, uma faixa estreita de ar descendente sob a cabeça de nuvens, e o ponto previsto de entrada em terra a norte do Cabo Mondego, e avisa as autoridades. O aviso para Leiria passa de laranja a vermelho por volta das 04:00 (esta hora só consta de um excerto de pesquisa, não confirmado).",
+    body: "O IPMA deteta um sting jet, uma faixa estreita de ar descendente sob a cabeça de nuvens, e o ponto previsto de entrada em terra a norte do Cabo Mondego, e avisa as autoridades.",
   },
   peak: {
-    kicker: "qua 28 jan · 05:00–05:40", title: "176 km/h, e o sensor morre",
-    body: "A Base Aérea de Monte Real regista uma rajada de 176 km/h às 05:00, a última leitura antes de o anemómetro ser destruído. Na rede do próprio IPMA, o máximo é no aeródromo de Leiria: 156 km/h às 05:20. Uma estação de um parque eólico em Degracias, Soure, regista 208,8 km/h às 05:40, mas não é uma estação do IPMA e o valor não está validado. O campo colorido de rajadas do ERA5 não passa dos 130 km/h: o modelo não consegue resolver o núcleo do jato.",
+    kicker: "qua 28 jan · 04:00–06:00", title: "A tempestade chega à costa",
+    body: "Às 05:00, a Base Aérea de Monte Real regista 176 km/h antes de perder o anemómetro. A grelha do ERA5, com cerca de 30 km de resolução, não capta o núcleo do jato. Vinte minutos depois, o aeródromo de Leiria regista 156 km/h. A rajada de 208,8 km/h comunicada em Degracias continua por validar.",
   },
   forest: {
     kicker: "qua 28 jan · 05:00–06:10", title: "As florestas caem",
@@ -54,7 +54,7 @@ export const STORY_PT: Record<string, { kicker: string; title: string; body: str
   },
   rain: {
     kicker: "20 jan – 13 fev", title: "Tempestade atrás de tempestade",
-    body: "O solo já estava molhado antes da Kristin: na semana anterior, os satélites estimam cerca de 85 mm de chuva na bacia do Mondego. Depois, as tempestades sucedem-se: a Kristin, a Leonardo a 2 de fevereiro, a Marta a 5 de fevereiro, e mais dois dias de chuva a 10 e 11 de fevereiro que trazem, só eles, cerca de 85 mm, mesmo antes de o dique dos Casais ceder. De 26 de janeiro a 13 de fevereiro, a bacia do Mondego recebe em média cerca de 460 mm, a do Lis cerca de 400 mm e a do Tejo, muito maior, cerca de 195 mm. São estimativas de satélite (NASA IMERG), não corrigidas com udómetros; o ERA5 dá valores semelhantes, 430 mm para o Mondego.",
+    body: "A chuva já se acumulava antes da Kristin. Siga a média na bacia do Mondego e compare-a com o nível dos rios. As datas agrupam a chuva observada durante cada período. Não permitem atribuir uma parte da cheia a cada tempestade.",
   },
   tejo: {
     kicker: "sex 6 fev · 01:00", title: "O Tejo atinge o máximo",

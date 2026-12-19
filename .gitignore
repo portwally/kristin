@@ -18,3 +18,4 @@ data/raw/cds/*.nc
 # probe output with session cookies
 data/raw/fluvio-probe/
 data/raw/weather/gibs_caps.xml
+__pycache__/
