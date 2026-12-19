@@ -72,3 +72,7 @@ Some large raw inputs are left out of the repo (see `.gitignore`); the fetch scr
 - **Base map:** [OpenFreeMap](https://openfreemap.org/), with © OpenStreetMap contributors
 
 The data remains under each provider's own terms. Not all of the providers' redistribution terms have been confirmed yet.
+
+## License
+
+The code and the story text are under the [MIT License](LICENSE). The data in `data/` and `public/data/` is not covered by it and stays under its providers' terms (see Sources).
